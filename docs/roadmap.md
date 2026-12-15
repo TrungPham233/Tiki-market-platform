@@ -97,10 +97,10 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 - [x] docker-compose: mount thêm `data_collection`, `kafka_pipeline`, `data_warehouse`, `dashboard`; cơ sở dữ liệu metadata của Airflow tách khỏi `tiki_dwh` (cơ sở dữ liệu `airflow`).
 - [x] DAG crawl kích hoạt DAG ETL khi crawl xong, thay cho hai lịch cố định cách nhau 2 giờ.
 - [x] Thêm bước nạp DWH và bước làm mới file nguồn dashboard vào DAG ETL.
-- [x] Báo lỗi DAG qua Telegram (`dags/alerting.py`). Mã đã có và đã test bằng lời gọi giả; **chưa gửi tin thật** vì chưa có token.
-- [ ] Điền `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` vào `.env` và thử một tin thật (cần chủ dự án tạo bot).
+- [x] Báo lỗi DAG qua Telegram (`dags/alerting.py`), có test bằng lời gọi giả.
+- [x] Điền `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` vào `.env` và thử một tin thật (2026-12-15: Telegram trả HTTP 200).
 - [ ] Theo dõi 7 ngày tự chạy liên tiếp; lần chạy theo lịch đầu tiên trên một ngày mới là 09:00 ngày 16/12.
-- [ ] Thử cố tình làm hỏng dữ liệu trong Airflow để xem cổng chất lượng chặn và có thông báo (hiện mới có test tự động cho cổng, và một lần task lỗi thật cho phần thông báo).
+- [ ] Thử cố tình làm hỏng dữ liệu trong Airflow để xem cổng chất lượng chặn và có thông báo (hiện mới có test tự động cho cổng, một lần task lỗi thật gọi hàm thông báo, và một tin thử gửi tay; chưa có tin nào do task lỗi thật gửi đi).
 - [ ] Power BI đọc trực tiếp từ PostgreSQL (chưa làm: không kiểm được nếu không mở Power BI Desktop; tạm thời DAG tự làm mới file Excel/CSV mỗi ngày).
 
 **Xong khi:** hai DAG tự chạy 7 ngày liên tiếp không cần can thiệp tay, và một lần cố tình làm hỏng dữ liệu thì cổng chất lượng chặn lại và có thông báo.

@@ -11,7 +11,7 @@
 | Giai đoạn hiện tại | Giai đoạn 3 đang làm: Airflow đã chạy trong Docker, hai DAG đang bật, chờ đủ 7 ngày tự chạy |
 | Dữ liệu đang có | 2 ngày crawl (16/11 và 15/12): 2.172 sản phẩm, 4.172 snapshot giá, 8.175 review |
 | Lần chạy pipeline gần nhất | 2026-12-15, trong Airflow: 11/11 task, 8 phút 33 giây, 12/12 kiểm tra chất lượng đạt, DWH PostgreSQL đã nạp |
-| Việc kế tiếp | Xem lần chạy theo lịch 09:00 ngày 16/12 (lần crawl thật đầu tiên trong container); điền token Telegram; mở báo cáo trong Power BI Desktop |
+| Việc kế tiếp | Xem lần chạy theo lịch 09:00 ngày 16/12 (lần crawl thật đầu tiên trong container); mở báo cáo trong Power BI Desktop |
 
 ## Cách viết một mục
 
@@ -197,3 +197,16 @@ Với hai ngày dữ liệu, mọi phép cộng trên `fact_product_snapshot` đ
 - Bản sao lưu lakehouse trước khi chạy Airflow nằm ở `data/_backups/lakehouse_before_airflow_20261215` (không vào git), xóa được khi không cần.
 - Checkpoint cũ `data/lakehouse/_checkpoints/price_alerts_files` không còn được dùng.
 - Các thay đổi của mục này chưa commit.
+
+## 2026-12-15 · Giai đoạn 3 · Thử thông báo Telegram
+
+**Đã làm**
+- Chủ dự án tạo bot và điền token, chat ID. Hai giá trị ban đầu được điền nhầm vào `.env.example` (file có trong git); đã chuyển sang `.env` (không vào git) và trả `.env.example` về giá trị mẫu trước khi có commit nào chứa token.
+- Khởi động lại dịch vụ `airflow`, gọi `notify_failure()` trong container với một ngữ cảnh giả ghi rõ là tin thử.
+
+**Kết quả**
+- Hàm trả `True`, tức Telegram trả HTTP 200. Chủ dự án xác nhận tin đã hiện trong Telegram.
+
+**Còn lại / phát sinh**
+- Tin thử được gửi bằng cách gọi hàm trực tiếp, chưa phải do một task lỗi thật trong Airflow gửi đi (đường đó mới được kiểm tới bước gọi hàm, lúc chưa có token).
+- Dễ nhầm `.env.example` với `.env`: nên ghi rõ trong README rằng giá trị thật chỉ điền vào `.env`.
