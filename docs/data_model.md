@@ -190,7 +190,17 @@ the SQL views and the Power BI measures, and each has a test.
 - The load is a full rebuild in one transaction (drop views, recreate tables, load, recreate views),
   so it can be repeated and a failed load leaves the previous state in place.
 
-### Not verified yet
+### Dashboard files (Excel / CSV)
 
-- The Power BI relationships and measures were regenerated and are checked by tests that read the
-  `.tmdl` files; the report has not been reopened in Power BI Desktop since.
+- The Power BI model types `brand_id`, `seller_id` and `subcategory_id` as whole numbers, while the
+  lakehouse keeps them as text with `unknown` (or an empty value) for a product without a seller or
+  subcategory. `dashboard/export_dashboard_data.py` therefore writes these keys as integers and maps
+  every missing or non-numeric key to the unknown member `-1` (named "Unknown" in the dimensions).
+  Without this, Power BI reads the text key as blank and refuses to refresh the dimension.
+
+### Verified in Power BI Desktop (2026-12-15)
+
+Checked by querying the model engine of Power BI Desktop 2.160 after a full refresh from the Excel file:
+all 10 relationships are ready, no measure has an error, and the measures return the same numbers as the
+SQL views (82,455,188,154 VND, 203,250 units, average rating 4.49, 2,172 SKUs for 2026-12-15).
+The visuals themselves (layout, formatting) were not inspected.

@@ -20,7 +20,7 @@ Mục tiêu: pipeline tự chạy mỗi ngày trên dữ liệu thật, tích l�
 | Giai đoạn | Nội dung | Trạng thái | Phụ thuộc |
 |:---|:---|:---|:---|
 | 1 | Crawl hằng ngày chạy thật | ✅ Xong (2026-12-15) | — |
-| 2 | Hạ nguồn đúng với dữ liệu nhiều ngày | ✅ Xong (2026-12-15), trừ bước mở lại báo cáo trong Power BI Desktop | 1 (cần ngày thứ hai để kiểm chứng) |
+| 2 | Hạ nguồn đúng với dữ liệu nhiều ngày | ✅ Xong (2026-12-15) | 1 (cần ngày thứ hai để kiểm chứng) |
 | 3 | Chạy tự động trên hạ tầng thật | 🟡 Đang làm: đã chạy được trong Airflow, đang chờ đủ 7 ngày tự chạy | 1 |
 | 4 | Streaming dùng dữ liệu thật | ✅ Xong (2026-12-15) | 1, 3 |
 | 5 | Mở rộng (tùy chọn) | ⬜ Chưa bắt đầu | 3 |
@@ -76,7 +76,7 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 - [x] `dim_date` phủ từ năm của review cũ nhất (2015) tới hết năm sau, để khóa ngoại ngày của review không bị hụt.
 - [x] Power BI: nối fact với `dim_product` qua `product_sk`; các measure "hiện tại" lọc theo ngày crawl mới nhất.
 - [x] Test view và fact với dữ liệu hai ngày.
-- [ ] Mở lại báo cáo trong Power BI Desktop để kiểm tra quan hệ và measure mới (cần làm tay, chưa làm).
+- [x] Mở lại báo cáo trong Power BI Desktop để kiểm tra quan hệ và measure mới (2026-12-15: truy vấn thẳng engine của Power BI Desktop; lộ ra và đã sửa lỗi khóa `unknown`).
 
 **Xong khi:** thêm ngày thứ hai của cùng tập sản phẩm thì KPI "hiện tại" trên dashboard không bị cộng dồn, và loader chạy lại nhiều lần trên PostgreSQL không lỗi.
 

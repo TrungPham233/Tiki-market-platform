@@ -140,3 +140,43 @@ def test_visual_data_roles_and_theme():
             cat_labels = vdata["visual"].get("objects", {}).get("categoryLabels", [{}])[0]
             show_val = cat_labels.get("properties", {}).get("show", {}).get("expr", {}).get("Literal", {}).get("Value")
             assert show_val == "false", f"Card {page_folder.name} must have categoryLabels show=false"
+
+
+def test_dashboard_keys_are_integers_with_an_unknown_member():
+    """
+    Power BI types brand/seller/subcategory keys as whole numbers. A text key such as
+    'unknown' becomes a blank there and the refresh fails, so the export maps it to -1.
+    """
+    import pandas as pd
+    from dashboard.export_dashboard_data import integer_keys
+
+    dim = integer_keys(pd.DataFrame({
+        "seller_id": ["1", "100773", "unknown"],
+        "seller_name": ["Tiki Trading", "Smart Trading", "Unknown"],
+    }))
+    assert dim["seller_id"].tolist() == [1, 100773, -1] and str(dim["seller_id"].dtype) == "int64"
+
+    sub = integer_keys(pd.DataFrame({"subcategory_id": ["1882", ""], "subcategory_name": ["Kitchen", ""]}))
+    assert sub.set_index("subcategory_id")["subcategory_name"].to_dict() == {1882: "Kitchen", -1: "Unknown"}
+
+    fact = integer_keys(pd.DataFrame({"seller_id": ["1", "unknown", None], "subcategory_id": ["1882", "", None],
+                                      "brand_id": ["7", "8", "9"], "price": [1.0, 2.0, 3.0]}))
+    assert fact["seller_id"].tolist() == [1, -1, -1] and fact["subcategory_id"].tolist() == [1882, -1, -1]
+    assert len(fact) == 3  # fact rows are never dropped
+
+
+def test_exported_dashboard_data_has_no_blank_or_orphan_keys():
+    """The committed dashboard files must load into the model's many-to-one relationships."""
+    import pandas as pd
+
+    data = Path(__file__).resolve().parent.parent / "dashboard" / "data"
+    fact = pd.read_csv(data / "fact_product_snapshot.csv")
+    product = pd.read_csv(data / "dim_product.csv")
+    for key, dim_file in (("brand_id", "dim_brand.csv"), ("seller_id", "dim_seller.csv"),
+                          ("subcategory_id", "dim_subcategory.csv")):
+        dim = pd.read_csv(data / dim_file)
+        assert pd.api.types.is_integer_dtype(dim[key]), f"{dim_file}: {key} is not a whole number"
+        assert dim[key].is_unique and dim[key].notna().all()
+        assert fact[key].isin(dim[key]).all() and product[key].isin(dim[key]).all()
+    assert product["product_sk"].is_unique
+    assert fact["product_sk"].isin(product["product_sk"]).all()

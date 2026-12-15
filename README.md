@@ -29,7 +29,7 @@
 | Price-alert stream latency, Kafka source (event → alert written) | **p50 6.1 s / p95 19.9 s** (73/73 alerts, simulated load) | `python -m spark.streaming.measure_latency --source kafka` (2 s micro-batches; file source measured earlier: p50 2.3 s / p95 8.8 s) |
 | DWH load into PostgreSQL 15 (Docker) | **8 tables, 7 foreign keys, 9 views**; two consecutive loads, no error | `python -m data_warehouse.load_gold_to_postgres` (full rebuild in one transaction) |
 | Scheduled run in Airflow (Docker, custom image) | crawl DAG → ETL DAG → DWH load: **12 / 12 tasks**, ETL **7 min 35 s** | Airflow 2.8 LocalExecutor; run of 2026-12-15, see `docs/journal.md` |
-| Automated tests | **64 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
+| Automated tests | **66 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
 
 ---
 
@@ -155,7 +155,7 @@ The other test files cover crawler parsing, price-change detection (same event I
 - Two crawl days so far, 29 days apart, both started by hand. The Airflow schedule exists and its DAGs ran end to end on 2026-12-15, but on a day that was already crawled (0 new requests); a scheduled run on a new day and a week of unattended runs are still to be observed. Airflow runs on a personal machine, so a day when the machine is off has no data. The pipeline has to run once per crawl day: Silver keeps only the latest state, so two crawl days ingested in one run produce a snapshot for the newer day only.
 - `quantity_sold` (all-time, as shown by Tiki) is not monotonic: it fell for 104 products between the two days, almost all of them products whose seller or subcategory changed. Day-over-day sales cannot be derived from it yet.
 - Reviews are fetched best-scored first, 20 per product, so on later days some new reviews are missed.
-- Power BI reads the exported Excel/CSV files, not PostgreSQL. The model changes for multi-day data (facts joined on `product_sk`, latest-day measures) are generated and checked by file-level tests, but the report has not been reopened in Power BI Desktop since.
+- Power BI reads the exported Excel/CSV files, not PostgreSQL. The model was checked in Power BI Desktop by querying its engine after a refresh (relationships, measures, numbers equal to the SQL views); the pages were not reviewed visual by visual.
 - MinIO/S3A settings exist but the `hadoop-aws` jar is not wired in; storage is the local filesystem.
 - Telegram failure notifications are implemented and unit-tested with a fake HTTP call; no real message has been sent because no bot token is configured.
 - The Airflow image (`docker/airflow/Dockerfile`) is about 3.7 GB and each Spark task starts its own local driver, so the ETL takes about 8.5 minutes in Airflow against about 2.5 minutes in one local session.

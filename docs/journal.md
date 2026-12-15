@@ -11,7 +11,7 @@
 | Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 còn chờ đủ 7 ngày tự chạy (Airflow, Kafka, PostgreSQL đang chạy, hai DAG đang bật) |
 | Dữ liệu đang có | 2 ngày crawl (16/11 và 15/12): 2.172 sản phẩm, 4.172 snapshot giá, 8.175 review |
 | Lần chạy pipeline gần nhất | 2026-12-15, trong Airflow: 12/12 task, 7 phút 35 giây, 268 sự kiện đổi giá thật qua Kafka, 5 cảnh báo thật trong DWH |
-| Việc kế tiếp | Xem lần chạy theo lịch 09:00 ngày 16/12 (lần crawl thật đầu tiên trong container); mở báo cáo trong Power BI Desktop |
+| Việc kế tiếp | Xem lần chạy theo lịch 09:00 ngày 16/12 (lần crawl thật đầu tiên trong container); lưu báo cáo Power BI đang mở nếu muốn giữ dữ liệu đã làm mới |
 
 ## Cách viết một mục
 
@@ -244,4 +244,35 @@ Với hai ngày dữ liệu, mọi phép cộng trên `fact_product_snapshot` đ
 - Lần crawl kế tiếp (09:00 ngày 16/12) sẽ là lần đầu bước phát hiện chạy trên hai ngày liên tiếp.
 - Chưa mở Power BI Desktop để xem trang cảnh báo với 5 dòng thật.
 - Một lần chạy toàn bộ test bị treo hơn 10 phút ngay khi Spark khởi động (tiến trình Java gần như không dùng CPU); dừng đi và chạy lại thì 64 test đều qua. Chưa tìm được nguyên nhân, chưa lặp lại được.
+- Các thay đổi của mục này chưa commit.
+
+## 2026-12-15 · Giai đoạn 2 (bổ sung) · Kiểm tra CI và Power BI Desktop
+
+**Đã làm**
+- CI trên GitHub: xem kết quả của các commit hôm nay.
+- Power BI: kiểm tra tĩnh (cột của mô hình so với file Excel, khóa của 10 quan hệ), rồi mở `tiki_market_analytics.pbip` trong Power BI Desktop 2.160 và truy vấn thẳng engine của nó (ADOMD) để xem trạng thái quan hệ, lỗi measure và giá trị measure.
+- `dashboard/export_dashboard_data.py`: `integer_keys()` ghi `brand_id`, `seller_id`, `subcategory_id` thành số nguyên, khóa thiếu hoặc không phải số thành thành viên "Unknown" có khóa `-1`.
+- 2 test mới: quy tắc khóa, và file dashboard đã commit không có khóa trống hay dòng mồ côi.
+
+**Vì sao**
+Các thay đổi mô hình ở giai đoạn 2 mới được kiểm bằng test đọc file `.tmdl`, chưa chạy trên engine thật.
+
+**Sự cố giữa chừng**
+- Power BI từ chối làm mới: "Column 'seller_id' in Table 'dim_seller' contains blank values". 115 sản phẩm của ngày 15/12 không có người bán và ngành hàng phụ; lakehouse dùng khóa chữ `unknown` (và chuỗi rỗng cho ngành hàng phụ), còn mô hình Power BI khai báo các cột này là số nguyên, nên giá trị chữ thành trống. Kiểm tra tĩnh bằng pandas không thấy vì với pandas đó vẫn là giá trị hợp lệ.
+- Lần đầu nối nhầm vào một dịch vụ Analysis Services khác có sẵn trên máy (cơ sở dữ liệu `SSAS_Accident`). Chỉ có truy vấn đọc được gửi và đều bị từ chối; lệnh làm mới chưa chạy ở đó. Script sau đó chỉ nối tới engine là tiến trình con của Power BI Desktop.
+
+**Kết quả**
+- CI: 5 commit hôm nay (`3d375bd`, `6ffc2d2`, `fdfc0f9`, `01eb3bd`, `0925fc3`) đều thành công.
+- Power BI Desktop sau khi làm mới: 4.172 dòng snapshot, 2 ngày crawl, 2.344 dòng `dim_product`, 8.175 review, 5 cảnh báo, 4.748 ngày. 10 quan hệ sẵn sàng, không measure nào lỗi.
+- Measure (ngày 20261215): doanh thu ước tính 82.455.188.154; số lượng bán 203.250; điểm trung bình 4,4869; 2.172 SKU; số review trung bình 19,24. Khớp view SQL và số tính bằng pandas.
+- Không cộng dồn: tổng không lọc là 165,33 tỷ, measure trả 82,46 tỷ; chọn ngày 16/11 thì trả 82,88 tỷ.
+- Quan hệ qua `product_sk`: 4.172/4.172 snapshot và 8.175/8.175 review nối được với `dim_product`; 172 sản phẩm có hai phiên bản.
+- Trang cảnh báo: 5 dòng giảm giá thật.
+- Toàn bộ test: 66 đạt.
+
+**Còn lại / phát sinh**
+- Chưa xem từng trang, từng biểu đồ (bố cục, định dạng); mới kiểm ở tầng mô hình.
+- Báo cáo đang mở trong Power BI Desktop với dữ liệu đã làm mới nhưng chưa lưu. Lưu thì `cache.abf` thay đổi.
+- Gốc của vấn đề nằm ở Silver: sản phẩm thiếu ngành hàng phụ có khóa là chuỗi rỗng thay vì `unknown`. DWH vẫn nạp được vì khóa rỗng có trong `dim_subcategory`, nhưng nên chuẩn hóa ở Silver.
+- 115 sản phẩm không có người bán là các sản phẩm của ngày 15/12; chưa kiểm tra có phải đều là sản phẩm đã rời danh sách hay không.
 - Các thay đổi của mục này chưa commit.

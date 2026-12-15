@@ -62,12 +62,39 @@ def strip_tz(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+# The Power BI model types these keys as whole numbers. The lakehouse keeps them as text and
+# uses 'unknown' (or an empty value) when a product has no seller / subcategory / brand.
+# Power BI turns a non-numeric key into a blank and then refuses to load the dimension
+# ("blank values ... on the one side of a many-to-one relationship"), so every such key
+# becomes the unknown member -1, in the dimensions and in the facts alike.
+KEY_COLUMNS = ["brand_id", "seller_id", "subcategory_id"]
+UNKNOWN_KEY = -1
+NAME_COLUMNS = {"brand_id": "brand_name", "seller_id": "seller_name", "subcategory_id": "subcategory_name"}
+
+
+def integer_keys(df: pd.DataFrame) -> pd.DataFrame:
+    """Dimension keys as integers, with -1 for missing or non-numeric values."""
+    df = df.copy()
+    for col in KEY_COLUMNS:
+        if col not in df.columns:
+            continue
+        numeric = pd.to_numeric(df[col], errors="coerce")
+        unknown = numeric.isna()
+        df[col] = numeric.fillna(UNKNOWN_KEY).astype("int64")
+        name_col = NAME_COLUMNS[col]
+        if name_col in df.columns:  # a dimension table: one clearly named unknown row
+            blank_name = df[name_col].isna() | (df[name_col].astype(str).str.strip() == "")
+            df.loc[unknown & blank_name, name_col] = "Unknown"
+            df = df.drop_duplicates(subset=[col], keep="first")
+    return df
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     xlsx = OUT_DIR / "tiki_market_dwh_gold.xlsx"
     with pd.ExcelWriter(xlsx, engine="openpyxl") as writer:
         for sheet, (table, cols) in SHEETS.items():
-            df = strip_tz(pd.read_parquet(SERVING_DIR / f"{table}.parquet")[cols])
+            df = integer_keys(strip_tz(pd.read_parquet(SERVING_DIR / f"{table}.parquet")[cols]))
             df.to_excel(writer, sheet_name=sheet, index=False)
             df.to_csv(OUT_DIR / f"{sheet}.csv", index=False, encoding="utf-8")
             logger.info("%-26s %6d rows", sheet, len(df))
