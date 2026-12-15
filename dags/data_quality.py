@@ -213,3 +213,23 @@ def run_silver_quality_gate_delta(
         report_output_file,
         source_label="delta",
     )
+
+
+def main():
+    """Run the gate on the Silver Delta tables; a failed gate ends with a non-zero exit code."""
+    from spark.config import LAKEHOUSE_DIR, SILVER_PATH
+    from spark.spark_session import get_spark_session
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+    spark = get_spark_session("quality_gate")
+    try:
+        summary = run_silver_quality_gate_delta(
+            spark, SILVER_PATH, LAKEHOUSE_DIR / "silver_quality_report.json"
+        )
+    finally:
+        spark.stop()
+    print(f"Data Quality Gate PASSED: {summary['passed']}/{summary['total_checks']} checks.")
+
+
+if __name__ == "__main__":
+    main()

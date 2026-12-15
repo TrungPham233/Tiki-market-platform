@@ -10,6 +10,7 @@ IF "%1"=="crawl" GOTO crawl
 IF "%1"=="medallion" GOTO medallion
 IF "%1"=="dwh" GOTO dwh
 IF "%1"=="dashboard" GOTO dashboard
+IF "%1"=="airflow" GOTO airflow
 IF "%1"=="all" GOTO all
 GOTO help
 
@@ -53,6 +54,13 @@ python dashboard/export_dashboard_data.py
 python dashboard/generate_pbip_dashboards.py
 GOTO end
 
+:airflow
+REM Docker Desktop must be running. First build takes several minutes.
+echo Starting PostgreSQL and Airflow (UI: http://localhost:8085, user admin / admin)...
+docker compose up -d --build postgres airflow
+echo DAGs start paused. Switch on tiki_daily_market_crawl and tiki_medallion_etl_pipeline in the UI.
+GOTO end
+
 :all
 echo Executing End-to-End Pipeline...
 call %0 medallion
@@ -63,7 +71,7 @@ echo All tasks executed successfully!
 GOTO end
 
 :help
-echo Usage: run.bat [test ^| crawl [max_products] ^| medallion ^| dwh ^| dashboard ^| all]
+echo Usage: run.bat [test ^| crawl [max_products] ^| medallion ^| dwh ^| dashboard ^| airflow ^| all]
 echo.
 echo Commands:
 echo   test       Run pytest suite (unit + PySpark/Delta integration tests)
@@ -71,6 +79,7 @@ echo   crawl      Crawl today's snapshot of Tiki products + new reviews (optiona
 echo   medallion  Execute the PySpark + Delta Lake Medallion pipeline
 echo   dwh        Sync serving-layer Parquet into PostgreSQL/SQLite Data Warehouse
 echo   dashboard  Refresh Power BI source data and regenerate the PBIP report
+echo   airflow    Start PostgreSQL + Airflow in Docker (daily crawl and ETL on a schedule)
 echo   all        Run entire end-to-end pipeline and test suite
 GOTO end
 

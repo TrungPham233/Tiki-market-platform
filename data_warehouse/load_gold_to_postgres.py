@@ -66,6 +66,11 @@ def get_db_engine():
         logger.info("Connected to PostgreSQL DWH at %s:%s/%s", pg_host, pg_port, pg_db)
         return engine, "postgres"
     except Exception as err:
+        if os.getenv("DWH_REQUIRE_POSTGRES", "false").lower() == "true":
+            raise RuntimeError(
+                f"PostgreSQL at {pg_host}:{pg_port}/{pg_db} is not reachable and "
+                "DWH_REQUIRE_POSTGRES=true forbids the SQLite fallback"
+            ) from err
         logger.warning("Could not connect to PostgreSQL (%s). Falling back to local SQLite DWH.",
                        str(err).splitlines()[0])
         sqlite_path = Path(__file__).resolve().parent.parent / "data" / "tiki_dwh.db"

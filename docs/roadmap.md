@@ -21,7 +21,7 @@ Mục tiêu: pipeline tự chạy mỗi ngày trên dữ liệu thật, tích l�
 |:---|:---|:---|:---|
 | 1 | Crawl hằng ngày chạy thật | ✅ Xong (2026-12-15) | — |
 | 2 | Hạ nguồn đúng với dữ liệu nhiều ngày | ✅ Xong (2026-12-15), trừ bước mở lại báo cáo trong Power BI Desktop | 1 (cần ngày thứ hai để kiểm chứng) |
-| 3 | Chạy tự động trên hạ tầng thật | ⬜ Chưa bắt đầu | 1 |
+| 3 | Chạy tự động trên hạ tầng thật | 🟡 Đang làm: đã chạy được trong Airflow, đang chờ đủ 7 ngày tự chạy | 1 |
 | 4 | Streaming dùng dữ liệu thật | ⬜ Chưa bắt đầu | 1, 3 |
 | 5 | Mở rộng (tùy chọn) | ⬜ Chưa bắt đầu | 3 |
 
@@ -93,15 +93,27 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 ## Giai đoạn 3: Chạy tự động trên hạ tầng thật
 
 **Việc cần làm**
-- [ ] Image Airflow riêng có Java 17, PySpark và `requirements.txt`.
-- [ ] docker-compose: mount thêm `data_collection`, `kafka_pipeline`, `data_warehouse`; tách cơ sở dữ liệu metadata của Airflow khỏi `tiki_dwh`.
-- [ ] Thêm bước nạp DWH vào DAG ETL (hiện DAG dừng ở xuất Parquet).
-- [ ] Báo lỗi DAG qua Telegram.
-- [ ] Power BI đọc trực tiếp từ PostgreSQL.
+- [x] Image Airflow riêng có Java 17, PySpark và `requirements.txt` (`docker/airflow/Dockerfile`; mã dự án chạy trong virtualenv riêng vì Airflow 2.8 không dùng được SQLAlchemy 2).
+- [x] docker-compose: mount thêm `data_collection`, `kafka_pipeline`, `data_warehouse`, `dashboard`; cơ sở dữ liệu metadata của Airflow tách khỏi `tiki_dwh` (cơ sở dữ liệu `airflow`).
+- [x] DAG crawl kích hoạt DAG ETL khi crawl xong, thay cho hai lịch cố định cách nhau 2 giờ.
+- [x] Thêm bước nạp DWH và bước làm mới file nguồn dashboard vào DAG ETL.
+- [x] Báo lỗi DAG qua Telegram (`dags/alerting.py`). Mã đã có và đã test bằng lời gọi giả; **chưa gửi tin thật** vì chưa có token.
+- [ ] Điền `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` vào `.env` và thử một tin thật (cần chủ dự án tạo bot).
+- [ ] Theo dõi 7 ngày tự chạy liên tiếp; lần chạy theo lịch đầu tiên trên một ngày mới là 09:00 ngày 16/12.
+- [ ] Thử cố tình làm hỏng dữ liệu trong Airflow để xem cổng chất lượng chặn và có thông báo (hiện mới có test tự động cho cổng, và một lần task lỗi thật cho phần thông báo).
+- [ ] Power BI đọc trực tiếp từ PostgreSQL (chưa làm: không kiểm được nếu không mở Power BI Desktop; tạm thời DAG tự làm mới file Excel/CSV mỗi ngày).
 
 **Xong khi:** hai DAG tự chạy 7 ngày liên tiếp không cần can thiệp tay, và một lần cố tình làm hỏng dữ liệu thì cổng chất lượng chặn lại và có thông báo.
 
+**Kết quả đo ngày 2026-12-15:** DAG crawl chạy theo lịch (ngày đã crawl rồi nên không gửi request mới, 82 giây), tự kích hoạt DAG ETL; ETL 11/11 task thành công trong 8 phút 33 giây; DWH giữ nguyên số dòng sau hai lần chạy (không nhân đôi). Chi tiết ở [journal.md](journal.md).
+
 **Tài liệu cập nhật cùng lúc:** `system_design.md` (mục 4b, cổng), README (Quick start, Known limitations).
+
+**Phát sinh, chuyển sang giai đoạn sau**
+- Airflow chạy trên máy cá nhân: ngày nào không bật máy (hoặc không mở Docker Desktop) thì mất dữ liệu ngày đó. Muốn chạy đều cần một máy luôn bật (ví dụ máy chủ cloud; cần thử xem Tiki có chặn địa chỉ IP của trung tâm dữ liệu không).
+- Chạy lại crawl trong cùng một ngày ghi đè bản tóm tắt của lần chạy trước trong `data/raw/crawl_summaries/` (số liệu lần đầu bị thay bằng số 0).
+- Mỗi task Spark khởi động một driver riêng nên ETL trong Airflow chậm hơn chạy tay (8,5 phút so với 2,5 phút). Chấp nhận được ở quy mô này.
+- Checkpoint của stream nguồn file gắn với đường dẫn tuyệt đối, nên máy Windows và container dùng hai checkpoint riêng. Nên chọn một nơi chạy chính (Airflow).
 
 ---
 
@@ -129,6 +141,5 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 
 ## Việc nhỏ chưa xếp giai đoạn
 
-- `dags/dag_medallion_etl.py` dùng `provide_context=True`, tham số đã lỗi thời ở Airflow 2.
 - Repo đang chứa file nhị phân: `hadoop/bin/*`, `data/tiki_dwh.db`, `dashboard/.../cache.abf`.
 - `.env.example` có `TIKI_API_BASE_URL` nhưng mã không đọc biến này.

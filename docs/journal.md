@@ -8,10 +8,10 @@
 | | |
 |:---|:---|
 | Cập nhật lần cuối | 2026-12-15 |
-| Giai đoạn hiện tại | Giai đoạn 1 và 2 xong; kế tiếp là giai đoạn 3 (chạy tự động trên hạ tầng thật) |
+| Giai đoạn hiện tại | Giai đoạn 3 đang làm: Airflow đã chạy trong Docker, hai DAG đang bật, chờ đủ 7 ngày tự chạy |
 | Dữ liệu đang có | 2 ngày crawl (16/11 và 15/12): 2.172 sản phẩm, 4.172 snapshot giá, 8.175 review |
-| Lần chạy pipeline gần nhất | 2026-12-15, 12/12 kiểm tra chất lượng đạt; DWH (PostgreSQL và SQLite) và file nguồn dashboard đã có dữ liệu ngày 15/12 |
-| Việc kế tiếp | Mở báo cáo trong Power BI Desktop để kiểm tra quan hệ và measure mới; sau đó giai đoạn 3 (image Airflow, lên lịch crawl hằng ngày) |
+| Lần chạy pipeline gần nhất | 2026-12-15, trong Airflow: 11/11 task, 8 phút 33 giây, 12/12 kiểm tra chất lượng đạt, DWH PostgreSQL đã nạp |
+| Việc kế tiếp | Xem lần chạy theo lịch 09:00 ngày 16/12 (lần crawl thật đầu tiên trong container); điền token Telegram; mở báo cáo trong Power BI Desktop |
 
 ## Cách viết một mục
 
@@ -156,3 +156,44 @@ Với hai ngày dữ liệu, mọi phép cộng trên `fact_product_snapshot` đ
 - So với ngày 16/11, CR5 giảm từ 74,1% xuống 71,1% và thị phần Philips từ 16,5% xuống 9,6%. Một phần có thể do `quantity_sold` không ổn định (xem giai đoạn 1), nên chưa nên đọc đây là biến động thị trường.
 - Container PostgreSQL và volume `tiki-market-platform_postgres_data` đang còn chạy trên máy.
 - Các thay đổi mã và tài liệu của giai đoạn 1 và 2 chưa commit.
+
+## 2026-12-15 · Giai đoạn 3 · Airflow chạy thật trong Docker
+
+**Đã làm**
+- `docker/airflow/Dockerfile`: image Airflow 2.8.3 thêm Java 17 và một virtualenv riêng (`/opt/project-venv`) cài từ `requirements.txt`. Jar Delta Lake được tải sẵn lúc build. `.dockerignore` để lúc build không phải gửi thư mục dữ liệu.
+- `docker-compose.yml`: dịch vụ `airflow` build từ image trên, chạy scheduler và webserver, mount đủ các thư mục mã; metadata nằm ở cơ sở dữ liệu `airflow` do dịch vụ một lần `airflow-db-init` tạo. Giới hạn bộ nhớ 4 GB. DAG mới ở trạng thái tạm dừng cho tới khi bật trong giao diện.
+- `dags/pipeline_tasks.py`: danh sách task dùng chung (mỗi task là "chạy module này của dự án"), không phụ thuộc Airflow nên test được.
+- `dags/dag_daily_market_crawl.py`: 3 bước crawl rồi kích hoạt DAG ETL. Bỏ bước giả lập giá và đẩy Kafka khỏi DAG hằng ngày (giai đoạn 4 sẽ quyết định số phận của chúng).
+- `dags/dag_medallion_etl.py`: không còn lịch riêng; 9 task Spark chạy nối tiếp, sau đó nạp PostgreSQL và làm mới file nguồn dashboard. Cổng chất lượng thành một lệnh chạy được (`python -m dags.data_quality`), lỗi thì không thử lại.
+- `dags/alerting.py`: `on_failure_callback` ghi log và gửi Telegram nếu có cấu hình; không bao giờ làm task lỗi thêm, không ghi token ra log.
+- Loader: `DWH_REQUIRE_POSTGRES=true` thì báo lỗi thay vì lặng lẽ chuyển sang SQLite.
+- `run.bat airflow`; `.env.example` thêm `CRAWL_MAX_PRODUCTS` (mặc định 2.000 trong Airflow, 0 là cả ngành hàng).
+- `tests/test_orchestration.py`: 16 test.
+
+**Vì sao**
+- Hai DAG cũ chạy theo hai giờ cố định (02:00 và 04:00 UTC): crawl kéo dài hơn 2 giờ thì ETL đọc file đang ghi dở. Cho crawl kích hoạt ETL thì pipeline chạy đúng một lần cho mỗi ngày crawl, đúng ràng buộc đã ghi ở giai đoạn 1.
+- Virtualenv riêng: Airflow 2.8 buộc SQLAlchemy dưới 2, còn loader của dự án cần SQLAlchemy 2. Tách ra thì trong container, trên máy và trên CI dùng cùng một bộ thư viện.
+
+**Sự cố giữa chừng**
+- Build image lỗi lần đầu: image Airflow đặt `PIP_USER=true`, pip từ chối chế độ này trong virtualenv. Sửa bằng `PIP_USER=false` cho bước cài.
+- Task stream lỗi trong container: `Wrong basePath /opt/airflow/data/raw/price_events for the root path: file:/E:/...`. Checkpoint của nguồn file lưu đường dẫn tuyệt đối của từng file đã đọc, nên checkpoint tạo trên Windows không dùng được trong container. Sửa: tên checkpoint gắn với vị trí thư mục sự kiện (`checkpoint_path()`); đọc lại cùng sự kiện từ hai nơi không tạo cảnh báo trùng vì ghi bằng MERGE theo `alert_id`.
+- Phát hiện README ở commit `6ffc2d2` còn sót bảng số liệu ngày 16/11 nằm dưới bảng mới (lỗi của lệnh thay thế văn bản ở giai đoạn 2). Đã xóa phần sót.
+
+**Kết quả** (đo trong container, Docker Desktop cấp 7,9 GB RAM)
+- Image `tiki-airflow:2.8.3-spark3.5`: 3,7 GB. Hai DAG nạp không lỗi (`airflow dags list-import-errors` trống).
+- Lần ETL thứ nhất (kích hoạt tay): 7 task đầu thành công, cổng chất lượng 12/12, dừng ở task stream vì lỗi checkpoint nói trên. Lần lỗi này cũng là lần thử thật của phần thông báo: log có dòng `Tiki pipeline: task FAILED` và `Telegram is not configured ... message not sent`. Sau khi sửa, chạy tiếp từ task lỗi, 11/11 thành công.
+- Chuỗi tự động: bật DAG crawl, Airflow tự tạo lần chạy theo lịch; vì ngày 15/12 đã crawl xong nên cả ba bước chỉ tiếp tục từ file có sẵn (0 request tới Tiki, 82 giây), rồi tự kích hoạt ETL. ETL lần hai: 11/11 task, 8 phút 33 giây.
+- Sau hai lần ETL trong Airflow, PostgreSQL vẫn 4.172 snapshot, 2.344 dòng `dim_product`, 8.175 review, 172 cảnh báo (172 `alert_id` khác nhau): không nhân đôi. View tổng quan vẫn 82,46 tỷ đồng cho ngày 15/12.
+- Metadata Airflow: 42 bảng trong cơ sở dữ liệu `airflow`, 0 bảng trong schema `public` của `tiki_dwh`.
+- Toàn bộ test: 62 đạt.
+
+**Còn lại / phát sinh**
+- **Tiêu chí của giai đoạn 3 chưa đạt:** chưa có 7 ngày tự chạy, và chưa thử làm hỏng dữ liệu trong Airflow.
+- Chưa có lần crawl thật nào chạy trong container (lần hôm nay không gửi request). Lần đầu sẽ là 09:00 ngày 16/12 nếu máy bật và Docker Desktop đang mở.
+- Chưa gửi tin Telegram thật: cần chủ dự án tạo bot và điền `.env`, sau đó khởi động lại dịch vụ `airflow`.
+- Power BI nối thẳng PostgreSQL chưa làm.
+- Hai DAG đang bật; container `tiki-postgres` và `tiki-airflow` đang chạy trên máy, tự khởi động lại cùng Docker Desktop.
+- Lần chạy lại hôm nay đã ghi đè ba file tóm tắt crawl của ngày 15/12 bằng số liệu của lần chạy tiếp (0 request). Số liệu lần crawl thật vẫn còn trong mục nhật ký giai đoạn 1.
+- Bản sao lưu lakehouse trước khi chạy Airflow nằm ở `data/_backups/lakehouse_before_airflow_20261215` (không vào git), xóa được khi không cần.
+- Checkpoint cũ `data/lakehouse/_checkpoints/price_alerts_files` không còn được dùng.
+- Các thay đổi của mục này chưa commit.

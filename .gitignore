@@ -47,3 +47,6 @@ airflow.db
 .DS_Store
 Thumbs.db
 
+
+# Local safety copies made before risky runs
+data/_backups/

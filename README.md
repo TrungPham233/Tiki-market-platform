@@ -27,7 +27,8 @@
 | Re-run on unchanged data | **0** new Bronze rows, **0** SCD2 changes | MERGE-based, idempotent (measured on day 1; covered by tests) |
 | Price-alert stream latency (event → alert written) | **p50 2.3 s / p95 8.8 s** (78/78 alerts) | `python -m spark.streaming.measure_latency` (file source, 2 s micro-batches) |
 | DWH load into PostgreSQL 15 (Docker) | **8 tables, 7 foreign keys, 9 views**; two consecutive loads, no error | `python -m data_warehouse.load_gold_to_postgres` (full rebuild in one transaction) |
-| Automated tests | **46 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
+| Scheduled run in Airflow (Docker, custom image) | crawl DAG → ETL DAG → DWH load: **11 / 11 tasks**, ETL **8 min 33 s** | Airflow 2.8 LocalExecutor; run of 2026-12-15, see `docs/journal.md` |
+| Automated tests | **62 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
 
 ---
 
@@ -67,7 +68,7 @@
                                    SERVING  (Parquet export) ─► PostgreSQL / SQLite DWH ─► Power BI (PBIP)
 ```
 
-Orchestration: `dags/dag_medallion_etl.py` (Airflow) or `spark/run_medallion_pipeline.py` (same tasks, one local SparkSession).
+Orchestration: Airflow in Docker (`run.bat airflow`). `dags/dag_daily_market_crawl.py` runs every day at 09:00 Vietnam time and then starts `dags/dag_medallion_etl.py`, which ends with the DWH load and the dashboard source refresh; a failed task is logged and, if configured, sent to Telegram. `spark/run_medallion_pipeline.py` runs the same Spark steps by hand in one local SparkSession.
 
 ---
 
@@ -98,14 +99,6 @@ Numbers below come from the Gold aggregates and use the **latest crawl day only*
 | **BQ6 Negative reviews** | Of **731** 1–2★ reviews, keyword rules tag **10.7%** as after-sales (returns/refunds/CS) and **13.7%** as product defects | Most negative reviews match neither keyword list, so the rules need a better classifier before drawing conclusions |
 | **Price changes (new)** | **268** of the 2,000 products seen on both days changed selling price in 29 days: 133 down, 135 up, 5 down by 30% or more | First real price history; `analytics.vw_price_changes` |
 
----|:---|:---|
-| **BQ2 Brand concentration** | Top 5 brands = **74.1%** of estimated revenue across **281** brands (Lock&Lock 27.8%, Sunhouse 20.9%, Philips 16.5%, Damas 5.9%, Kemei 3.1%) | A few brands dominate; the long tail is very long |
-| **1P vs 3P** | **Tiki Trading** = **69.7%** of estimated revenue (206 sellers in total) | First-party selling dominates the category |
-| **BQ1 Discount vs sales** | Median units sold: **2** at 0–10% discount (1,600 SKUs) vs **17** at 30–50% (222 SKUs) and **17** above 50% (60 SKUs). Average rating does not drop with deeper discounts (4.43 → 4.79) | Deep discounts go together with higher sales; no saturation above 50% is visible in this data (correlation, not causation) |
-| **BQ3 Quality watchlist** | **67** SKUs with ≥ 5 reviews and rating < 4.5 | Candidates for a vendor quality check |
-| **BQ4 Assortment gaps** | **59 of 159** subcategory × price-segment cells have no product | Where the category has no offer at a price point |
-| **BQ6 Negative reviews** | Of **693** 1–2★ reviews, keyword rules tag **10.5%** as after-sales (returns/refunds/CS) and **13.9%** as product defects | Most negative reviews match neither keyword list, so the rules need a better classifier before drawing conclusions |
-
 ---
 
 ## ⚡ Quick start
@@ -116,6 +109,9 @@ run.bat crawl 2000                       # today's snapshot: products + new revi
 run.bat medallion                        # Bronze → Silver → Quality Gate → Gold → Stream → Serving
 run.bat dwh                              # load serving layer into PostgreSQL (SQLite fallback)
 run.bat dashboard                        # refresh Power BI sources
+
+# or let Airflow do all of the above every day (needs Docker Desktop running)
+run.bat airflow                          # PostgreSQL + Airflow, UI at http://localhost:8085 (admin / admin)
 run.bat test                             # unit + Spark/Delta integration tests
 python -m spark.streaming.measure_latency   # reproduce the streaming latency benchmark
 ```
@@ -144,7 +140,7 @@ python -m spark.streaming.price_alert_stream --source kafka --trigger continuous
 | `test_structured_streaming_price_alerts` | correct alerts from a file stream; restart from checkpoint reprocesses nothing |
 | `test_quality_gate_reads_delta_and_blocks_bad_data` | duplicate keys in Silver Delta stop the pipeline |
 
-The other test files cover crawler parsing, Kafka JSON-schema validation, quality checks, the DWH loader and views (on two-day data: KPIs use the latest crawl day only, a second load does not fail) and the Power BI project files (facts join `dim_product` on `product_sk`). CI (GitHub Actions) runs everything with Java 17 + Python 3.11.
+The other test files cover crawler parsing, Kafka JSON-schema validation, quality checks, the orchestration (task lists point at real modules, docker-compose mounts what they need, failure notification with and without Telegram), the DWH loader and views (on two-day data: KPIs use the latest crawl day only, a second load does not fail) and the Power BI project files (facts join `dim_product` on `product_sk`). CI (GitHub Actions) runs everything with Java 17 + Python 3.11.
 
 ---
 
@@ -153,12 +149,13 @@ The other test files cover crawler parsing, Kafka JSON-schema validation, qualit
 - **Sample, not the full category:** both crawls used a 2,000-product cap (`run.bat crawl 2000`). Tiki reports at most 2,000 items per query, so the bisection split the category into 10 price intervals, and these are crawled from low to high price; the cap was reached at 1.3M VND. The findings therefore describe the lower-priced part of the category. Remove the cap to collect everything.
 - Runs Spark in `local[*]` mode on one machine; the docker-compose Spark cluster is not used by the jobs yet.
 - Price-change events are **simulated** from real crawled products (Tiki has no public price-change feed). The latency benchmark uses the file source; the Kafka source is implemented but was not part of the benchmark.
-- Two crawl days so far, 29 days apart, started by hand; there is no schedule yet. The pipeline has to run once per crawl day: Silver keeps only the latest state, so two crawl days ingested in one run produce a snapshot for the newer day only.
+- Two crawl days so far, 29 days apart, both started by hand. The Airflow schedule exists and its DAGs ran end to end on 2026-12-15, but on a day that was already crawled (0 new requests); a scheduled run on a new day and a week of unattended runs are still to be observed. Airflow runs on a personal machine, so a day when the machine is off has no data. The pipeline has to run once per crawl day: Silver keeps only the latest state, so two crawl days ingested in one run produce a snapshot for the newer day only.
 - `quantity_sold` (all-time, as shown by Tiki) is not monotonic: it fell for 104 products between the two days, almost all of them products whose seller or subcategory changed. Day-over-day sales cannot be derived from it yet.
 - Reviews are fetched best-scored first, 20 per product, so on later days some new reviews are missed.
 - Power BI reads the exported Excel/CSV files, not PostgreSQL. The model changes for multi-day data (facts joined on `product_sk`, latest-day measures) are generated and checked by file-level tests, but the report has not been reopened in Power BI Desktop since.
 - MinIO/S3A settings exist but the `hadoop-aws` jar is not wired in; storage is the local filesystem.
-- The stock `apache/airflow` image has no Java/PySpark, so DAG tasks need a custom image; `dags/local_dag_runner.py` runs the same tasks locally.
+- Telegram failure notifications are implemented and unit-tested with a fake HTTP call; no real message has been sent because no bot token is configured.
+- The Airflow image (`docker/airflow/Dockerfile`) is about 3.7 GB and each Spark task starts its own local driver, so the ETL takes about 8.5 minutes in Airflow against about 2.5 minutes in one local session.
 - Spark 3.5 Python workers do not run on Python 3.12 on Windows; the pipeline avoids Python UDFs, so it works there anyway.
 
 ---

@@ -1,74 +1,68 @@
 """
-Airflow DAG: Daily E-Commerce Market Crawler & Kafka Ingestion.
+Airflow DAG: daily crawl of the Tiki category.
 
-Schedule: 02:00 AM UTC Daily.
-Orchestrates:
-1. crawl_product_ids: Scrapes active product IDs across price partitions.
-2. crawl_product_details: Fetches deep specifications, prices, sellers, and brands.
-3. crawl_reviews: Fetches customer feedback and ratings.
-4. simulate_price_events: Generates real-time price fluctuation events.
-5. publish_to_kafka: Publishes payloads into Kafka topics.
+Schedule: 02:00 UTC (09:00 in Vietnam), once a day.
+
+  crawl_product_ids -> crawl_product_details -> crawl_reviews -> trigger_medallion_etl
+
+- Each run writes one set of files for the crawl day (Vietnam calendar day). A retry or a
+  second run on the same day resumes from those files instead of starting over.
+- The crawler exits with an error when Tiki refuses requests (HTTP 403 several times in a
+  row), which fails the task and sends a notification.
+- When the crawl is done it starts the ETL DAG, so the pipeline runs exactly once per
+  crawl day and never on half-written files.
+- CRAWL_MAX_PRODUCTS caps the listing (empty or 0 = the whole category).
 """
 from datetime import datetime, timedelta
+
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-from airflow.operators.python import PythonOperator
+from airflow.operators.trigger_dagrun import TriggerDagRunOperator
+
+from dags.alerting import notify_failure
+from dags.pipeline_tasks import (
+    CRAWL_DAG_ID, CRAWL_SCHEDULE, ETL_DAG_ID, PROJECT_DIR, command, crawl_tasks,
+)
 
 default_args = {
     "owner": "data_engineering_team",
     "depends_on_past": False,
     "email_on_failure": False,
     "email_on_retry": False,
-    "retries": 2,
-    "retry_delay": timedelta(minutes=5),
+    # One retry, well spaced: a refused crawl should not be hammered again right away.
+    "retries": 1,
+    "retry_delay": timedelta(minutes=30),
+    "on_failure_callback": notify_failure,
 }
 
 with DAG(
-    dag_id="tiki_daily_market_crawl",
+    dag_id=CRAWL_DAG_ID,
     default_args=default_args,
-    description="Daily ingestion pipeline: crawl Tiki products/reviews and stream to Kafka",
-    schedule_interval="0 2 * * *",
-    start_date=datetime(2026, 1, 1),
+    description="Daily crawl of Tiki products and new reviews, then start the ETL",
+    schedule_interval=CRAWL_SCHEDULE,
+    start_date=datetime(2026, 12, 1),
     catchup=False,
-    tags=["tiki", "crawler", "kafka", "ingestion"],
+    max_active_runs=1,
+    tags=["tiki", "crawler", "ingestion"],
 ) as dag:
 
-    # Task 1: Crawl product IDs
-    crawl_ids = BashOperator(
-        task_id="crawl_product_ids",
-        bash_command="python -m data_collection.crawl_product_ids --category-id 1882",
+    previous = None
+    for task in crawl_tasks():
+        operator = BashOperator(
+            task_id=task.task_id,
+            bash_command=command(task),
+            cwd=PROJECT_DIR,
+            append_env=True,
+            execution_timeout=timedelta(hours=8),
+        )
+        if previous is not None:
+            previous >> operator
+        previous = operator
+
+    trigger_etl = TriggerDagRunOperator(
+        task_id="trigger_medallion_etl",
+        trigger_dag_id=ETL_DAG_ID,
+        wait_for_completion=False,
+        retries=0,
     )
-
-    # Task 2: Crawl product details
-    crawl_details = BashOperator(
-        task_id="crawl_product_details",
-        bash_command="python -m data_collection.crawl_product_detail",
-    )
-
-    # Task 3: Crawl customer reviews
-    crawl_reviews = BashOperator(
-        task_id="crawl_reviews",
-        bash_command="python -m data_collection.crawl_reviews --max-reviews-per-product 50",
-    )
-
-    # Task 4: Simulate real-time price fluctuations for streaming
-    simulate_events = BashOperator(
-        task_id="simulate_price_events",
-        bash_command="python -m data_collection.simulate_price_events --count 100 --rate 10",
-    )
-
-    # Task 5: Publish crawled data to Kafka topics (dry-run fallback if cluster offline)
-    publish_products = BashOperator(
-        task_id="publish_products_to_kafka",
-        bash_command="python -m kafka_pipeline.producers.product_producer",
-    )
-
-    publish_reviews = BashOperator(
-        task_id="publish_reviews_to_kafka",
-        bash_command="python -m kafka_pipeline.producers.review_producer",
-    )
-
-    # Dependency graph
-    crawl_ids >> crawl_details >> crawl_reviews >> simulate_events
-    simulate_events >> [publish_products, publish_reviews]
-
+    previous >> trigger_etl

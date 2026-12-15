@@ -1,38 +1,33 @@
 """
-Airflow DAG: Medallion Architecture ETL Pipeline with Automated Quality Gate.
+Airflow DAG: Medallion ETL with a data-quality gate, DWH load and dashboard refresh.
 
-Schedule: 04:00 AM UTC Daily (Triggered after daily crawl).
-Flow:
-  Bronze Ingest
-       │
-       ▼
-  ┌───────────────────────┐
-  │ Parallel Transforms   │
-  │ - Silver Products     │
-  │ - Silver Reviews(NLP) │
-  └───────────┬───────────┘
-              ▼
-   [ DATA QUALITY GATE ]   <-- Fail-Fast: halts pipeline if critical rules fail
-              │
-              ▼
-  Gold Dimensions (SCD2 MERGE)
-              │
-              ▼
-  Gold Facts (point-in-time join to dim_product versions)
-              │
-              ▼
-  Gold Business Aggregations (BQ1 to BQ6)
-              │
-              ▼
-  Price-alert Structured Stream (availableNow) -> Serving export (Parquet for DWH/BI)
+Not scheduled by time: the crawl DAG starts it when a crawl day is complete
+(it can also be started by hand).
 
-Every task is a PySpark job writing Delta Lake tables (MERGE-based, idempotent re-runs).
+  Bronze ingest
+       |
+  Silver products -> Silver reviews (NLP)
+       |
+  [ DATA QUALITY GATE ]   stops the run if a critical rule fails
+       |
+  Gold dimensions (SCD2 MERGE) -> Gold facts -> Gold aggregates
+       |
+  Price-alert stream (availableNow) -> Serving export (Parquet)
+       |
+       +--> load PostgreSQL DWH (tables + analytics views)
+       +--> refresh Power BI source files
+
+Every Spark task is a PySpark job writing Delta Lake tables (MERGE-based, so a retry or
+a manual re-run does not duplicate data). Tasks run one at a time: each starts a local
+Spark driver, and two of them do not fit in the container's memory.
 """
 from datetime import datetime, timedelta
-from pathlib import Path
+
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-from airflow.operators.python import PythonOperator
+
+from dags.alerting import notify_failure
+from dags.pipeline_tasks import ETL_DAG_ID, ETL_TASKS, PROJECT_DIR, PUBLISH_TASKS, command
 
 default_args = {
     "owner": "data_engineering_team",
@@ -41,91 +36,41 @@ default_args = {
     "email_on_retry": False,
     "retries": 1,
     "retry_delay": timedelta(minutes=3),
+    "on_failure_callback": notify_failure,
 }
 
+# Retrying cannot repair bad data; fail at once and notify.
+NO_RETRY = {"data_quality_gate"}
 
-def execute_quality_gate(**context):
-    """Run the 12 quality checks on the Silver Delta tables; raises to stop the DAG."""
-    from dags.data_quality import run_silver_quality_gate_delta
-    from spark.config import LAKEHOUSE_DIR, SILVER_PATH
-    from spark.spark_session import get_spark_session
 
-    spark = get_spark_session("airflow_quality_gate")
-    try:
-        summary = run_silver_quality_gate_delta(
-            spark, SILVER_PATH, LAKEHOUSE_DIR / "silver_quality_report.json"
-        )
-    finally:
-        spark.stop()
-    print(f"Data Quality Gate PASSED: {summary['passed']}/{summary['total_checks']} checks.")
+def bash_task(task) -> BashOperator:
+    return BashOperator(
+        task_id=task.task_id,
+        bash_command=command(task),
+        cwd=PROJECT_DIR,
+        append_env=True,
+        execution_timeout=timedelta(hours=1),
+        **({"retries": 0} if task.task_id in NO_RETRY else {}),
+    )
 
 
 with DAG(
-    dag_id="tiki_medallion_etl_pipeline",
+    dag_id=ETL_DAG_ID,
     default_args=default_args,
-    description="End-to-End Medallion Lakehouse ETL Pipeline with Quality Gate",
-    schedule_interval="0 4 * * *",
-    start_date=datetime(2026, 1, 1),
+    description="Medallion lakehouse ETL with quality gate, DWH load and dashboard refresh",
+    schedule_interval=None,
+    start_date=datetime(2026, 12, 1),
     catchup=False,
+    max_active_runs=1,
     tags=["tiki", "lakehouse", "medallion", "etl", "quality_gate"],
 ) as dag:
 
-    # Step 1: Bronze Ingestion
-    bronze_ingest = BashOperator(
-        task_id="bronze_ingestion",
-        bash_command="python -m spark.jobs.ingest_to_bronze",
-    )
+    previous = None
+    for task in ETL_TASKS:
+        operator = bash_task(task)
+        if previous is not None:
+            previous >> operator
+        previous = operator
 
-    # Step 2: Silver Cleaning & Transformation (Parallel execution)
-    silver_products = BashOperator(
-        task_id="silver_transform_products",
-        bash_command="python -m spark.jobs.bronze_to_silver_products",
-    )
-
-    silver_reviews = BashOperator(
-        task_id="silver_transform_reviews_nlp",
-        bash_command="python -m spark.jobs.bronze_to_silver_reviews",
-    )
-
-    # Step 3: Data Quality Gate (Validation barrier)
-    quality_gate = PythonOperator(
-        task_id="data_quality_gate",
-        python_callable=execute_quality_gate,
-        provide_context=True,
-    )
-
-    # Step 4: Gold Star Schema Generation (Parallel execution)
-    gold_dimensions = BashOperator(
-        task_id="gold_build_dimensions_scd2",
-        bash_command="python -m spark.jobs.silver_to_gold_dimensions",
-    )
-
-    gold_facts = BashOperator(
-        task_id="gold_build_facts",
-        bash_command="python -m spark.jobs.silver_to_gold_facts",
-    )
-
-    # Step 5: Gold Business Aggregations (BQ1 to BQ6)
-    gold_aggregations = BashOperator(
-        task_id="gold_compute_business_aggregates",
-        bash_command="python -m spark.jobs.silver_to_gold_aggregations",
-    )
-
-    # Step 6: Streaming Price Alerts Detection
-    price_alerts = BashOperator(
-        task_id="streaming_price_alerts_detection",
-        bash_command="python -m spark.streaming.price_alert_stream --source files --trigger available-now",
-    )
-
-    # Step 7: Export Gold Delta tables to Parquet for the DWH loader / Power BI
-    serving_export = BashOperator(
-        task_id="serving_layer_export",
-        bash_command="python -m spark.jobs.export_serving",
-    )
-
-    # Define DAG workflow dependencies
-    bronze_ingest >> [silver_products, silver_reviews]
-    [silver_products, silver_reviews] >> quality_gate
-    quality_gate >> gold_dimensions >> gold_facts >> gold_aggregations
-    gold_aggregations >> price_alerts >> serving_export
-
+    for task in PUBLISH_TASKS:
+        previous >> bash_task(task)

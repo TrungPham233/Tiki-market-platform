@@ -14,6 +14,7 @@ Latency : every alert stores latency_sec = processing time - event time, so the
 Note: the price-change events are produced by data_collection/simulate_price_events.py
 from real crawled products (Tiki has no public price-change feed).
 """
+import hashlib
 import argparse
 import logging
 import sys
@@ -146,6 +147,22 @@ def make_batch_writer(spark: SparkSession, target: str):
     return write_batch
 
 
+def checkpoint_path(checkpoint_dir: Path, source: str, events_dir: Path) -> str:
+    """
+    Checkpoint location of the stream.
+
+    A file-source checkpoint records the absolute path of every file it has read, so it
+    only works where the events directory has the same path. The same data folder is
+    seen as E:/... on the Windows host and /opt/airflow/... in the Airflow container,
+    so each location gets its own checkpoint. Reading the same events from both places
+    is harmless: alerts are MERGEd on alert_id and inserted once.
+    """
+    if source != "files":
+        return (checkpoint_dir / f"price_alerts_{source}").as_posix()
+    location = hashlib.sha1(Path(events_dir).resolve().as_posix().encode("utf-8")).hexdigest()[:8]
+    return (checkpoint_dir / f"price_alerts_files_{location}").as_posix()
+
+
 def run_price_alert_stream(
     spark: SparkSession,
     source: str = "files",
@@ -161,7 +178,7 @@ def run_price_alert_stream(
     trigger='continuous'    : micro-batch every `interval_seconds` (long-running service).
     """
     target = table_path(gold_path, "price_alerts")
-    checkpoint = (checkpoint_dir / f"price_alerts_{source}").as_posix()
+    checkpoint = checkpoint_path(checkpoint_dir, source, events_dir)
 
     writer = (
         build_alerts(read_events(spark, source, events_dir))

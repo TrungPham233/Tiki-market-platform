@@ -43,7 +43,7 @@
 
 > The diagram above is the **target** architecture. Today the batch path reads
 > `data/raw/*.jsonl` straight into Bronze; Kafka is only on the price-event path, and
-> the Telegram bot is not implemented. See section 4b and [roadmap.md](roadmap.md).
+> Telegram is used only for failure notifications of the scheduled runs. See section 4b and [roadmap.md](roadmap.md).
 
 ---
 
@@ -73,11 +73,11 @@
 | Price-alert stream | Spark Structured Streaming. File source benchmarked (`spark/streaming/measure_latency.py`); Kafka source implemented (`--source kafka`, needs the broker from docker-compose) |
 | Price-change events | Simulated from real crawled products (Tiki has no public price-change feed) |
 | Kafka topics `raw-products`, `raw-reviews` | Producers exist, but nothing consumes them; Bronze ingests the JSONL files directly |
-| Daily crawl | Repeatable since 2026-12-15: one set of files per crawl day, every tracked product is fetched again, an interrupted day can be resumed. Started by hand (`run.bat crawl`); scheduling is roadmap phase 3 |
-| Telegram alert bot | Not implemented (only the variables in `.env.example`) |
+| Daily crawl | Repeatable since 2026-12-15: one set of files per crawl day, every tracked product is fetched again, an interrupted day can be resumed. Scheduled by the Airflow crawl DAG, or by hand with `run.bat crawl` |
+| Failure notification | `dags/alerting.py` is the `on_failure_callback` of both DAGs: it logs the failed task and sends it to Telegram when `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` are set. Verified with a real failed task (log line) and with unit tests (fake HTTP call); no real Telegram message sent yet |
 | Power BI source | Excel/CSV exported to `dashboard/data/`, not a live PostgreSQL connection |
 | MinIO / S3A | Config present (`USE_MINIO=true`) but the `hadoop-aws` jar is not wired in; default storage is the local filesystem |
-| Airflow in Docker | DAG definitions are current; the stock `apache/airflow` image has no Java/PySpark, so tasks need a custom image. `dags/local_dag_runner.py` runs the same tasks locally |
+| Airflow in Docker | Runs since 2026-12-15 (`run.bat airflow`). Custom image `docker/airflow/Dockerfile`: Airflow 2.8.3 + Java 17 + a separate virtualenv with the project requirements (Airflow pins SQLAlchemy < 2, the project needs 2). Metadata in its own `airflow` database, not in `tiki_dwh`. `tiki_daily_market_crawl` (02:00 UTC = 09:00 Vietnam) starts `tiki_medallion_etl_pipeline` when the crawl is complete; the ETL ends with the PostgreSQL load and the dashboard source refresh. Tasks are listed in `dags/pipeline_tasks.py`. Not yet observed: a scheduled run on a new crawl day, a week without manual intervention |
 
 ---
 

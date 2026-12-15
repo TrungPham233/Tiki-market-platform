@@ -156,36 +156,79 @@ services:
           memory: 1536M
 
   # ========================================================
-  # 5. ORCHESTRATION (Apache Airflow Standalone)
+  # 5. ORCHESTRATION (Apache Airflow: scheduler + webserver, LocalExecutor)
   # ========================================================
-  airflow:
-    image: apache/airflow:2.8.3-python3.11
-    container_name: tiki-airflow
-    restart: always
+  # Airflow keeps its metadata in its own database ("airflow"), not in the warehouse.
+  # This one-shot service creates that database if it does not exist yet.
+  airflow-db-init:
+    image: postgres:15-alpine
+    container_name: tiki-airflow-db-init
     depends_on:
       postgres:
         condition: service_healthy
     environment:
+      PGPASSWORD: postgres
+    entrypoint: >
+      /bin/sh -c "
+      psql -h postgres -U postgres -d postgres -tAc \"SELECT 1 FROM pg_database WHERE datname='airflow'\" | grep -q 1
+      || psql -h postgres -U postgres -d postgres -c 'CREATE DATABASE airflow';
+      "
+
+  airflow:
+    # Stock Airflow image + Java 17 + a virtualenv with the project requirements
+    build:
+      context: .
+      dockerfile: docker/airflow/Dockerfile
+    image: tiki-airflow:2.8.3-spark3.5
+    container_name: tiki-airflow
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-db-init:
+        condition: service_completed_successfully
+    command: bash -c "airflow scheduler & exec airflow webserver"
+    environment:
       - AIRFLOW__CORE__EXECUTOR=LocalExecutor
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://postgres:postgres@postgres:5432/tiki_dwh
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://postgres:postgres@postgres:5432/airflow
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
-      - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=False
+      # New DAGs start paused, so nothing crawls before you switch it on in the UI
+      - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=True
+      - AIRFLOW__CORE__DEFAULT_TIMEZONE=utc
       - AIRFLOW__WEBSERVER__SECRET_KEY=tiki_secret_key_123456789
+      - AIRFLOW__WEBSERVER__WORKERS=1
       - _AIRFLOW_DB_MIGRATE=true
       - _AIRFLOW_WWW_USER_CREATE=true
       - _AIRFLOW_WWW_USER_USERNAME=admin
       - _AIRFLOW_WWW_USER_PASSWORD=admin
+      # Project settings used by the DAG tasks
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=tiki_dwh
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      # Fail the load task instead of silently writing to SQLite
+      - DWH_REQUIRE_POSTGRES=true
+      # Listing cap per crawl day; 0 = whole category (several hours)
+      - CRAWL_MAX_PRODUCTS=${CRAWL_MAX_PRODUCTS:-2000}
+      # Optional: failure notifications (values come from .env)
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
     volumes:
       - ./dags:/opt/airflow/dags
       - ./data:/opt/airflow/data
       - ./spark:/opt/airflow/spark
+      - ./data_collection:/opt/airflow/data_collection
+      - ./data_warehouse:/opt/airflow/data_warehouse
+      - ./kafka_pipeline:/opt/airflow/kafka_pipeline
+      - ./dashboard:/opt/airflow/dashboard
       - ./logs:/opt/airflow/logs
     ports:
       - "8085:8080"
     deploy:
       resources:
         limits:
-          memory: 1536M
+          memory: 4096M
 
 volumes:
   minio_data:
