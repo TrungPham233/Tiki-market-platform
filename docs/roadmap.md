@@ -22,7 +22,7 @@ Mục tiêu: pipeline tự chạy mỗi ngày trên dữ liệu thật, tích l�
 | 1 | Crawl hằng ngày chạy thật | ✅ Xong (2026-12-15) | — |
 | 2 | Hạ nguồn đúng với dữ liệu nhiều ngày | ✅ Xong (2026-12-15), trừ bước mở lại báo cáo trong Power BI Desktop | 1 (cần ngày thứ hai để kiểm chứng) |
 | 3 | Chạy tự động trên hạ tầng thật | 🟡 Đang làm: đã chạy được trong Airflow, đang chờ đủ 7 ngày tự chạy | 1 |
-| 4 | Streaming dùng dữ liệu thật | ⬜ Chưa bắt đầu | 1, 3 |
+| 4 | Streaming dùng dữ liệu thật | ✅ Xong (2026-12-15) | 1, 3 |
 | 5 | Mở rộng (tùy chọn) | ⬜ Chưa bắt đầu | 3 |
 
 Ký hiệu: ⬜ chưa bắt đầu · 🟡 đang làm · ✅ xong (đạt tiêu chí) · ⏸️ tạm hoãn.
@@ -120,13 +120,21 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 ## Giai đoạn 4: Streaming dùng dữ liệu thật
 
 **Việc cần làm**
-- [ ] Sinh sự kiện đổi giá bằng cách so sánh hai snapshot liên tiếp, thay cho `simulate_price_events.py`.
-- [ ] Đẩy sự kiện qua Kafka, chạy stream với `--source kafka`, đo lại độ trễ.
-- [ ] Quyết định số phận topic `raw-products` và `raw-reviews`: cho Bronze đọc từ Kafka, hoặc bỏ. Đề xuất: bỏ, vì crawl theo lô mỗi ngày không cần Kafka.
+- [x] Sinh sự kiện đổi giá bằng cách so sánh hai snapshot liên tiếp (`data_collection/detect_price_changes.py`). Bộ giả lập `simulate_price_events.py` chỉ còn dùng để đo tải.
+- [x] Đẩy sự kiện qua Kafka, chạy stream với `--source kafka` trong DAG, đo lại độ trễ.
+- [x] Bỏ topic `raw-products` và `raw-reviews` cùng hai producer và schema của chúng (không ai đọc; crawl theo lô mỗi ngày không cần Kafka).
+- [x] Cảnh báo của sự kiện giả lập không còn được xuất ra DWH và dashboard (cột `event_source`).
 
 **Xong khi:** cảnh báo trên dashboard là các lần giảm giá có thật trên Tiki, và README ghi độ trễ đo bằng nguồn Kafka.
 
+**Kết quả đo ngày 2026-12-15:** 268 sự kiện đổi giá thật qua Kafka (broker xác nhận đủ 268), 5 cảnh báo giảm từ 30% trở lên trong DWH và file nguồn dashboard; độ trễ nguồn Kafka p50 6,1 giây, p95 19,9 giây (73/73 cảnh báo, tải giả lập). Chi tiết ở [journal.md](journal.md).
+
 **Tài liệu cập nhật cùng lúc:** `system_design.md` (sơ đồ kiến trúc), README (bảng số đo).
+
+**Phát sinh, chuyển sang giai đoạn sau**
+- Sự kiện chỉ có khi có lần crawl mới, nên "thời gian thực" ở đây là mức ngày. Muốn nhanh hơn phải crawl dày hơn cho một nhóm sản phẩm cần theo dõi.
+- Không phân biệt được flash sale với giảm giá thường (`is_flash_sale` luôn là false với sự kiện thật).
+- Bảng `gold/price_alerts` vẫn chứa cảnh báo của sự kiện giả lập cũ và của các lần đo tải; chúng chỉ bị lọc khi xuất ra.
 
 ---
 

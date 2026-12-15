@@ -25,11 +25,14 @@ RUN export PIP_USER=false \
     && /opt/project-venv/bin/pip install --no-cache-dir --upgrade pip \
     && /opt/project-venv/bin/pip install --no-cache-dir -r /tmp/project-requirements.txt
 
-# Download the Delta Lake jars once at build time, so tasks do not need Maven at run time.
+# Download the Delta Lake and Spark-Kafka jars once at build time, so tasks do not need
+# Maven at run time. The Kafka connector version follows the installed Spark version.
 RUN /opt/project-venv/bin/python -c "\
+import pyspark; \
 from pyspark.sql import SparkSession; \
 from delta import configure_spark_with_delta_pip; \
-configure_spark_with_delta_pip(SparkSession.builder.master('local[1]')).getOrCreate().stop()"
+kafka = 'org.apache.spark:spark-sql-kafka-0-10_2.12:' + pyspark.__version__; \
+configure_spark_with_delta_pip(SparkSession.builder.master('local[1]'), extra_packages=[kafka]).getOrCreate().stop()"
 
 ENV PROJECT_PYTHON=/opt/project-venv/bin/python \
     PROJECT_DIR=/opt/airflow \

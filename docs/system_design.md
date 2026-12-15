@@ -19,31 +19,28 @@
 ## 3. Architecture Overview
 
 ```
- [Tiki APIs / Simulator]
-          │
-          ▼
-   [Apache Kafka] (Topics: raw-products, raw-price-events, raw-reviews)
-     │          │
-     │ (Stream) │ (Batch Dump)
-     ▼          ▼
-   [PySpark Streaming & Batch] ──► [MinIO / Delta Lake]
-                                     ├─ Bronze (Raw event logs)
-                                     ├─ Silver (Cleaned, deduplicated, enriched)
-                                     └─ Gold (Star Schema dimensional model)
-                                              │
-                                              ▼
-                                     [PostgreSQL DWH]
-                                              │
-                                      ┌───────┴───────┐
-                                      ▼               ▼
-                                [Power BI]      [Telegram Bot]
+ [Tiki public APIs]  -- daily crawl (Airflow, 09:00 Vietnam time)
+        |
+        v
+ data/raw/<dataset>/<dataset>_YYYYMMDD.jsonl   (one set of files per crawl day)
+        |                                   \
+        | batch                              \  diff of the two latest days
+        v                                     v
+ [PySpark + Delta Lake]                  [Apache Kafka]  topic: raw-price-events
+   Bronze -> Silver -> quality gate           |
+   -> Gold (star schema, SCD2)                v
+        |                              [Spark Structured Streaming]
+        |<------ gold/price_alerts ----  alert when the price drops by 30% or more
+        v
+ serving Parquet --> [PostgreSQL DWH] --> [Power BI]
+
+ Any failed task --> log + [Telegram]
 ```
 
 ---
 
-> The diagram above is the **target** architecture. Today the batch path reads
-> `data/raw/*.jsonl` straight into Bronze; Kafka is only on the price-event path, and
-> Telegram is used only for failure notifications of the scheduled runs. See section 4b and [roadmap.md](roadmap.md).
+> The diagram shows what runs today. Storage is the local filesystem (MinIO is configured but not
+> wired in) and Spark runs in `local[*]` mode inside the Airflow container. See section 4b and [roadmap.md](roadmap.md).
 
 ---
 
@@ -70,9 +67,9 @@
 | Bronze / Silver / Gold | PySpark 3.5 + Delta Lake 3.2, `local[*]` mode, local filesystem |
 | Quality gate | 12 checks on Silver Delta tables, blocks Gold on failure |
 | SCD Type 2 | Delta MERGE on `dim_product`; covered by `tests/test_spark_delta.py` |
-| Price-alert stream | Spark Structured Streaming. File source benchmarked (`spark/streaming/measure_latency.py`); Kafka source implemented (`--source kafka`, needs the broker from docker-compose) |
-| Price-change events | Simulated from real crawled products (Tiki has no public price-change feed) |
-| Kafka topics `raw-products`, `raw-reviews` | Producers exist, but nothing consumes them; Bronze ingests the JSONL files directly |
+| Price-alert stream | Spark Structured Streaming, Kafka source in the scheduled run (`--source kafka --trigger available-now`), file source for runs without a broker. Latency benchmarked on both (`spark/streaming/measure_latency.py`) |
+| Price-change events | Real since 2026-12-15: `data_collection/detect_price_changes.py` compares the two latest crawl days and publishes one event per changed price (`event_source = snapshot_diff`, stable `event_id`). The simulator remains for load tests only; alerts of simulated events are not exported to the serving layer |
+| Kafka topics | Only `raw-price-events`. `raw-products` and `raw-reviews` were removed: nothing consumed them, and a once-a-day batch crawl does not need a broker between the crawler and Bronze |
 | Daily crawl | Repeatable since 2026-12-15: one set of files per crawl day, every tracked product is fetched again, an interrupted day can be resumed. Scheduled by the Airflow crawl DAG, or by hand with `run.bat crawl` |
 | Failure notification | `dags/alerting.py` is the `on_failure_callback` of both DAGs: it logs the failed task and sends it to Telegram when `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` are set. Verified with a real failed task (log line) and with unit tests (fake HTTP call); no real Telegram message sent yet |
 | Power BI source | Excel/CSV exported to `dashboard/data/`, not a live PostgreSQL connection |

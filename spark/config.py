@@ -44,4 +44,15 @@ def table_path(layer_path: str, table: str) -> str:
 # Kafka streaming source
 KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
 PRICE_EVENTS_TOPIC = os.getenv("PRICE_EVENTS_TOPIC", "raw-price-events")
-SPARK_KAFKA_PACKAGE = "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0"
+
+
+def _spark_version(default: str = "3.5.0") -> str:
+    try:
+        import pyspark
+        return pyspark.__version__
+    except Exception:
+        return default
+
+
+# The connector version must match the installed Spark version.
+SPARK_KAFKA_PACKAGE = f"org.apache.spark:spark-sql-kafka-0-10_2.12:{_spark_version()}"

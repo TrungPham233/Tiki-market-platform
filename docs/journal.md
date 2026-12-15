@@ -8,9 +8,9 @@
 | | |
 |:---|:---|
 | Cập nhật lần cuối | 2026-12-15 |
-| Giai đoạn hiện tại | Giai đoạn 3 đang làm: Airflow đã chạy trong Docker, hai DAG đang bật, chờ đủ 7 ngày tự chạy |
+| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 còn chờ đủ 7 ngày tự chạy (Airflow, Kafka, PostgreSQL đang chạy, hai DAG đang bật) |
 | Dữ liệu đang có | 2 ngày crawl (16/11 và 15/12): 2.172 sản phẩm, 4.172 snapshot giá, 8.175 review |
-| Lần chạy pipeline gần nhất | 2026-12-15, trong Airflow: 11/11 task, 8 phút 33 giây, 12/12 kiểm tra chất lượng đạt, DWH PostgreSQL đã nạp |
+| Lần chạy pipeline gần nhất | 2026-12-15, trong Airflow: 12/12 task, 7 phút 35 giây, 268 sự kiện đổi giá thật qua Kafka, 5 cảnh báo thật trong DWH |
 | Việc kế tiếp | Xem lần chạy theo lịch 09:00 ngày 16/12 (lần crawl thật đầu tiên trong container); mở báo cáo trong Power BI Desktop |
 
 ## Cách viết một mục
@@ -210,3 +210,38 @@ Với hai ngày dữ liệu, mọi phép cộng trên `fact_product_snapshot` đ
 **Còn lại / phát sinh**
 - Tin thử được gửi bằng cách gọi hàm trực tiếp, chưa phải do một task lỗi thật trong Airflow gửi đi (đường đó mới được kiểm tới bước gọi hàm, lúc chưa có token).
 - Dễ nhầm `.env.example` với `.env`: nên ghi rõ trong README rằng giá trị thật chỉ điền vào `.env`.
+
+## 2026-12-15 · Giai đoạn 4 · Sự kiện đổi giá thật qua Kafka
+
+**Đã làm**
+- `data_collection/detect_price_changes.py` (mới): so sánh file sản phẩm của hai ngày crawl gần nhất, mỗi sản phẩm đổi giá bán thành một sự kiện (`event_source = snapshot_diff`). `event_id` tính từ mã sản phẩm và hai ngày crawl nên chạy lại cho cùng ID. Ghi file vào `data/raw/price_events/`, và với `--publish-kafka` thì đẩy lên topic `raw-price-events`; mỗi cặp ngày chỉ đẩy một lần (biên bản ở `data/raw/price_events_published/`).
+- `BaseProducer`: thêm `require_broker` (không lặng lẽ chuyển sang chạy khô) và đếm số tin broker xác nhận. Bước phát hiện báo lỗi nếu số xác nhận khác số sự kiện.
+- Stream: thêm cột `event_source` vào cảnh báo; bỏ trùng trong từng micro-batch (cùng một sự kiện có thể tới hai lần). `export_serving` chỉ xuất cảnh báo `snapshot_diff`.
+- DAG ETL: thêm task `detect_price_changes`, task stream chuyển sang `--source kafka`. docker-compose: Airflow chờ Kafka sẵn sàng, Kafka lưu dữ liệu trên volume. Image tải sẵn bộ nối Spark-Kafka.
+- Bỏ `product_producer.py`, `review_producer.py`, hai schema và topic tương ứng.
+- `measure_latency --source kafka`; `run.bat crawl` gọi bước phát hiện thay cho bộ giả lập.
+- Test: viết lại `tests/test_kafka.py`, thêm 3 test cho bước phát hiện, mở rộng test stream (sự kiện tới hai lần, chỉ xuất cảnh báo thật).
+
+**Vì sao**
+- Trước đây mọi cảnh báo trên dashboard đều từ sự kiện bịa ra. Tiki không có nguồn phát sự kiện đổi giá, nên tín hiệu thật duy nhất là chênh lệch giữa hai lần crawl.
+- Giữ bộ giả lập cho việc đo tải, nhưng đánh dấu nguồn để số liệu giả không bao giờ lên dashboard.
+- Kafka phải lưu trên volume: checkpoint của stream nhớ vị trí đã đọc trong topic; nếu broker mất dữ liệu khi khởi động lại thì vị trí cũ lớn hơn vị trí mới và sự kiện mới có thể bị bỏ qua.
+
+**Sự cố giữa chừng**
+- Trên máy Windows, Spark không tải được `slf4j-api 2.0.7` khi lấy bộ nối Kafka: thư mục Maven cục bộ có file `.pom` mà thiếu `.jar`. Sửa bằng `spark.jars.excludes` (Spark đã kèm sẵn slf4j). Lần đo đầu vì thế hỏng, để lại 85 cảnh báo giả lập có độ trễ lớn trong `gold/price_alerts` (không ảnh hưởng dashboard).
+
+**Kết quả** (đo trên dữ liệu thật)
+- Phát hiện: 16/11 so với 15/12, 2.000 sản phẩm có ở cả hai ngày, 268 đổi giá (133 giảm, 5 giảm từ 30% trở lên). Khớp `vw_price_changes` đã đo ở giai đoạn 2.
+- Trong Airflow: 12/12 task thành công, 7 phút 35 giây. 268 sự kiện được broker xác nhận đủ; stream đọc Kafka tạo 5 cảnh báo.
+- DWH `dwh.alerts` và `dashboard/data/alerts.csv`: 5 dòng, đều là giảm giá thật (57,6%; 51,0%; 36,0%; 33,4%; 33,4%). Trước đó là 172 dòng giả lập.
+- Độ trễ của 5 cảnh báo thật: 24,3 giây từ lúc phát hiện tới lúc ghi (chủ yếu là thời gian khởi động Spark của task chạy theo lô).
+- Độ trễ khi stream chạy liên tục với nguồn Kafka (tải giả lập, micro-batch 2 giây): 73/73 cảnh báo, p50 6,1 giây, p95 19,9 giây. Lúc đo máy đang build image Docker nên con số có thể cao hơn bình thường. Nguồn file đo trước đây: p50 2,3 giây, p95 8,8 giây.
+- Toàn bộ test: 64 đạt.
+- **Tiêu chí của giai đoạn 4 đạt.**
+
+**Còn lại / phát sinh**
+- "Độ trễ" là từ lúc phát hiện tới lúc có cảnh báo. Thời điểm Tiki thật sự đổi giá nằm đâu đó giữa hai lần crawl và không biết được.
+- Lần crawl kế tiếp (09:00 ngày 16/12) sẽ là lần đầu bước phát hiện chạy trên hai ngày liên tiếp.
+- Chưa mở Power BI Desktop để xem trang cảnh báo với 5 dòng thật.
+- Một lần chạy toàn bộ test bị treo hơn 10 phút ngay khi Spark khởi động (tiến trình Java gần như không dùng CPU); dừng đi và chạy lại thì 64 test đều qua. Chưa tìm được nguyên nhân, chưa lặp lại được.
+- Các thay đổi của mục này chưa commit.

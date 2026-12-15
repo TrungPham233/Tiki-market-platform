@@ -25,10 +25,11 @@
 | Data quality gate | **12 / 12 passed** | `data/lakehouse/silver_quality_report.json` |
 | Full pipeline runtime (local, `local[*]`) | **153 s** on day 2 | `data/lakehouse/pipeline_run_summary.json` |
 | Re-run on unchanged data | **0** new Bronze rows, **0** SCD2 changes | MERGE-based, idempotent (measured on day 1; covered by tests) |
-| Price-alert stream latency (event → alert written) | **p50 2.3 s / p95 8.8 s** (78/78 alerts) | `python -m spark.streaming.measure_latency` (file source, 2 s micro-batches) |
+| Real price-change events | **268** changes between the two crawl days → **5** alerts (drops of 33% to 58%) | `data_collection/detect_price_changes.py` → Kafka → stream, in the Airflow run |
+| Price-alert stream latency, Kafka source (event → alert written) | **p50 6.1 s / p95 19.9 s** (73/73 alerts, simulated load) | `python -m spark.streaming.measure_latency --source kafka` (2 s micro-batches; file source measured earlier: p50 2.3 s / p95 8.8 s) |
 | DWH load into PostgreSQL 15 (Docker) | **8 tables, 7 foreign keys, 9 views**; two consecutive loads, no error | `python -m data_warehouse.load_gold_to_postgres` (full rebuild in one transaction) |
-| Scheduled run in Airflow (Docker, custom image) | crawl DAG → ETL DAG → DWH load: **11 / 11 tasks**, ETL **8 min 33 s** | Airflow 2.8 LocalExecutor; run of 2026-12-15, see `docs/journal.md` |
-| Automated tests | **62 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
+| Scheduled run in Airflow (Docker, custom image) | crawl DAG → ETL DAG → DWH load: **12 / 12 tasks**, ETL **7 min 35 s** | Airflow 2.8 LocalExecutor; run of 2026-12-15, see `docs/journal.md` |
+| Automated tests | **64 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
 
 ---
 
@@ -62,7 +63,7 @@
                                      agg_* : business aggregates (BQ1–BQ6)
                                              │
  price events ─► Kafka topic / file dir ─► Spark Structured Streaming ─► gold/price_alerts
- (simulated from real products)             foreachBatch MERGE + checkpoint, latency_sec per alert
+ (real: diff of two crawl days)             foreachBatch MERGE + checkpoint, latency_sec per alert
                                              │
                                              ▼
                                    SERVING  (Parquet export) ─► PostgreSQL / SQLite DWH ─► Power BI (PBIP)
@@ -120,7 +121,8 @@ Streaming from Kafka instead of files:
 
 ```bash
 docker compose up -d kafka
-python -m kafka_pipeline.producers.price_event_producer --count 200 --rate 5
+python -m data_collection.detect_price_changes --publish-kafka          # real changes between the two latest crawl days
+python -m kafka_pipeline.producers.price_event_producer --count 200 --rate 5   # or simulated load
 python -m spark.streaming.price_alert_stream --source kafka --trigger continuous --interval 2
 ```
 
@@ -140,7 +142,7 @@ python -m spark.streaming.price_alert_stream --source kafka --trigger continuous
 | `test_structured_streaming_price_alerts` | correct alerts from a file stream; restart from checkpoint reprocesses nothing |
 | `test_quality_gate_reads_delta_and_blocks_bad_data` | duplicate keys in Silver Delta stop the pipeline |
 
-The other test files cover crawler parsing, Kafka JSON-schema validation, quality checks, the orchestration (task lists point at real modules, docker-compose mounts what they need, failure notification with and without Telegram), the DWH loader and views (on two-day data: KPIs use the latest crawl day only, a second load does not fail) and the Power BI project files (facts join `dim_product` on `product_sk`). CI (GitHub Actions) runs everything with Java 17 + Python 3.11.
+The other test files cover crawler parsing, price-change detection (same event IDs on every run, only products seen on both days), the Kafka price-event schema and the broker-required switch, quality checks, the orchestration (task lists point at real modules, docker-compose mounts what they need, failure notification with and without Telegram), the DWH loader and views (on two-day data: KPIs use the latest crawl day only, a second load does not fail) and the Power BI project files (facts join `dim_product` on `product_sk`). CI (GitHub Actions) runs everything with Java 17 + Python 3.11.
 
 ---
 
@@ -148,7 +150,8 @@ The other test files cover crawler parsing, Kafka JSON-schema validation, qualit
 
 - **Sample, not the full category:** both crawls used a 2,000-product cap (`run.bat crawl 2000`). Tiki reports at most 2,000 items per query, so the bisection split the category into 10 price intervals, and these are crawled from low to high price; the cap was reached at 1.3M VND. The findings therefore describe the lower-priced part of the category. Remove the cap to collect everything.
 - Runs Spark in `local[*]` mode on one machine; the docker-compose Spark cluster is not used by the jobs yet.
-- Price-change events are **simulated** from real crawled products (Tiki has no public price-change feed). The latency benchmark uses the file source; the Kafka source is implemented but was not part of the benchmark.
+- Price-change events are real but coarse: they are the difference between two crawl days, so the stream learns about a change at the next crawl, not when Tiki changes the price, and a flash sale cannot be told apart from an ordinary cut (`is_flash_sale` is always false). `latency_sec` measures detection → alert written. The simulator is still used for the latency benchmark; its alerts stay out of the serving layer.
+- The Kafka-source latency was measured once, on a laptop that was also building a Docker image at the time.
 - Two crawl days so far, 29 days apart, both started by hand. The Airflow schedule exists and its DAGs ran end to end on 2026-12-15, but on a day that was already crawled (0 new requests); a scheduled run on a new day and a week of unattended runs are still to be observed. Airflow runs on a personal machine, so a day when the machine is off has no data. The pipeline has to run once per crawl day: Silver keeps only the latest state, so two crawl days ingested in one run produce a snapshot for the newer day only.
 - `quantity_sold` (all-time, as shown by Tiki) is not monotonic: it fell for 104 products between the two days, almost all of them products whose seller or subcategory changed. Day-over-day sales cannot be derived from it yet.
 - Reviews are fetched best-scored first, 20 per product, so on later days some new reviews are missed.

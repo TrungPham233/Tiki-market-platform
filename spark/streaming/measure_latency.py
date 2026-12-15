@@ -1,15 +1,19 @@
 """
 End-to-end latency benchmark for the price-alert stream.
 
-1. Starts the Structured Streaming job in continuous mode (2-second micro-batches,
-   file source) as a subprocess.
-2. After Spark has started, drops a new file of 15 price events every 3 seconds
-   (about 1/3 forced flash sales), using real crawled products.
+1. Starts the Structured Streaming job in continuous mode (2-second micro-batches)
+   as a subprocess, reading either a directory of files or the Kafka topic.
+2. After Spark has started, sends 15 simulated price events every 3 seconds
+   (about 1/3 forced flash sales, built from real crawled products): as a new file
+   (--source files) or as Kafka messages (--source kafka, needs the broker).
 3. When the stream stops, reads gold/price_alerts and reports, for the alerts of
    those events only: count vs expected, p50 / p95 / max of
    latency_sec = alert write time - event time.
 
-Usage: python -m spark.streaming.measure_latency [--files 12] [--interval 2]
+The events are marked event_source = "simulated", so their alerts never reach the
+serving layer.
+
+Usage: python -m spark.streaming.measure_latency [--source files|kafka] [--files 12] [--interval 2]
 """
 import argparse
 import json
@@ -30,7 +34,8 @@ from spark.streaming.price_alert_stream import EVENTS_DIR  # noqa: E402
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--files", type=int, default=12)
+    parser.add_argument("--source", choices=["files", "kafka"], default="files")
+    parser.add_argument("--files", type=int, default=12, help="number of batches of events to send")
     parser.add_argument("--events-per-file", type=int, default=15)
     parser.add_argument("--interval", type=int, default=2, help="micro-batch interval (s)")
     parser.add_argument("--startup-wait", type=int, default=35)
@@ -38,7 +43,7 @@ def main():
 
     run_seconds = args.startup_wait + args.files * 3 + 20
     stream = subprocess.Popen(
-        [sys.executable, "-m", "spark.streaming.price_alert_stream", "--source", "files",
+        [sys.executable, "-m", "spark.streaming.price_alert_stream", "--source", args.source,
          "--trigger", "continuous", "--interval", str(args.interval), "--run-seconds", str(run_seconds)],
         cwd=ROOT,
     )
@@ -46,16 +51,29 @@ def main():
 
     products = load_sample_products(latest_raw_file("products") or RAW_DATA_DIR / "products_raw.jsonl")
     EVENTS_DIR.mkdir(parents=True, exist_ok=True)
+    producer = None
+    if args.source == "kafka":
+        from kafka_pipeline.admin import create_topics
+        from kafka_pipeline.producers.base_producer import BaseProducer
+        create_topics()
+        producer = BaseProducer(topic="raw-price-events", require_broker=True)
     expected = []
     for _ in range(args.files):
         events = [generate_price_event(random.choice(products), force_flash_sale=(j % 3 == 0))
                   for j in range(args.events_per_file)]
         expected += [e["event_id"] for e in events if e["is_flash_sale"] or e["price_change_pct"] <= -30]
-        name = f"bench_{int(time.time() * 1000)}.jsonl"
-        tmp = EVENTS_DIR / f".{name}"
-        tmp.write_text("\n".join(json.dumps(e, ensure_ascii=False) for e in events) + "\n", encoding="utf-8")
-        tmp.replace(EVENTS_DIR / name)
+        if producer is not None:
+            for e in events:
+                producer.send(key=e["product_id"], value=e)
+            producer.flush()
+        else:
+            name = f"bench_{int(time.time() * 1000)}.jsonl"
+            tmp = EVENTS_DIR / f".{name}"
+            tmp.write_text("\n".join(json.dumps(e, ensure_ascii=False) for e in events) + "\n", encoding="utf-8")
+            tmp.replace(EVENTS_DIR / name)
         time.sleep(3)
+    if producer is not None:
+        producer.close()
     stream.wait()
 
     from pyspark.sql import functions as F
@@ -71,6 +89,7 @@ def main():
             F.round(F.max("latency_sec"), 2).alias("max_sec"),
         ).first().asDict()
         r["expected_alerts"] = len(expected)
+        r["source"] = args.source
         print("LATENCY RESULT:", json.dumps(r))
     finally:
         spark.stop()

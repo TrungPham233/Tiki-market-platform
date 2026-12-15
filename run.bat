@@ -31,7 +31,8 @@ python data_collection/crawl_product_detail.py
 IF ERRORLEVEL 1 GOTO crawlfail
 python data_collection/crawl_reviews.py --max-reviews-per-product 20
 IF ERRORLEVEL 1 GOTO crawlfail
-python data_collection/simulate_price_events.py --count 500 --rate 0
+REM Real price changes between today's crawl and the previous one (for the alert stream)
+python data_collection/detect_price_changes.py
 GOTO end
 
 :crawlfail
@@ -56,8 +57,8 @@ GOTO end
 
 :airflow
 REM Docker Desktop must be running. First build takes several minutes.
-echo Starting PostgreSQL and Airflow (UI: http://localhost:8085, user admin / admin)...
-docker compose up -d --build postgres airflow
+echo Starting PostgreSQL, Kafka and Airflow (UI: http://localhost:8085, user admin / admin)...
+docker compose up -d --build postgres kafka airflow
 echo DAGs start paused. Switch on tiki_daily_market_crawl and tiki_medallion_etl_pipeline in the UI.
 GOTO end
 

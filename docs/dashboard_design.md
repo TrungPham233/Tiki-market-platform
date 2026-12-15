@@ -42,7 +42,7 @@
 - **Visuals:**
   - Revenue & Units sold by Subcategory (Clustered Bar Chart)
   - Rating distribution across Top 10 Brands (Gauge / Bullet Chart)
-  - Live Alert Banner: Most recent steep price drops from `dwh.alerts`
+  - Live Alert Banner: Most recent steep price drops from `dwh.alerts` (real drops of 30% or more between two crawl days; 5 rows after the 2026-12-15 crawl)
 
 ### 📄 Page 2: Pricing & Discount Saturation (BQ1)
 - **Business Question:** At what discount level does additional discounting stop driving sales?

@@ -24,9 +24,17 @@ class BaseProducer:
         schema_path: Optional[Path] = None,
         bootstrap_servers: Optional[str] = None,
         dry_run: bool = False,
+        require_broker: bool = False,
     ):
+        """
+        require_broker: raise when Kafka is not reachable instead of falling back to
+        dry-run mode (scheduled runs must not report success without delivering).
+        """
         self.topic = topic
         self.dry_run = dry_run
+        self.require_broker = require_broker
+        self.delivered = 0
+        self.failed = 0
         self.bootstrap_servers = bootstrap_servers or os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
         self.schema = self._load_schema(schema_path) if schema_path else None
         self.producer = None
@@ -55,6 +63,8 @@ class BaseProducer:
             )
             logger.info("Connected to Kafka at %s (Topic: %s)", self.bootstrap_servers, self.topic)
         except Exception as err:
+            if self.require_broker:
+                raise RuntimeError(f"Kafka at {self.bootstrap_servers} is not reachable: {err}") from err
             logger.warning("Could not connect to Kafka (%s). Fallback to dry-run mode.", err)
             self.dry_run = True
 
@@ -79,10 +89,12 @@ class BaseProducer:
             return True
 
         def default_callback(record_metadata):
+            self.delivered += 1
             logger.debug("Message delivered to %s [partition %d] @ offset %d",
                          record_metadata.topic, record_metadata.partition, record_metadata.offset)
 
         def err_callback(exc):
+            self.failed += 1
             logger.error("Delivery failed for message (Key=%s): %s", key, exc)
 
         future = self.producer.send(

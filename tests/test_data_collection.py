@@ -1,6 +1,8 @@
 """
 Unit Tests for Phase 1: Data Collection & Parsing Modules.
 """
+import json
+
 import pytest
 from data_collection.crawl_product_detail import parse_product_record
 from data_collection.crawl_reviews import parse_review_record, hash_identifier
@@ -189,3 +191,89 @@ def test_fetch_json_stops_after_repeated_403(monkeypatch):
         for _ in range(3):
             http_client.fetch_json("https://example.invalid/x")
     assert "Mozilla" not in http_client.DEFAULT_HEADERS["User-Agent"]
+
+
+# ---------------------------------------------------------------- real price changes
+
+def _write_products(path, rows):
+    import json
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+
+
+def _two_crawl_days(raw_dir):
+    day1 = [
+        {"product_id": 1, "name": "A", "price": 100000, "original_price": 120000, "crawl_date": "2026-12-14",
+         "crawled_at": "2026-12-14T02:00:00+00:00", "is_active": True},
+        {"product_id": 2, "name": "B", "price": 200000, "crawl_date": "2026-12-14", "is_active": True},
+        {"product_id": 3, "name": "C", "price": 300000, "crawl_date": "2026-12-14", "is_active": True},
+        {"product_id": 4, "name": "only day 1", "price": 400000, "crawl_date": "2026-12-14", "is_active": True},
+    ]
+    day2 = [
+        {"product_id": 1, "name": "A", "price": 60000, "original_price": 120000, "crawl_date": "2026-12-15",
+         "crawled_at": "2026-12-15T02:00:00+00:00", "brand_name": "X", "is_active": True},   # -40%
+        {"product_id": 2, "name": "B", "price": 200000, "crawl_date": "2026-12-15", "is_active": True},  # same
+        {"product_id": 3, "name": "C", "price": 330000, "crawl_date": "2026-12-15", "is_active": True},  # +10%
+        {"product_id": 5, "name": "only day 2", "price": 500000, "crawl_date": "2026-12-15", "is_active": True},
+        {"id": 6, "is_active": False},
+    ]
+    _write_products(raw_dir / "products" / "products_20261214.jsonl", day1)
+    _write_products(raw_dir / "products" / "products_20261215.jsonl", day2)
+
+
+def test_price_changes_come_only_from_products_seen_on_both_days(tmp_path):
+    from data_collection.detect_price_changes import detect
+
+    raw = tmp_path / "raw"
+    _two_crawl_days(raw)
+    stats = detect(raw_dir=raw, events_dir=raw / "price_events", published_dir=raw / "published")
+
+    assert stats["products_on_both_days"] == 3
+    assert stats["events"] == 2 and stats["price_drops"] == 1 and stats["drops_of_30pct_or_more"] == 1
+    events = [json.loads(line) for line in
+              (raw / "price_events" / "changes_20261214_20261215.jsonl").read_text(encoding="utf-8").splitlines()]
+    by_id = {e["product_id"]: e for e in events}
+    assert set(by_id) == {1, 3}
+    assert by_id[1]["old_price"] == 100000 and by_id[1]["new_price"] == 60000
+    assert by_id[1]["price_change_pct"] == -40.0 and by_id[3]["price_change_pct"] == 10.0
+    assert all(e["event_source"] == "snapshot_diff" and e["is_flash_sale"] is False for e in events)
+    assert by_id[1]["previous_observed_at"].startswith("2026-12-14") and by_id[1]["observed_at"].startswith("2026-12-15")
+
+
+def test_price_change_events_are_stable_and_match_the_kafka_schema(tmp_path):
+    import jsonschema
+    from data_collection.detect_price_changes import SCHEMA_PATH, build_events, detect, read_snapshot
+
+    raw = tmp_path / "raw"
+    _two_crawl_days(raw)
+    d1, p1 = read_snapshot(raw / "products" / "products_20261214.jsonl")
+    d2, p2 = read_snapshot(raw / "products" / "products_20261215.jsonl")
+    first, second = build_events(p1, p2, d1, d2), build_events(p1, p2, d1, d2)
+    assert [e["event_id"] for e in first] == [e["event_id"] for e in second]
+    assert len({e["event_id"] for e in first}) == len(first)
+
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    for event in first:
+        jsonschema.validate(instance=event, schema=schema)
+
+    # a second run does not rewrite the file the stream has already read
+    detect(raw_dir=raw, events_dir=raw / "price_events", published_dir=raw / "published")
+    out = raw / "price_events" / "changes_20261214_20261215.jsonl"
+    before = out.read_text(encoding="utf-8")
+    detect(raw_dir=raw, events_dir=raw / "price_events", published_dir=raw / "published")
+    assert out.read_text(encoding="utf-8") == before
+
+
+def test_price_changes_need_two_crawl_days_and_a_reachable_broker(tmp_path):
+    from data_collection.detect_price_changes import detect
+
+    raw = tmp_path / "raw"
+    _write_products(raw / "products" / "products_20261215.jsonl",
+                    [{"product_id": 1, "price": 1000, "crawl_date": "2026-12-15", "is_active": True}])
+    assert detect(raw_dir=raw, events_dir=raw / "e", published_dir=raw / "p")["status"] == "not_enough_days"
+
+    _two_crawl_days(raw)
+    with pytest.raises(RuntimeError, match="not reachable"):
+        detect(raw_dir=raw, events_dir=raw / "e", published_dir=raw / "p",
+               publish_kafka=True, bootstrap_servers="127.0.0.1:1")
+    assert not (raw / "p").exists()  # nothing is marked as published when delivery failed

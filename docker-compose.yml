@@ -23,8 +23,11 @@ services:
       KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:29093,PLAINTEXT_HOST://0.0.0.0:9092'
       KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
       KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
-      KAFKA_LOG_DIRS: '/tmp/kraft-combined-logs'
+      # Kept on a volume: the stream's checkpoint stores topic offsets, so the topic must survive restarts
+      KAFKA_LOG_DIRS: '/var/lib/kafka/data'
       CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
+    volumes:
+      - kafka_data:/var/lib/kafka/data
     deploy:
       resources:
         limits:
@@ -187,6 +190,8 @@ services:
         condition: service_healthy
       airflow-db-init:
         condition: service_completed_successfully
+      kafka:
+        condition: service_healthy
     command: bash -c "airflow scheduler & exec airflow webserver"
     environment:
       - AIRFLOW__CORE__EXECUTOR=LocalExecutor
@@ -207,6 +212,8 @@ services:
       - POSTGRES_DB=tiki_dwh
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
+      # Price-change events go through this broker (internal listener)
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
       # Fail the load task instead of silently writing to SQLite
       - DWH_REQUIRE_POSTGRES=true
       # Listing cap per crawl day; 0 = whole category (several hours)
@@ -231,6 +238,7 @@ services:
           memory: 4096M
 
 volumes:
+  kafka_data:
   minio_data:
   postgres_data:
 

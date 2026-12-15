@@ -110,6 +110,10 @@ Grain and load pattern:
 
 ### Streaming table: `gold/price_alerts`
 
+Also holds `event_source`: `snapshot_diff` for real price changes (difference between two crawl days) and
+`simulated` for load-test events. Only `snapshot_diff` rows are exported to the serving layer, the DWH table
+`alerts` and the dashboard.
+
 `alert_id` (hash of `event_id`), `event_id`, `alert_type` (`FLASH_SALE_DETECTED` / `STEEP_PRICE_DROP`),
 `product_id`, `product_name`, `brand_name`, `seller_name`, `old_price`, `new_price`, `price_drop_pct`,
 `savings_amount`, `event_ts`, `triggered_at`, `latency_sec`, `stream_batch_id`.

@@ -22,10 +22,10 @@ logger = logging.getLogger("kafka_admin")
 
 DEFAULT_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
 
+# Only price-change events go through Kafka. Products and reviews are crawled once a
+# day as files and ingested straight into Bronze, so they have no topic.
 TARGET_TOPICS = [
-    {"name": "raw-products", "partitions": 3, "replication_factor": 1},
     {"name": "raw-price-events", "partitions": 3, "replication_factor": 1},
-    {"name": "raw-reviews", "partitions": 3, "replication_factor": 1},
 ]
 
 

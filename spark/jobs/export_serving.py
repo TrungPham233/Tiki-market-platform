@@ -15,6 +15,7 @@ sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 
 from spark.config import GOLD_PATH, SERVING_DIR, table_path
 from spark.delta_utils import export_to_parquet
+from spark.streaming.price_alert_stream import REAL_EVENT_SOURCE
 
 logging.basicConfig(
     level=logging.INFO,
@@ -31,12 +32,32 @@ GOLD_TABLES = [
 ]
 
 
+def export_real_alerts(spark: SparkSession, path: str, out_file: Path) -> int:
+    """
+    Export only alerts of real price changes. Alerts of simulated events (latency tests,
+    and everything written before event_source existed) stay in Gold but are not served.
+    """
+    df = spark.read.format("delta").load(path)
+    if "event_source" in df.columns:
+        df = df.filter(df.event_source == REAL_EVENT_SOURCE).drop("event_source")
+    else:
+        df = df.limit(0)
+    pdf = df.toPandas()
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    pdf.to_parquet(out_file, index=False, engine="pyarrow")
+    return len(pdf)
+
+
 def export_serving_layer(spark: SparkSession, gold_path: str = GOLD_PATH,
                          serving_dir: Path = SERVING_DIR) -> dict:
     counts = {}
     for name in GOLD_TABLES:
         path = table_path(gold_path, name)
-        if DeltaTable.isDeltaTable(spark, path):
+        if not DeltaTable.isDeltaTable(spark, path):
+            continue
+        if name == "price_alerts":
+            counts[name] = export_real_alerts(spark, path, serving_dir / f"{name}.parquet")
+        else:
             counts[name] = export_to_parquet(spark, path, serving_dir / f"{name}.parquet")
     logger.info("[SERVING] exported %d tables to %s: %s", len(counts), serving_dir, counts)
     return counts

@@ -1,8 +1,10 @@
 """
 Price Event Simulator for Streaming Ingestion & Flash Sale Detection.
 
-Generates realistic price change and flash sale events based on the crawled product catalog.
-Can output to stdout, a JSON file, or directly yield events for Kafka producers in Phase 2.
+Generates made-up price change and flash sale events from the crawled product catalog.
+Used only for load and latency tests of the stream: the events are marked
+event_source = "simulated" and their alerts are left out of the serving layer.
+Real price changes come from data_collection/detect_price_changes.py.
 """
 import argparse
 import json
@@ -89,6 +91,7 @@ def generate_price_event(product: dict, force_flash_sale: bool = False) -> dict:
         "price_change_pct": price_change_pct,
         "is_flash_sale": is_flash_sale,
         "event_timestamp": datetime.now(timezone.utc).isoformat(),
+        "event_source": "simulated",
     }
 
 

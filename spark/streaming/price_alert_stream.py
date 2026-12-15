@@ -11,8 +11,10 @@ Sink    : gold/price_alerts (Delta). Each micro-batch is MERGEd on alert_id insi
 Latency : every alert stores latency_sec = processing time - event time, so the
           end-to-end delay can be measured instead of assumed.
 
-Note: the price-change events are produced by data_collection/simulate_price_events.py
-from real crawled products (Tiki has no public price-change feed).
+Events: real price changes come from data_collection/detect_price_changes.py (difference
+between two crawl days, event_source = "snapshot_diff"). The simulator
+(data_collection/simulate_price_events.py, event_source = "simulated") is only used for
+latency tests; alerts keep the event_source so the serving layer can leave those out.
 """
 import hashlib
 import argparse
@@ -57,7 +59,10 @@ EVENT_SCHEMA = T.StructType([
     T.StructField("price_change_pct", T.DoubleType()),
     T.StructField("is_flash_sale", T.BooleanType()),
     T.StructField("event_timestamp", T.StringType()),
+    T.StructField("event_source", T.StringType()),
 ])
+
+REAL_EVENT_SOURCE = "snapshot_diff"
 
 
 def evaluate_price_event(event: Dict) -> Dict:
@@ -102,6 +107,7 @@ def build_alerts(events: DataFrame) -> DataFrame:
             F.abs("price_change_pct").alias("price_drop_pct"),
             (F.col("old_price") - F.col("new_price")).alias("savings_amount"),
             F.to_timestamp("event_timestamp").alias("event_ts"),
+            F.coalesce("event_source", F.lit("simulated")).alias("event_source"),
         )
     )
 
@@ -128,6 +134,8 @@ def make_batch_writer(spark: SparkSession, target: str):
     def write_batch(batch_df: DataFrame, batch_id: int) -> None:
         alerts = (
             batch_df
+            # the same event can arrive twice (re-published, or read from files and Kafka)
+            .dropDuplicates(["alert_id"])
             .withColumn("triggered_at", F.current_timestamp())
             .withColumn("latency_sec",
                         F.round(F.col("triggered_at").cast("double") - F.col("event_ts").cast("double"), 3))

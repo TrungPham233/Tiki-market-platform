@@ -76,7 +76,7 @@ def consume_topic(
 
 def main():
     parser = argparse.ArgumentParser(description="Verify Kafka Consumer")
-    parser.add_argument("--topic", default="raw-price-events", choices=["raw-products", "raw-price-events", "raw-reviews"])
+    parser.add_argument("--topic", default="raw-price-events", choices=["raw-price-events"])
     parser.add_argument("--bootstrap", default=DEFAULT_BOOTSTRAP)
     parser.add_argument("--group-id", default="tiki-verify-group")
     parser.add_argument("--max", type=int, default=20)

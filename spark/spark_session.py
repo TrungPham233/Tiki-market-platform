@@ -73,6 +73,9 @@ def get_spark_session(
         .config("spark.ui.showConsoleProgress", "false")
         .config("spark.driver.extraJavaOptions", JAVA_OPTS)
         .config("spark.executor.extraJavaOptions", JAVA_OPTS)
+        # Spark already ships slf4j. Leaving it out of the downloaded packages also avoids
+        # a failed download when the local Maven folder holds its .pom without the .jar.
+        .config("spark.jars.excludes", "org.slf4j:slf4j-api")
         # Delta: let MERGE add new columns when the source schema evolves
         .config("spark.databricks.delta.schema.autoMerge.enabled", "true")
     )

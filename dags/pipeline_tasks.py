@@ -51,8 +51,10 @@ ETL_TASKS: List[Task] = [
     Task("gold_build_dimensions_scd2", "spark.jobs.silver_to_gold_dimensions"),
     Task("gold_build_facts", "spark.jobs.silver_to_gold_facts"),
     Task("gold_compute_business_aggregates", "spark.jobs.silver_to_gold_aggregations"),
+    # Real price changes between the two latest crawl days, sent through Kafka
+    Task("detect_price_changes", "data_collection.detect_price_changes", "--publish-kafka"),
     Task("streaming_price_alerts_detection", "spark.streaming.price_alert_stream",
-         "--source files --trigger available-now"),
+         "--source kafka --trigger available-now"),
     Task("serving_layer_export", "spark.jobs.export_serving"),
 ]
 
