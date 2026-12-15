@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "col_disc_sku_02",
   "position": {
     "x": 960,
@@ -26,7 +26,8 @@
                   "Property": "discount_bracket"
                 }
               },
-              "queryRef": "agg_discount_saturation.discount_bracket"
+              "queryRef": "agg_discount_saturation.discount_bracket",
+              "active": true
             }
           ]
         },

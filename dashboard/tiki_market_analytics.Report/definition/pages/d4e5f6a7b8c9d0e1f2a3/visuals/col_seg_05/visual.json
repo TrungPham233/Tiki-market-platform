@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "col_seg_05",
   "position": {
     "x": 1180,
@@ -26,7 +26,8 @@
                   "Property": "price_segment"
                 }
               },
-              "queryRef": "fact_product_snapshot.price_segment"
+              "queryRef": "fact_product_snapshot.price_segment",
+              "active": true
             }
           ]
         },

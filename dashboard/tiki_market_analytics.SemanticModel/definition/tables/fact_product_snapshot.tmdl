@@ -1,57 +1,53 @@
 table fact_product_snapshot
 	lineageTag: 5e3965a2-75be-4534-a815-b4c69496b368
-	measure 'Total Estimated Revenue' = ```
+
+	measure 'Total Estimated Revenue' =
 			VAR LatestDay = MAX(fact_product_snapshot[date_key])
 			RETURN
 			    CALCULATE(
 			        SUMX(fact_product_snapshot, fact_product_snapshot[price] * fact_product_snapshot[quantity_sold]),
 			        fact_product_snapshot[date_key] = LatestDay
 			    )
-			```
 		formatString: #,##0₫
 		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20001
 
-	measure 'Total Volume Sold' = ```
+	measure 'Total Volume Sold' =
 			VAR LatestDay = MAX(fact_product_snapshot[date_key])
 			RETURN
 			    CALCULATE(
 			        SUM(fact_product_snapshot[quantity_sold]),
 			        fact_product_snapshot[date_key] = LatestDay
 			    )
-			```
 		formatString: #,##0
 		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20002
 
-	measure 'Average Rating' = ```
+	measure 'Average Rating' =
 			VAR LatestDay = MAX(fact_product_snapshot[date_key])
 			RETURN
 			    CALCULATE(
 			        AVERAGEX(FILTER(fact_product_snapshot, fact_product_snapshot[review_count] > 0), fact_product_snapshot[rating_average]),
 			        fact_product_snapshot[date_key] = LatestDay
 			    )
-			```
 		formatString: 0.00
 		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20003
 
-	measure 'Total Active SKUs' = ```
+	measure 'Total Active SKUs' =
 			VAR LatestDay = MAX(fact_product_snapshot[date_key])
 			RETURN
 			    CALCULATE(
 			        DISTINCTCOUNT(fact_product_snapshot[product_id]),
 			        fact_product_snapshot[date_key] = LatestDay
 			    )
-			```
 		formatString: #,##0
 		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20004
 
-	measure 'Average Discount Rate %' = ```
+	measure 'Average Discount Rate %' =
 			VAR LatestDay = MAX(fact_product_snapshot[date_key])
 			RETURN
 			    CALCULATE(
 			        DIVIDE(AVERAGE(fact_product_snapshot[discount_rate_calc]), 100, 0),
 			        fact_product_snapshot[date_key] = LatestDay
 			    )
-			```
 		formatString: 0.0%
 		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20005
 
@@ -69,14 +65,13 @@ table fact_product_snapshot
 		formatString: 0.0%
 		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20006
 
-	measure 'Average Review Count' = ```
+	measure 'Average Review Count' =
 			VAR LatestDay = MAX(fact_product_snapshot[date_key])
 			RETURN
 			    CALCULATE(
 			        AVERAGE(fact_product_snapshot[review_count]),
 			        fact_product_snapshot[date_key] = LatestDay
 			    )
-			```
 		formatString: #,##0
 		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20007
 

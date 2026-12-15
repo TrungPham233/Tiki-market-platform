@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "bar_voc_07",
   "position": {
     "x": 970,
@@ -26,7 +26,8 @@
                   "Property": "complaint_category"
                 }
               },
-              "queryRef": "agg_voc_complaint_causes.complaint_category"
+              "queryRef": "agg_voc_complaint_causes.complaint_category",
+              "active": true
             }
           ]
         },

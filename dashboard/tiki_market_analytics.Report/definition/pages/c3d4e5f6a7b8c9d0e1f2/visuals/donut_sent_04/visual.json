@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "donut_sent_04",
   "position": {
     "x": 1040,
@@ -26,7 +26,8 @@
                   "Property": "sentiment_label"
                 }
               },
-              "queryRef": "fact_reviews.sentiment_label"
+              "queryRef": "fact_reviews.sentiment_label",
+              "active": true
             }
           ]
         },

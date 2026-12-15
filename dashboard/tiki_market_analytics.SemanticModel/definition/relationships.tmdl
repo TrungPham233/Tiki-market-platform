@@ -60,3 +60,4 @@ relationship rel_dim_product_to_dim_subcategory_inactive
 	isActive: false
 	fromColumn: dim_product.subcategory_id
 	toColumn: dim_subcategory.subcategory_id
+

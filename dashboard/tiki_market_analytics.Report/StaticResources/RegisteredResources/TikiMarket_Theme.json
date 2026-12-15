@@ -47,21 +47,33 @@
         "background": [
           {
             "show": true,
-            "color": { "solid": { "color": "#FFFFFF" } },
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
             "transparency": 0
           }
         ],
         "border": [
           {
             "show": true,
-            "color": { "solid": { "color": "#E2E8F0" } },
+            "color": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
             "radius": 8
           }
         ],
         "dropShadow": [
           {
             "show": true,
-            "color": { "solid": { "color": "#0000000D" } },
+            "color": {
+              "solid": {
+                "color": "#0000000D"
+              }
+            },
             "position": "Outer",
             "preset": "BottomRight"
           }
@@ -70,22 +82,42 @@
     },
     "textbox": {
       "*": {
-        "background": [{ "show": false }],
-        "border": [{ "show": false }],
-        "dropShadow": [{ "show": false }]
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
       }
     },
     "page": {
       "*": {
         "background": [
           {
-            "color": { "solid": { "color": "#F4F7FA" } },
+            "color": {
+              "solid": {
+                "color": "#F4F7FA"
+              }
+            },
             "transparency": 0
           }
         ],
         "outspace": [
           {
-            "color": { "solid": { "color": "#F4F7FA" } },
+            "color": {
+              "solid": {
+                "color": "#F4F7FA"
+              }
+            },
             "transparency": 0
           }
         ]
@@ -102,7 +134,11 @@
           {
             "fontSize": 26,
             "fontFamily": "Segoe UI Semibold",
-            "color": { "solid": { "color": "#0F172A" } }
+            "color": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            }
           }
         ]
       }
@@ -113,8 +149,16 @@
           {
             "fontFamily": "Segoe UI Semibold",
             "fontSize": 10,
-            "fontColor": { "solid": { "color": "#1E293B" } },
-            "backColor": { "solid": { "color": "#F8FAFC" } },
+            "fontColor": {
+              "solid": {
+                "color": "#1E293B"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#F8FAFC"
+              }
+            },
             "autoSizeColumnWidth": true
           }
         ],
@@ -122,21 +166,40 @@
           {
             "fontFamily": "Segoe UI",
             "fontSize": 10,
-            "fontColorPrimary": { "solid": { "color": "#334155" } },
-            "backColorPrimary": { "solid": { "color": "#FFFFFF" } },
-            "backColorSecondary": { "solid": { "color": "#F8FAFC" } }
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#334155"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#F8FAFC"
+              }
+            }
           }
         ],
         "total": [
           {
             "fontFamily": "Segoe UI Semibold",
             "fontSize": 10,
-            "fontColor": { "solid": { "color": "#0F172A" } },
-            "backColor": { "solid": { "color": "#F1F5F9" } }
+            "fontColor": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#F1F5F9"
+              }
+            }
           }
         ]
       }
     }
   }
 }
-
