@@ -19,12 +19,23 @@ python -m pytest tests/ -v
 GOTO end
 
 :crawl
-echo Running data collection...
-python data_collection/crawl_product_ids.py --max-products 2000
+REM run.bat crawl        -> whole category (several hours)
+REM run.bat crawl 2000   -> cap the listing at 2000 products
+SET MAXP=
+IF NOT "%2"=="" SET MAXP=--max-products %2
+echo Running data collection for today (one new set of files per day)...
+python data_collection/crawl_product_ids.py %MAXP%
+IF ERRORLEVEL 1 GOTO crawlfail
 python data_collection/crawl_product_detail.py
+IF ERRORLEVEL 1 GOTO crawlfail
 python data_collection/crawl_reviews.py --max-reviews-per-product 20
+IF ERRORLEVEL 1 GOTO crawlfail
 python data_collection/simulate_price_events.py --count 500 --rate 0
 GOTO end
+
+:crawlfail
+echo Crawl stopped: a step failed or Tiki refused the requests. See data\raw\crawl_summaries.
+exit /b 1
 
 :medallion
 echo Running Medallion Pipeline (PySpark + Delta: Bronze - Silver - Quality Gate - Gold - Stream - Serving)...
@@ -52,11 +63,11 @@ echo All tasks executed successfully!
 GOTO end
 
 :help
-echo Usage: run.bat [test ^| crawl ^| medallion ^| dwh ^| dashboard ^| all]
+echo Usage: run.bat [test ^| crawl [max_products] ^| medallion ^| dwh ^| dashboard ^| all]
 echo.
 echo Commands:
 echo   test       Run pytest suite (unit + PySpark/Delta integration tests)
-echo   crawl      Crawl up to 2000 Tiki products + reviews, simulate price events
+echo   crawl      Crawl today's snapshot of Tiki products + new reviews (optional product cap)
 echo   medallion  Execute the PySpark + Delta Lake Medallion pipeline
 echo   dwh        Sync serving-layer Parquet into PostgreSQL/SQLite Data Warehouse
 echo   dashboard  Refresh Power BI source data and regenerate the PBIP report

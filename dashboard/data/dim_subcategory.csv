@@ -1,4 +1,5 @@
 subcategory_id,subcategory_name
+,
 11530,"Phụ kiện máy may, thêu, vắt sổ"
 11941,"Máy ép, duỗi tóc"
 1343,CHƯƠNG TRÌNH KHUYẾN MẠI KHÁC
@@ -20,6 +21,7 @@ subcategory_id,subcategory_name
 2004,"Quạt hơi nước, phun sương"
 2006,Quạt bàn
 2008,Quạt sạc
+2025,Máy làm sữa đậu nành
 2026,Máy làm sữa chua
 2038,Hút bụi gia đình
 2039,Hút bụi cầm tay
@@ -33,10 +35,12 @@ subcategory_id,subcategory_name
 2334,Máy sấy tóc
 23808,Bếp điện từ đơn
 23812,Phụ kiện bếp gas
+23822,Máy hút chân không
 24054,Phụ kiện máy pha cà phê
 24062,Máy xay sinh tố gia đình
 24066,Máy xay sinh tố công nghiệp
 24076,Quạt mini
+24084,Quạt sưởi
 24088,Đèn sưởi
 26488,Máy lọc nước có điện 
 26492,Phụ kiện máy lọc nước
@@ -49,6 +53,7 @@ subcategory_id,subcategory_name
 5614,Máy tạo ẩm
 5976,Máy sấy quần áo
 67125,Sưởi hồng ngoại
+6818,"Quạt hút, quạt thông gió"
 8084,Quạt Đứng
 8123,Nồi chiên
 8728,Đồ dùng nhà bếp khác

@@ -2,7 +2,7 @@
 Gold Layer: Star Schema Dimensions (PySpark + Delta Lake).
 
 - dim_brand, dim_seller, dim_subcategory: Type 1 (MERGE upsert on the natural key)
-- dim_date: generated calendar (2025-2027)
+- dim_date: generated calendar, from the year of the oldest review to the end of next year
 - dim_product: **SCD Type 2** implemented with a Delta MERGE.
 
 SCD2 design for dim_product
@@ -53,9 +53,27 @@ PRODUCT_ATTRIBUTES = SCD2_TRACKED_COLUMNS + [
 OPEN_END = "2099-12-31 23:59:59"
 
 
-def build_date_dimension(spark: SparkSession) -> DataFrame:
+DEFAULT_FIRST_YEAR = 2025
+
+
+def date_dimension_range(spark: SparkSession, silver_path: str) -> tuple:
+    """(first year, last year) so that review dates and snapshot dates all have a dim_date row."""
+    first_year = DEFAULT_FIRST_YEAR
+    reviews_path = table_path(silver_path, "reviews")
+    if DeltaTable.isDeltaTable(spark, reviews_path):
+        oldest = (spark.read.format("delta").load(reviews_path)
+                  .agg(F.min(F.year(F.coalesce("created_at", "crawled_at")))).first()[0])
+        if oldest:
+            first_year = min(first_year, int(oldest))
+    last_year = spark.sql("SELECT year(current_date()) + 1").first()[0]
+    return first_year, max(last_year, first_year)
+
+
+def build_date_dimension(spark: SparkSession, first_year: int = DEFAULT_FIRST_YEAR,
+                         last_year: int = 2027) -> DataFrame:
     return (
-        spark.sql("SELECT explode(sequence(to_date('2025-01-01'), to_date('2027-12-31'))) AS d")
+        spark.sql(f"SELECT explode(sequence(to_date('{int(first_year)}-01-01'), "
+                  f"to_date('{int(last_year)}-12-31'))) AS d")
         .select(
             F.date_format("d", "yyyyMMdd").cast("int").alias("date_key"),
             F.col("d").alias("full_date"),
@@ -178,7 +196,8 @@ def process_dimensions(
            .withColumn("subcategory_id", F.coalesce("subcategory_id", F.lit("unknown")))
            .dropDuplicates(["subcategory_id"]),
            table_path(gold_path, "dim_subcategory"), keys=["subcategory_id"])
-    overwrite(spark, build_date_dimension(spark), table_path(gold_path, "dim_date"))
+    first_year, last_year = date_dimension_range(spark, silver_path)
+    overwrite(spark, build_date_dimension(spark, first_year, last_year), table_path(gold_path, "dim_date"))
 
     stats = apply_scd2(spark, prepare_product_changes(silver), table_path(gold_path, "dim_product"))
     dim = spark.read.format("delta").load(table_path(gold_path, "dim_product"))

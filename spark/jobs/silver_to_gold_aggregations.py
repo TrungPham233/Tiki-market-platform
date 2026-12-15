@@ -1,7 +1,9 @@
 """
 Gold Layer: Business Aggregates (PySpark + Delta Lake).
 
-Built from the latest snapshot of each product in fact_product_snapshot:
+Built from the latest crawl day in fact_product_snapshot (the market as of that day;
+products that were not crawled on that day are left out). The DWH views and the
+Power BI measures use the same rule.
 - BQ1 agg_discount_saturation    : units sold & rating by discount bracket
 - BQ2 agg_brand_market_share     : estimated revenue/volume share per brand + CR5
 - BQ3 agg_quality_risk_watchlist : many reviews but rating < 4.5
@@ -43,10 +45,10 @@ def compute_business_aggregates(spark: SparkSession, gold_path: str = GOLD_PATH)
     def gold(name):
         return spark.read.format("delta").load(table_path(gold_path, name))
 
-    latest = Window.partitionBy("product_id").orderBy(F.col("date_key").desc())
+    facts = gold("fact_product_snapshot")
+    latest_day = facts.agg(F.max("date_key")).first()[0]
     snap = (
-        gold("fact_product_snapshot")
-        .withColumn("_rn", F.row_number().over(latest)).filter("_rn = 1").drop("_rn")
+        facts.filter(F.col("date_key") == F.lit(latest_day))
         .join(gold("dim_brand"), "brand_id", "left")
         .join(gold("dim_product").filter("is_current").select("product_id", "name"), "product_id", "left")
         .withColumn("brand_name", F.coalesce("brand_name", F.lit("Unknown")))
@@ -134,7 +136,7 @@ def compute_business_aggregates(spark: SparkSession, gold_path: str = GOLD_PATH)
     snap.unpersist()
 
     stats = {
-        "skus": total_skus, "brands": n_brands, "cr5_pct": round(float(cr5), 2),
+        "snapshot_date_key": latest_day, "skus": total_skus, "brands": n_brands, "cr5_pct": round(float(cr5), 2),
         "negative_reviews": n_neg, "after_sales_complaints": after_sales, "defect_complaints": defect,
     }
     logger.info("[GOLD] aggregates: %s", stats)

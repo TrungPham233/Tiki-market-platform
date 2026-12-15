@@ -18,7 +18,7 @@ from typing import Generator, List
 # Add parent directory to sys.path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from data_collection.config import RAW_DATA_DIR
+from data_collection.config import RAW_DATA_DIR, latest_raw_file
 
 logging.basicConfig(
     level=logging.INFO,
@@ -113,7 +113,7 @@ def stream_events(
 
 def main():
     parser = argparse.ArgumentParser(description="Simulate Real-time Price Events")
-    parser.add_argument("--input", type=str, default=str(RAW_DATA_DIR / "products_raw.jsonl"), help="Products input file")
+    parser.add_argument("--input", type=str, default=None, help="Products input file (default: the latest products file)")
     parser.add_argument(
         "--output", type=str,
         default=str(RAW_DATA_DIR / "price_events" / f"events_{datetime.now(timezone.utc):%Y%m%dT%H%M%S}.jsonl"),
@@ -123,7 +123,8 @@ def main():
     parser.add_argument("--rate", type=float, default=10.0, help="Events per second (0 for instant dump)")
     args = parser.parse_args()
 
-    products = load_sample_products(Path(args.input))
+    input_path = Path(args.input) if args.input else (latest_raw_file("products") or RAW_DATA_DIR / "products_raw.jsonl")
+    products = load_sample_products(input_path)
     logger.info("Loaded %d products to generate price events from", len(products))
 
     output_path = Path(args.output)

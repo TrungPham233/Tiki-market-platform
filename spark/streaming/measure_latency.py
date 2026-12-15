@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
-from data_collection.config import RAW_DATA_DIR  # noqa: E402
+from data_collection.config import RAW_DATA_DIR, latest_raw_file  # noqa: E402
 from data_collection.simulate_price_events import generate_price_event, load_sample_products  # noqa: E402
 from spark.config import GOLD_PATH, table_path  # noqa: E402
 from spark.streaming.price_alert_stream import EVENTS_DIR  # noqa: E402
@@ -44,7 +44,7 @@ def main():
     )
     time.sleep(args.startup_wait)
 
-    products = load_sample_products(RAW_DATA_DIR / "products_raw.jsonl")
+    products = load_sample_products(latest_raw_file("products") or RAW_DATA_DIR / "products_raw.jsonl")
     EVENTS_DIR.mkdir(parents=True, exist_ok=True)
     expected = []
     for _ in range(args.files):

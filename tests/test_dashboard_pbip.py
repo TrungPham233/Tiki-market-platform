@@ -89,6 +89,25 @@ def test_relationships_star_schema():
     assert "rel_fact_reviews_to_dim_product" in content
     assert "rel_fact_reviews_to_dim_date" in content
 
+    # dim_product is SCD Type 2: facts must join on the version key, never on product_id
+    blocks = {b.split("\n")[0].split()[-1]: b for b in content.strip().split("\n\n")}
+    for rel, fact in [("rel_fact_product_to_dim_product", "fact_product_snapshot"),
+                      ("rel_fact_reviews_to_dim_product", "fact_reviews")]:
+        assert f"fromColumn: {fact}.product_sk" in blocks[rel]
+        assert "toColumn: dim_product.product_sk" in blocks[rel]
+    assert "toColumn: dim_product.product_id" not in content
+    assert "toColumn: fact_product_snapshot." not in content      # no fact-to-fact relationship
+
+
+def test_snapshot_measures_use_latest_crawl_day():
+    """fact_product_snapshot holds one row per product per day; totals must not add the days up."""
+    tmdl = (SEMANTIC_DIR / "definition" / "tables" / "fact_product_snapshot.tmdl").read_text(encoding="utf-8")
+    measures = [m for m in tmdl.split("\tmeasure ")[1:]]
+    by_name = {m.split("'")[1]: m.split("\n\tcolumn ")[0] for m in measures}
+    for name in ["Total Estimated Revenue", "Total Volume Sold", "Average Rating", "Total Active SKUs",
+                 "Average Discount Rate %", "Average Review Count"]:
+        assert "fact_product_snapshot[date_key] = LatestDay" in by_name[name], name
+
 
 def test_visual_data_roles_and_theme():
     theme_file = REPORT_DIR / "StaticResources" / "RegisteredResources" / "TikiMarket_Theme.json"

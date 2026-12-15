@@ -8,10 +8,10 @@
 | | |
 |:---|:---|
 | Cập nhật lần cuối | 2026-12-15 |
-| Giai đoạn hiện tại | Chuẩn bị bắt đầu giai đoạn 1 (crawl hằng ngày) |
-| Dữ liệu đang có | 1 ngày crawl: 2.000 sản phẩm, 7.772 review |
-| Lần chạy pipeline gần nhất | 2026-11-16, 12/12 kiểm tra chất lượng đạt, 80 giây |
-| Việc kế tiếp | Sửa crawler ghi file theo ngày và lấy lại toàn bộ sản phẩm mỗi ngày |
+| Giai đoạn hiện tại | Giai đoạn 1 và 2 xong; kế tiếp là giai đoạn 3 (chạy tự động trên hạ tầng thật) |
+| Dữ liệu đang có | 2 ngày crawl (16/11 và 15/12): 2.172 sản phẩm, 4.172 snapshot giá, 8.175 review |
+| Lần chạy pipeline gần nhất | 2026-12-15, 12/12 kiểm tra chất lượng đạt; DWH (PostgreSQL và SQLite) và file nguồn dashboard đã có dữ liệu ngày 15/12 |
+| Việc kế tiếp | Mở báo cáo trong Power BI Desktop để kiểm tra quan hệ và measure mới; sau đó giai đoạn 3 (image Airflow, lên lịch crawl hằng ngày) |
 
 ## Cách viết một mục
 
@@ -75,3 +75,84 @@ Phần lớn dự án mới được chứng minh bằng test và một lần ch
 **Còn lại**
 - Chưa sửa mã nào. Các thay đổi tài liệu hôm nay chưa commit.
 - Ghi chú: file `pipeline_run_summary.json` của lần chạy 2026-11-16 không có bước stream và mất 80 giây, trong khi README ghi 93 giây cho lần chạy đầy đủ. Khi chạy lại đầy đủ thì cập nhật con số trong README.
+- Cập nhật sau đó: các thay đổi tài liệu của mục này đã commit (`3d375bd`) và push lên GitHub cùng ngày.
+
+---
+
+## 2026-12-15 · Giai đoạn 1 · Crawl theo ngày, chạy thật lần thứ hai
+
+**Đã làm**
+- `data_collection/config.py`: bố cục file theo ngày (`data/raw/products/products_YYYYMMDD.jsonl`, tương tự cho `reviews` và `product_ids`), ngày crawl tính theo giờ Việt Nam. File cũ `products_raw.jsonl`, `reviews_raw.jsonl` vẫn được đọc như ngày đầu tiên, không phải di chuyển gì.
+- `data_collection/http_client.py` (mới): một hàm gọi API dùng chung, có thử lại, đếm request thành công / lỗi / bị từ chối, và dừng crawl sau 5 lần 403 liên tiếp.
+- `crawl_product_detail.py`: mỗi ngày lấy lại mọi sản phẩm (danh sách hôm nay + sản phẩm còn hoạt động của ngày trước); chỉ bỏ qua sản phẩm đã có trong file *của hôm nay* để chạy tiếp được khi bị ngắt. Mỗi bản ghi có thêm `crawl_date`.
+- `crawl_reviews.py`: chỉ gọi API cho sản phẩm chưa từng lấy review hoặc có `review_count` tăng; chỉ ghi review chưa có ở các ngày trước.
+- `ingest_to_bronze.py`: `ingest_raw_dataset()` nạp các file Bronze chưa thấy, cộng file mới nhất (có thể đã dài thêm).
+- Silver thêm cột `crawl_date`; `fact_product_snapshot.date_key` lấy từ cột này.
+- `run.bat crawl [số_sản_phẩm]`: dừng nếu một bước lỗi. Các script đọc file sản phẩm (giả lập giá, Kafka producer, đo độ trễ, audit) chuyển sang lấy file mới nhất.
+- 8 test mới, trong đó `test_second_crawl_day_adds_snapshot_and_scd2_version` là tiêu chí "xong" của giai đoạn viết thành test.
+
+**Vì sao**
+Crawler cũ bỏ qua mọi sản phẩm đã có trong `products_raw.jsonl`, nên ngày thứ hai không thu được giá mới; không có ngày thứ hai thì không có lịch sử giá lẫn SCD2.
+
+**Sự cố giữa chừng: Tiki trả 403**
+- Crawler cũ gửi bộ header giả làm trình duyệt Chrome. Hôm nay cả ba API đều trả 403 cho kiểu request đó, trong khi request thường không giả dạng thì nhận 200. Lần crawl 16/11 chưa bị như vậy.
+- Cách xử lý: bỏ hẳn header giả, crawler tự nhận là một script (`market-data-crawler/1.0`), giữ nhịp 0,3 giây mỗi request. Không dò tìm cách lách bộ lọc.
+- Crawler cũ khi bị chặn sẽ lặng lẽ ghi ra file rỗng; giờ nó dừng với mã lỗi và ghi `status: blocked` vào bản tóm tắt.
+
+**Kết quả** (đo trên dữ liệu thật, crawl 10:32–10:51 giờ Việt Nam, pipeline 10:52–10:54)
+- Crawl: 2.000 ID từ danh sách + 172 sản phẩm của ngày 16/11 không còn trong danh sách = 2.172 sản phẩm, 2.172/2.172 request thành công, 0 lỗi, 0 bị từ chối, khoảng 17 phút. Review: 940 sản phẩm có review, chỉ 81 cần gọi API, thu 403 review mới trong hơn 1 phút.
+- Bronze: chỉ đọc 1 file mới mỗi loại (2.172 và 403 dòng mới), không đọc lại file cũ.
+- Cổng chất lượng: 12/12 đạt.
+- `fact_product_snapshot`: 4.172 dòng, 2 `date_key` (20261116: 2.000; 20261215: 2.172); 2.000 sản phẩm có đủ hai ngày, không dòng nào thiếu `product_sk`.
+- `dim_product`: 2.344 dòng, 172 sản phẩm lên phiên bản 2 (đổi giá niêm yết 75, người bán 130, ngành hàng phụ 114, tên 17; một sản phẩm có thể đổi nhiều thuộc tính), 172 sản phẩm mới ở phiên bản 1. `valid_to` của phiên bản 1 khớp `valid_from` của phiên bản 2 ở mọi sản phẩm.
+- Giá bán: 268/2.000 sản phẩm đổi giá sau 29 ngày (133 giảm, 135 tăng, 5 giảm từ 30% trở lên).
+- Pipeline đầy đủ: 153 giây. Toàn bộ test: 44 đạt.
+- **Tiêu chí của giai đoạn 1 đạt.**
+
+**Còn lại / phát sinh**
+- Hai con số 172 (đổi phiên bản và sản phẩm mới) là trùng hợp: hai tập không giao nhau, và trong 172 sản phẩm đổi phiên bản có 94 cái đã rời danh sách, 78 cái vẫn còn.
+- `quantity_sold` giảm ở 104 sản phẩm (tổng thay đổi âm 14.087), 102 trong số đó là sản phẩm đổi người bán hoặc ngành hàng. Có vẻ con số Tiki hiển thị gắn với người bán hiện tại; đây là suy đoán, chưa kiểm chứng. Hệ quả: chưa tính được doanh số theo ngày từ cột này.
+- Hai ngày crawl cách nhau 29 ngày và đều chạy tay. Chưa thử hai ngày liên tiếp, chưa thử crawl cả ngành hàng, chưa thử chạy lại giữa chừng trên dữ liệu thật (mới có test).
+- Review vẫn lấy theo điểm cao nhất nên có thể sót review mới; chưa thử kiểu sắp xếp khác của API.
+- Chưa chạy `run.bat dwh` và `run.bat dashboard`: DWH và file nguồn Power BI vẫn là dữ liệu ngày 16/11. Các số BQ1–BQ6 trong README và `insights_and_recommendations.md` cũng vậy (đã ghi chú trong README, đưa vào giai đoạn 2).
+- Độ trễ stream trong lần chạy này (p50 114 giây) là của các sự kiện giả lập cũ từ 16/11, không phải số đo mới.
+- Các thay đổi mã và tài liệu của mục này chưa commit.
+
+## 2026-12-15 · Giai đoạn 2 · Hạ nguồn đúng với dữ liệu hai ngày
+
+**Đã làm**
+- `spark/jobs/silver_to_gold_aggregations.py`: các bảng tổng hợp chỉ lấy dòng của ngày crawl mới nhất (`date_key` lớn nhất). Trước đó lấy bản mới nhất của từng sản phẩm, nên sản phẩm đã biến mất vẫn được tính.
+- `spark/jobs/silver_to_gold_dimensions.py`: `dim_date` chạy từ năm của review cũ nhất tới hết năm sau (hiện là 2015-01-01 đến 2027-12-31, 4.748 dòng). Trước đó bắt đầu từ 2025, trong khi review có từ 2015.
+- `data_warehouse/sql/schema.sql`: viết lại, đủ cột (`dim_product.version`, `row_hash`; `alerts.event_id`, `event_ts`, `latency_sec`, `stream_batch_id`), khóa chính, 7 khóa ngoại, ràng buộc duy nhất `(product_id, version)` và `(product_id, date_key)`.
+- `data_warehouse/sql/views.sql`: một file cho cả PostgreSQL và SQLite (trước là hai bộ view viết riêng, lệch nhau). 9 view; mọi view "hiện tại" đi qua `vw_latest_snapshot`. Thêm `vw_price_changes` (so giá với ngày crawl liền trước).
+- `data_warehouse/load_gold_to_postgres.py`: nạp lại toàn bộ trong một giao dịch: bỏ view, dựng lại bảng theo `schema.sql`, nạp dữ liệu, dựng lại view. Lỗi giữa chừng thì cơ sở dữ liệu giữ nguyên trạng thái cũ.
+- `dashboard/generate_pbip_dashboards.py`: hai fact nối `dim_product` qua `product_sk`; 6 measure "hiện tại" (doanh thu, số lượng bán, điểm trung bình, số SKU, tỷ lệ giảm giá, số review trung bình) lọc theo ngày crawl mới nhất.
+- Một quy tắc chung cho Spark, view SQL và DAX: chỉ ngày mới nhất; điểm trung bình bỏ sản phẩm chưa có review; khung giảm giá 30–50% là `>= 30 và < 50`.
+- Test: `test_views_use_latest_crawl_day_and_shared_rules`, `test_sqlite_dwh_sync_on_versioned_sample`, `test_snapshot_measures_use_latest_crawl_day`; mở rộng test hai ngày của Spark (sản phẩm chỉ có ở ngày đầu, review từ 2019).
+- Chạy lại pipeline, nạp PostgreSQL và SQLite, xuất lại file nguồn dashboard, sinh lại PBIP, tính lại BQ1–BQ6.
+
+**Vì sao**
+Với hai ngày dữ liệu, mọi phép cộng trên `fact_product_snapshot` đếm mỗi sản phẩm hai lần, và `dim_product.product_id` hết duy nhất (172 sản phẩm có hai phiên bản) nên quan hệ cũ của Power BI không còn hợp lệ.
+
+**Sự cố giữa chừng: Docker Desktop**
+- Docker Desktop đã cài nhưng chưa mở. Khởi động nó từ bên trong phiên làm việc này thì gặp lỗi "dockerInference: The file cannot be accessed by the system". Thoát ra rồi mở lại từ Start menu thì chạy bình thường. Không dùng "Reset to factory defaults".
+- Bài học: khi cần Docker, mở Docker Desktop bằng tay trước, sau đó mới chạy `docker compose up -d postgres`.
+
+**Kết quả** (đo trên dữ liệu thật)
+- Pipeline chạy lại (bỏ qua stream): 133 giây, 0 dòng Bronze mới, SCD2 không đổi, cổng chất lượng 12/12. Đây cũng là lần đầu đo tính lặp lại được trên dữ liệu hai ngày.
+- PostgreSQL 15 (container `tiki-postgres`): nạp hai lần liên tiếp không lỗi; 8 bảng, 7 khóa ngoại, 9 view. Số dòng: `dim_product` 2.344, `fact_product_snapshot` 4.172, `fact_reviews` 8.175, `dim_date` 4.748, `alerts` 172.
+- View tổng quan (ngày 20261215): 2.172 SKU, 203.250 sản phẩm đã bán, doanh thu ước tính 82,46 tỷ đồng, điểm trung bình 4,49. Cộng cả hai ngày sẽ ra 165,33 tỷ, tức view đã tránh được việc đếm đôi.
+- `vw_price_changes`: 268 sản phẩm đổi giá (133 giảm, 5 giảm từ 30% trở lên), khớp số đo ở giai đoạn 1.
+- SQLite (`data/tiki_dwh.db`) cho cùng kết quả ở view tổng quan.
+- BQ mới: CR5 71,1% trên 291 thương hiệu; Tiki Trading 67,5% doanh thu ước tính; 70 SKU trong danh sách theo dõi chất lượng; 61/165 ô ngành hàng phụ × phân khúc giá còn trống (ba phân khúc dưới 1,5 triệu); 731 review tiêu cực, 10,7% hậu mãi, 13,7% lỗi sản phẩm.
+- Toàn bộ test: 46 đạt.
+- **Tiêu chí của giai đoạn 2 đạt**, trừ phần dưới đây.
+
+**Còn lại / phát sinh**
+- Chưa mở báo cáo trong Power BI Desktop sau khi đổi quan hệ và measure. Test hiện chỉ kiểm nội dung file `.tmdl`, không chạy DAX. Việc này phải làm tay.
+- Measure lấy "ngày mới nhất" trong ngữ cảnh lọc hiện tại: nếu người xem chọn một ngày cũ trên slicer thì KPI hiện số của ngày đó. Đây là chủ ý, nhưng chưa kiểm trên báo cáo thật.
+- Power BI vẫn đọc file Excel/CSV, chưa nối PostgreSQL (giai đoạn 3).
+- Số ô trống ở BQ4 đổi cách đếm: phân khúc 1,5–3 triệu chỉ có 1 SKU do giới hạn crawl nên bị loại khỏi phép đếm (nếu tính cả thì là 115/220).
+- So với ngày 16/11, CR5 giảm từ 74,1% xuống 71,1% và thị phần Philips từ 16,5% xuống 9,6%. Một phần có thể do `quantity_sold` không ổn định (xem giai đoạn 1), nên chưa nên đọc đây là biến động thị trường.
+- Container PostgreSQL và volume `tiki-market-platform_postgres_data` đang còn chạy trên máy.
+- Các thay đổi mã và tài liệu của giai đoạn 1 và 2 chưa commit.

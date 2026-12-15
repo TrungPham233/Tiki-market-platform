@@ -20,27 +20,65 @@ SCHEMA_PAGES = "https://developer.microsoft.com/json-schemas/fabric/item/report/
 
 
 def update_fact_product_snapshot():
+    # fact_product_snapshot has one row per product per crawl day. Every measure is
+    # evaluated on the latest day in the current filter context, so adding a crawl
+    # day does not double the totals (same rule as the Gold aggregates and DWH views).
     tmdl_path = SEMANTIC_DIR / "tables" / "fact_product_snapshot.tmdl"
     content = tmdl_path.read_text(encoding="utf-8")
 
     measures = """
-\tmeasure 'Total Estimated Revenue' = SUMX(fact_product_snapshot, fact_product_snapshot[price] * fact_product_snapshot[quantity_sold])
+\tmeasure 'Total Estimated Revenue' = ```
+\t\t\tVAR LatestDay = MAX(fact_product_snapshot[date_key])
+\t\t\tRETURN
+\t\t\t    CALCULATE(
+\t\t\t        SUMX(fact_product_snapshot, fact_product_snapshot[price] * fact_product_snapshot[quantity_sold]),
+\t\t\t        fact_product_snapshot[date_key] = LatestDay
+\t\t\t    )
+\t\t\t```
 \t\tformatString: #,##0₫
 \t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20001
 
-\tmeasure 'Total Volume Sold' = SUM(fact_product_snapshot[quantity_sold])
+\tmeasure 'Total Volume Sold' = ```
+\t\t\tVAR LatestDay = MAX(fact_product_snapshot[date_key])
+\t\t\tRETURN
+\t\t\t    CALCULATE(
+\t\t\t        SUM(fact_product_snapshot[quantity_sold]),
+\t\t\t        fact_product_snapshot[date_key] = LatestDay
+\t\t\t    )
+\t\t\t```
 \t\tformatString: #,##0
 \t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20002
 
-\tmeasure 'Average Rating' = AVERAGE(fact_product_snapshot[rating_average])
+\tmeasure 'Average Rating' = ```
+\t\t\tVAR LatestDay = MAX(fact_product_snapshot[date_key])
+\t\t\tRETURN
+\t\t\t    CALCULATE(
+\t\t\t        AVERAGEX(FILTER(fact_product_snapshot, fact_product_snapshot[review_count] > 0), fact_product_snapshot[rating_average]),
+\t\t\t        fact_product_snapshot[date_key] = LatestDay
+\t\t\t    )
+\t\t\t```
 \t\tformatString: 0.00
 \t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20003
 
-\tmeasure 'Total Active SKUs' = DISTINCTCOUNT(fact_product_snapshot[product_id])
+\tmeasure 'Total Active SKUs' = ```
+\t\t\tVAR LatestDay = MAX(fact_product_snapshot[date_key])
+\t\t\tRETURN
+\t\t\t    CALCULATE(
+\t\t\t        DISTINCTCOUNT(fact_product_snapshot[product_id]),
+\t\t\t        fact_product_snapshot[date_key] = LatestDay
+\t\t\t    )
+\t\t\t```
 \t\tformatString: #,##0
 \t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20004
 
-\tmeasure 'Average Discount Rate %' = DIVIDE(AVERAGE(fact_product_snapshot[discount_rate_calc]), 100, 0)
+\tmeasure 'Average Discount Rate %' = ```
+\t\t\tVAR LatestDay = MAX(fact_product_snapshot[date_key])
+\t\t\tRETURN
+\t\t\t    CALCULATE(
+\t\t\t        DIVIDE(AVERAGE(fact_product_snapshot[discount_rate_calc]), 100, 0),
+\t\t\t        fact_product_snapshot[date_key] = LatestDay
+\t\t\t    )
+\t\t\t```
 \t\tformatString: 0.0%
 \t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20005
 
@@ -58,7 +96,14 @@ def update_fact_product_snapshot():
 \t\tformatString: 0.0%
 \t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20006
 
-\tmeasure 'Average Review Count' = AVERAGE(fact_product_snapshot[review_count])
+\tmeasure 'Average Review Count' = ```
+\t\t\tVAR LatestDay = MAX(fact_product_snapshot[date_key])
+\t\t\tRETURN
+\t\t\t    CALCULATE(
+\t\t\t        AVERAGE(fact_product_snapshot[review_count]),
+\t\t\t        fact_product_snapshot[date_key] = LatestDay
+\t\t\t    )
+\t\t\t```
 \t\tformatString: #,##0
 \t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20007
 """
@@ -205,6 +250,10 @@ def update_agg_tables():
 
 
 def update_relationships():
+    # dim_product is SCD Type 2: product_id repeats across versions, so facts join on
+    # product_sk. There is no fact-to-fact relationship: product_sk is not unique in
+    # fact_product_snapshot once a product has several crawl days ('Reviews By Seller'
+    # uses TREATAS and needs none).
     tmdl_path = SEMANTIC_DIR / "relationships.tmdl"
     clean_relationships = """relationship 1ba175a7-1369-4d5c-b17f-1181d4869340
 \tjoinOnDateBehavior: datePartOnly
@@ -227,8 +276,8 @@ relationship a714cf22-620d-4e7e-ad60-128e7655557e
 \ttoColumn: LocalDateTable_ea42d29c-00d0-4b1e-801d-8eb4174a121f.Date
 
 relationship rel_fact_product_to_dim_product
-\tfromColumn: fact_product_snapshot.product_id
-\ttoColumn: dim_product.product_id
+\tfromColumn: fact_product_snapshot.product_sk
+\ttoColumn: dim_product.product_sk
 
 relationship rel_fact_product_to_dim_brand
 \tfromColumn: fact_product_snapshot.brand_id
@@ -247,8 +296,8 @@ relationship rel_fact_product_to_dim_date
 \ttoColumn: dim_date.date_key
 
 relationship rel_fact_reviews_to_dim_product
-\tfromColumn: fact_reviews.product_id
-\ttoColumn: dim_product.product_id
+\tfromColumn: fact_reviews.product_sk
+\ttoColumn: dim_product.product_sk
 
 relationship rel_fact_reviews_to_dim_date
 \tfromColumn: fact_reviews.date_key
@@ -268,11 +317,6 @@ relationship rel_dim_product_to_dim_subcategory_inactive
 \tisActive: false
 \tfromColumn: dim_product.subcategory_id
 \ttoColumn: dim_subcategory.subcategory_id
-
-relationship rel_fact_reviews_product_sk_inactive
-\tisActive: false
-\tfromColumn: fact_reviews.product_sk
-\ttoColumn: fact_product_snapshot.product_sk
 """
     tmdl_path.write_text(clean_relationships, encoding="utf-8")
     print("Updated relationships.tmdl with pure Star Schema (unidirectional)")

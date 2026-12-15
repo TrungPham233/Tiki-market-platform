@@ -19,8 +19,8 @@ relationship a714cf22-620d-4e7e-ad60-128e7655557e
 	toColumn: LocalDateTable_ea42d29c-00d0-4b1e-801d-8eb4174a121f.Date
 
 relationship rel_fact_product_to_dim_product
-	fromColumn: fact_product_snapshot.product_id
-	toColumn: dim_product.product_id
+	fromColumn: fact_product_snapshot.product_sk
+	toColumn: dim_product.product_sk
 
 relationship rel_fact_product_to_dim_brand
 	fromColumn: fact_product_snapshot.brand_id
@@ -39,8 +39,8 @@ relationship rel_fact_product_to_dim_date
 	toColumn: dim_date.date_key
 
 relationship rel_fact_reviews_to_dim_product
-	fromColumn: fact_reviews.product_id
-	toColumn: dim_product.product_id
+	fromColumn: fact_reviews.product_sk
+	toColumn: dim_product.product_sk
 
 relationship rel_fact_reviews_to_dim_date
 	fromColumn: fact_reviews.date_key
@@ -60,8 +60,3 @@ relationship rel_dim_product_to_dim_subcategory_inactive
 	isActive: false
 	fromColumn: dim_product.subcategory_id
 	toColumn: dim_subcategory.subcategory_id
-
-relationship rel_fact_reviews_product_sk_inactive
-	isActive: false
-	fromColumn: fact_reviews.product_sk
-	toColumn: fact_product_snapshot.product_sk

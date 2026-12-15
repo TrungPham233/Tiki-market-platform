@@ -3,31 +3,33 @@ Tiki Product IDs Crawler with Recursive Price-Splitting Algorithm.
 
 Overcomes Tiki's hard limit of ~2,000 products per query by dynamically
 bisecting price intervals until each interval has <= SAFE_MAX_PRODUCTS.
+
+Writes one file per crawl day: data/raw/product_ids/product_ids_YYYYMMDD.json.
+Re-running on the same day resumes from that day's file.
 """
 import argparse
 import json
 import logging
-import math
 import sys
 import time
 from pathlib import Path
 from typing import List, Set, Tuple
-import urllib.request
-import urllib.error
 
 # Add parent directory to sys.path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from data_collection.config import (
     DEFAULT_CATEGORY_ID,
-    DEFAULT_HEADERS,
     PAGE_SIZE,
-    RAW_DATA_DIR,
     REQUEST_DELAY,
     SAFE_MAX_PRODUCTS_PER_QUERY,
-    TIMEOUT_SECONDS,
     TIKI_LISTING_API,
+    crawl_date_str,
+    daily_file,
+    iso_date,
+    write_crawl_summary,
 )
+from data_collection.http_client import CrawlBlockedError, fetch_json, stats_snapshot
 
 logging.basicConfig(
     level=logging.INFO,
@@ -49,17 +51,7 @@ def fetch_listing(
         min_p, max_p = price_range
         url += f"&price={min_p},{max_p}"
 
-    req = urllib.request.Request(url, headers=DEFAULT_HEADERS)
-    for attempt in range(1, 4):
-        try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
-                if resp.status == 200:
-                    return json.loads(resp.read().decode("utf-8"))
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as err:
-            logger.warning("Attempt %d failed for URL %s: %s", attempt, url, err)
-            time.sleep(attempt * 1.5)
-
-    return {}
+    return fetch_json(url) or {}
 
 
 def get_total_in_range(category_id: int, min_price: int, max_price: int) -> int:
@@ -145,10 +137,11 @@ def main():
     parser.add_argument("--min-price", type=int, default=10000, help="Minimum price in VND")
     parser.add_argument("--max-price", type=int, default=50000000, help="Maximum price in VND")
     parser.add_argument("--max-products", type=int, default=None, help="Cap total products (useful for testing)")
-    parser.add_argument("--output", type=str, default=str(RAW_DATA_DIR / "product_ids.json"), help="Output JSON file")
+    parser.add_argument("--date", type=str, default=crawl_date_str(), help="Crawl day YYYYMMDD (default: today, Vietnam time)")
+    parser.add_argument("--output", type=str, default=None, help="Output JSON file (default: the file of the crawl day)")
     args = parser.parse_args()
 
-    output_path = Path(args.output)
+    output_path = Path(args.output) if args.output else daily_file("product_ids", args.date)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     collected_ids: Set[int] = set()
@@ -163,25 +156,43 @@ def main():
         except Exception as err:
             logger.warning("Could not read existing file: %s", err)
 
-    logger.info("Determining optimal price ranges for category %d...", args.category_id)
-    price_ranges = split_price_ranges(args.category_id, args.min_price, args.max_price)
-    logger.info("Found %d discrete price intervals", len(price_ranges))
-
-    for idx, p_range in enumerate(price_ranges, 1):
-        logger.info("Processing interval %d/%d: %s", idx, len(price_ranges), p_range)
-        crawl_ids_in_range(args.category_id, p_range, collected_ids, max_items=args.max_products)
-
-        # Save checkpoint periodically
+    def save():
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump({
                 "category_id": args.category_id,
+                "crawl_date": iso_date(args.date),
                 "total_count": len(collected_ids),
                 "product_ids": sorted(list(collected_ids)),
             }, f, indent=2)
 
+    try:
         if args.max_products and len(collected_ids) >= args.max_products:
-            logger.info("Reached target product limit of %d items", args.max_products)
-            break
+            logger.info("Today's file already holds %d IDs (limit %d); nothing to do",
+                        len(collected_ids), args.max_products)
+            price_ranges = []
+        else:
+            logger.info("Determining optimal price ranges for category %d...", args.category_id)
+            price_ranges = split_price_ranges(args.category_id, args.min_price, args.max_price)
+            logger.info("Found %d discrete price intervals", len(price_ranges))
+
+        for idx, p_range in enumerate(price_ranges, 1):
+            logger.info("Processing interval %d/%d: %s", idx, len(price_ranges), p_range)
+            crawl_ids_in_range(args.category_id, p_range, collected_ids, max_items=args.max_products)
+            save()  # checkpoint after every interval
+
+            if args.max_products and len(collected_ids) >= args.max_products:
+                logger.info("Reached target product limit of %d items", args.max_products)
+                break
+    except CrawlBlockedError as err:
+        if collected_ids:
+            save()
+        logger.error("%s", err)
+        write_crawl_summary("product_ids", args.date,
+                            {"status": "blocked", "ids": len(collected_ids), "requests": stats_snapshot()})
+        sys.exit(2)
+
+    write_crawl_summary("product_ids", args.date,
+                        {"status": "ok", "ids": len(collected_ids), "requests": stats_snapshot()})
 
     logger.info("✅ Finished crawling product IDs! Total unique IDs: %d", len(collected_ids))
     logger.info("Saved to: %s", output_path)

@@ -176,3 +176,101 @@ def test_quality_gate_reads_delta_and_blocks_bad_data(spark, tmp_path):
 
     with pytest.raises(DataQualityError, match="UNIQUE_product_id"):
         run_silver_quality_gate_delta(spark, silver)
+
+
+def test_bronze_loads_new_daily_files_and_rereads_the_newest(spark, tmp_path):
+    from data_collection.config import daily_file
+    from spark.jobs.ingest_to_bronze import ingest_raw_dataset, select_files_to_ingest
+
+    a, b, c = Path("products_raw.jsonl"), Path("products_20261215.jsonl"), Path("products_20261216.jsonl")
+    assert select_files_to_ingest([a, b, c], []) == [a, b, c]
+    assert select_files_to_ingest([a, b, c], [a.name, b.name]) == [c]
+    assert select_files_to_ingest([a, b], [a.name, b.name]) == [b]     # newest may have grown
+
+    raw, bronze = tmp_path / "raw", (tmp_path / "bronze").as_posix()
+    write_jsonl(raw / "products_raw.jsonl", [product(1, 100_000, 120_000)])
+    assert ingest_raw_dataset(spark, "products", raw, bronze)["new_rows"] == 1
+
+    day2 = daily_file("products", "20261215", raw)
+    write_jsonl(day2, [product(1, 90_000, 120_000, crawled="2026-12-15T02:00:00+00:00")])
+    r = ingest_raw_dataset(spark, "products", raw, bronze)
+    assert r["per_file"] == {"products_20261215.jsonl": 1}             # the old file is not read again
+
+    # the crawl of that day is resumed and appends one more product
+    with open(day2, "a", encoding="utf-8") as f:
+        f.write(json.dumps(product(2, 50_000, 60_000, crawled="2026-12-15T02:05:00+00:00")) + "\n")
+    assert ingest_raw_dataset(spark, "products", raw, bronze)["new_rows"] == 1
+    assert ingest_raw_dataset(spark, "products", raw, bronze)["new_rows"] == 0
+    assert spark.read.format("delta").load(f"{bronze}/products").count() == 3
+
+
+def test_second_crawl_day_adds_snapshot_and_scd2_version(spark, tmp_path):
+    """Roadmap phase 1: two crawl days -> two date_keys per product, v2 when the list price changes."""
+    from data_collection.config import daily_file
+    from spark.jobs.bronze_to_silver_products import process_bronze_to_silver_products
+    from spark.jobs.ingest_to_bronze import ingest_raw_dataset
+    from spark.jobs.silver_to_gold_aggregations import compute_business_aggregates
+    from spark.jobs.silver_to_gold_dimensions import process_dimensions
+    from spark.jobs.silver_to_gold_facts import process_facts
+
+    raw = tmp_path / "raw"
+    bronze, silver, gold = [(tmp_path / n).as_posix() for n in ("bronze", "silver", "gold")]
+
+    sdf(spark, [(10, 1, "h", 5, "positive", False, False, 0, "tot",
+                 "2019-05-01T00:00:00+00:00", "2026-11-16T12:00:00+00:00")],
+        ["review_id", "product_id", "customer_hash", "rating", "sentiment_label",
+         "is_after_sales_complaint", "is_defect_complaint", "thank_count", "tokenized_text",
+         "created_at", "crawled_at"]) \
+        .withColumn("created_at", F.to_timestamp("created_at")) \
+        .withColumn("crawled_at", F.to_timestamp("crawled_at")) \
+        .write.format("delta").save(f"{silver}/reviews")
+
+    def run_day():
+        ingest_raw_dataset(spark, "products", raw, bronze)
+        process_bronze_to_silver_products(spark, bronze, silver)
+        process_dimensions(spark, silver, gold)
+        return process_facts(spark, silver, gold)
+
+    # day 1: file written before the daily layout (no crawl_date field)
+    write_jsonl(raw / "products_raw.jsonl", [
+        product(1, 100_000, 120_000, crawled="2026-11-16T12:00:00+00:00"),
+        product(2, 50_000, 60_000, crawled="2026-11-16T12:00:00+00:00"),
+        product(3, 70_000, 70_000, crawled="2026-11-16T12:00:00+00:00"),   # not crawled on day 2
+    ])
+    assert run_day()["fact_product_snapshot"] == 3
+
+    # day 2: crawled at 01:30 Vietnam time on Dec 15 (still Dec 14 in UTC).
+    # product 1: selling price and list price change; product 2: selling price only.
+    write_jsonl(daily_file("products", "20261215", raw), [
+        product(1, 90_000, 150_000, crawled="2026-12-14T18:30:00+00:00", crawl_date="2026-12-15"),
+        product(2, 45_000, 60_000, crawled="2026-12-14T18:31:00+00:00", crawl_date="2026-12-15"),
+    ])
+    assert run_day()["fact_product_snapshot"] == 5
+
+    snap = {(r["product_id"], r["date_key"]): r
+            for r in spark.read.format("delta").load(f"{gold}/fact_product_snapshot").collect()}
+    assert set(snap) == {(1, 20261116), (2, 20261116), (3, 20261116), (1, 20261215), (2, 20261215)}
+    assert snap[(1, 20261116)]["price"] == 100_000 and snap[(1, 20261215)]["price"] == 90_000
+    assert snap[(1, 20261116)]["product_sk"] == "1_v1" and snap[(1, 20261215)]["product_sk"] == "1_v2"
+    assert snap[(2, 20261215)]["product_sk"] == "2_v1"       # price-only change: no new version
+
+    dim = spark.read.format("delta").load(f"{gold}/dim_product")
+    assert {r["version"] for r in dim.filter("product_id = 1").collect()} == {1, 2}
+    assert dim.filter("product_id = 2").count() == 1
+
+    # running the same day again changes nothing
+    assert run_day()["fact_product_snapshot"] == 5
+    assert dim.count() == 4
+
+    # roadmap phase 2: aggregates describe the latest crawl day only (no double counting)
+    stats = compute_business_aggregates(spark, gold)
+    assert stats["snapshot_date_key"] == 20261215 and stats["skus"] == 2
+    share = spark.read.format("delta").load(f"{gold}/agg_brand_market_share").collect()
+    assert sum(r["sku_count"] for r in share) == 2
+    assert sum(r["total_estimated_revenue"] for r in share) == (90_000 + 45_000) * 100
+
+    # dim_date reaches back to the oldest review, so every fact date has a dimension row
+    date_keys = {r["date_key"] for r in spark.read.format("delta").load(f"{gold}/dim_date").select("date_key").collect()}
+    assert min(date_keys) == 20190101
+    fact_dates = {r["date_key"] for r in spark.read.format("delta").load(f"{gold}/fact_reviews").select("date_key").collect()}
+    assert fact_dates <= date_keys and {20261116, 20261215} <= date_keys

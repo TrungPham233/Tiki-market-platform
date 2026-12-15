@@ -41,13 +41,17 @@ def process_facts(
     reviews = spark.read.format("delta").load(table_path(silver_path, "reviews"))
     dim_product = spark.read.format("delta").load(table_path(gold_path, "dim_product"))
 
+    if "crawl_date" not in products.columns:  # Silver table written before the daily layout
+        products = products.withColumn("crawl_date", F.lit(None).cast("date"))
+
     versions = dim_product.select("product_id", "product_sk", "version", "valid_from", "valid_to")
 
     # ---- fact_product_snapshot -------------------------------------------------
     snap = (
         products
         .withColumn("snapshot_ts", F.coalesce("crawled_at", F.current_timestamp()))
-        .withColumn("date_key", F.date_format("snapshot_ts", "yyyyMMdd").cast("int"))
+        .withColumn("date_key", F.date_format(F.coalesce("crawl_date", F.to_date("snapshot_ts")),
+                                              "yyyyMMdd").cast("int"))
         .alias("p")
         .join(
             versions.alias("v"),

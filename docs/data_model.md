@@ -52,7 +52,7 @@ erDiagram
     }
 
     dim_date {
-        int date_key PK "yyyyMMdd, 2025-01-01 to 2027-12-31"
+        int date_key PK "yyyyMMdd, oldest review year to end of next year"
         date full_date
         int day_of_week
         string day_name
@@ -130,7 +130,11 @@ Grain and load pattern:
 
 ### 🥉 Bronze Layer (`bronze/products`, `bronze/reviews`)
 - Format: Delta Lake, partitioned by `ingest_date`.
-- Source: JSONL files in `data/raw/` read directly by `spark/jobs/ingest_to_bronze.py` (not from Kafka).
+- Source: one JSONL file per crawl day (`data/raw/products/products_YYYYMMDD.jsonl`,
+  `data/raw/reviews/reviews_YYYYMMDD.jsonl`), read directly by `spark/jobs/ingest_to_bronze.py`
+  (not from Kafka). Files written before the daily layout (`products_raw.jsonl`,
+  `reviews_raw.jsonl`) count as the oldest day.
+- Each run loads the files Bronze has not seen (by `_source_file`) plus the newest file again.
 - Columns: `raw_json` (unmodified payload), `_record_hash` (SHA-256 of the payload),
   `_ingested_at`, `_batch_id`, `_source_file`, `ingest_date`.
 - Load: insert-only MERGE on `_record_hash`, so re-ingesting a file adds nothing.
@@ -139,12 +143,16 @@ Grain and load pattern:
 - Format: Delta Lake, one row per `product_id` / `review_id` (latest crawl wins).
 - Products: the parsed payload fields plus `discount_rate_calc`, `is_price_anomaly`,
   `is_rating_invalid`, `is_discount_discrepancy`, `price_segment`, `_batch_id`, `_silver_processed_at`.
+  - `crawl_date`: the crawl day in Vietnam time, written by the crawler; for older records it
+    falls back to the UTC date of `crawled_at`. `fact_product_snapshot.date_key` comes from it.
   - `discount_rate_calc = (original_price - price) / original_price * 100`, floored at 0.
   - Brand names normalized through an alias map; missing brand becomes `Unknown`.
 - Reviews: parsed fields (HTML stripped) plus `full_text`, `sentiment_label`,
   `is_after_sales_complaint`, `is_defect_complaint`, `tokenized_text`, `_silver_processed_at`.
   - Customer identifiers are already hashed by the crawler (`customer_hash`).
 - Silver keeps only the latest state per key; history lives in Bronze and in the Gold facts.
+  Consequence: the pipeline must run once per crawl day. If two crawl days are ingested in a
+  single run, only the newer day gets a row in `fact_product_snapshot`.
 
 ### 🥇 Gold Layer
 - Storage: Delta Lake, exported as Parquet to `data/lakehouse/serving/`, then loaded into
@@ -152,12 +160,33 @@ Grain and load pattern:
 
 ---
 
-## 3. Known gaps between the model and its consumers
+## 3. Rules shared by every consumer
 
-Tracked in [roadmap.md](roadmap.md), phase 2:
+Fixed in [roadmap.md](roadmap.md) phase 2; the same rules are implemented in the Spark aggregates,
+the SQL views and the Power BI measures, and each has a test.
 
-- `data_warehouse/sql/schema.sql` is not applied by the loader and lacks `version`, `row_hash`
-  (`dim_product`) and `event_id`, `event_ts`, `latency_sec`, `stream_batch_id` (`alerts`).
-- The Power BI model joins facts to `dim_product` on `product_id`, which stops being unique
-  once a product has more than one SCD2 version.
-- PostgreSQL views do not filter to the latest snapshot day.
+- **"Current" numbers use the latest crawl day only** (`date_key = MAX(date_key)` of
+  `fact_product_snapshot`). Summing the fact over several days would count every product once per day.
+  In SQL this is `analytics.vw_latest_snapshot`; every other snapshot view reads from it.
+- **Average rating ignores products without reviews** (`review_count = 0`), whose rating is 0.
+- **Discount brackets** are half-open: `0–10`, `10–20`, `20–30`, `30–50` (`>= 30 and < 50`), `> 50`.
+- **Facts join `dim_product` on `product_sk`** (`<product_id>_v<version>`). `product_id` is not unique
+  in `dim_product` once a product has two SCD2 versions.
+- **`dim_date`** runs from 1 January of the oldest review's year to 31 December of next year
+  (currently 2015-01-01 to 2027-12-31), so every review date has a row.
+
+### DWH (PostgreSQL / SQLite)
+
+- `data_warehouse/sql/schema.sql` defines the 8 tables with primary keys, 7 foreign keys and
+  `UNIQUE (product_id, version)` / `UNIQUE (product_id, date_key)`. The loader applies it on PostgreSQL.
+- `data_warehouse/sql/views.sql` is one file for both engines (`{dwh}` / `{analytics}` placeholders become
+  `dwh.` / `analytics.` on PostgreSQL and `dwh_` / `analytics_` on SQLite). Views: `vw_latest_snapshot`,
+  `vw_market_overview`, `vw_brand_market_share`, `vw_discount_saturation`, `vw_quality_risk_watchlist`,
+  `vw_assortment_matrix`, `vw_voice_of_customer`, `vw_live_price_alerts`, `vw_price_changes`.
+- The load is a full rebuild in one transaction (drop views, recreate tables, load, recreate views),
+  so it can be repeated and a failed load leaves the previous state in place.
+
+### Not verified yet
+
+- The Power BI relationships and measures were regenerated and are checked by tests that read the
+  `.tmdl` files; the report has not been reopened in Power BI Desktop since.

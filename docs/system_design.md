@@ -73,7 +73,7 @@
 | Price-alert stream | Spark Structured Streaming. File source benchmarked (`spark/streaming/measure_latency.py`); Kafka source implemented (`--source kafka`, needs the broker from docker-compose) |
 | Price-change events | Simulated from real crawled products (Tiki has no public price-change feed) |
 | Kafka topics `raw-products`, `raw-reviews` | Producers exist, but nothing consumes them; Bronze ingests the JSONL files directly |
-| Daily crawl | Not yet repeatable: the detail crawler skips product IDs already in `products_raw.jsonl`, so a second day adds no new snapshots (roadmap phase 1) |
+| Daily crawl | Repeatable since 2026-12-15: one set of files per crawl day, every tracked product is fetched again, an interrupted day can be resumed. Started by hand (`run.bat crawl`); scheduling is roadmap phase 3 |
 | Telegram alert bot | Not implemented (only the variables in `.env.example`) |
 | Power BI source | Excel/CSV exported to `dashboard/data/`, not a live PostgreSQL connection |
 | MinIO / S3A | Config present (`USE_MINIO=true`) but the `hadoop-aws` jar is not wired in; default storage is the local filesystem |

@@ -13,7 +13,7 @@ from pathlib import Path
 # Add parent directory to sys.path
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 
-from data_collection.config import RAW_DATA_DIR
+from data_collection.config import latest_raw_file
 from kafka_pipeline.producers.base_producer import BaseProducer
 
 logging.basicConfig(
@@ -72,14 +72,14 @@ def publish_reviews(
 
 def main():
     parser = argparse.ArgumentParser(description="Publish Reviews to Kafka")
-    parser.add_argument("--input", default=str(RAW_DATA_DIR / "reviews_raw.jsonl"))
+    parser.add_argument("--input", default=None, help="Default: the latest reviews file in data/raw")
     parser.add_argument("--bootstrap", default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--delay", type=float, default=0.01)
     args = parser.parse_args()
 
     publish_reviews(
-        file_path=Path(args.input),
+        file_path=Path(args.input) if args.input else (latest_raw_file("reviews") or Path("missing_reviews.jsonl")),
         bootstrap_servers=args.bootstrap,
         dry_run=args.dry_run,
         delay=args.delay,

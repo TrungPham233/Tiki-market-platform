@@ -21,12 +21,11 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from dags.data_quality import run_silver_quality_gate_delta
-from data_collection.config import RAW_DATA_DIR
 from spark.config import LAKEHOUSE_DIR, SILVER_PATH
 from spark.jobs.bronze_to_silver_products import process_bronze_to_silver_products
 from spark.jobs.bronze_to_silver_reviews import process_bronze_to_silver_reviews
 from spark.jobs.export_serving import export_serving_layer
-from spark.jobs.ingest_to_bronze import ingest_jsonl_to_bronze
+from spark.jobs.ingest_to_bronze import ingest_raw_dataset
 from spark.jobs.silver_to_gold_aggregations import compute_business_aggregates
 from spark.jobs.silver_to_gold_dimensions import process_dimensions
 from spark.jobs.silver_to_gold_facts import process_facts
@@ -54,8 +53,8 @@ def run_pipeline(skip_stream: bool = False) -> dict:
         return result
 
     try:
-        stage("bronze_products", lambda: ingest_jsonl_to_bronze(spark, RAW_DATA_DIR / "products_raw.jsonl", "products"))
-        stage("bronze_reviews", lambda: ingest_jsonl_to_bronze(spark, RAW_DATA_DIR / "reviews_raw.jsonl", "reviews"))
+        stage("bronze_products", lambda: ingest_raw_dataset(spark, "products"))
+        stage("bronze_reviews", lambda: ingest_raw_dataset(spark, "reviews"))
         stage("silver_products", lambda: process_bronze_to_silver_products(spark))
         stage("silver_reviews", lambda: process_bronze_to_silver_reviews(spark))
         gate = stage("quality_gate", lambda: run_silver_quality_gate_delta(

@@ -57,6 +57,7 @@ PRODUCT_SCHEMA = T.StructType([
     T.StructField("power_wattage", T.StringType()),
     T.StructField("capacity", T.StringType()),
     T.StructField("is_active", T.BooleanType()),
+    T.StructField("crawl_date", T.StringType()),
     T.StructField("crawled_at", T.StringType()),
 ])
 
@@ -131,6 +132,9 @@ def transform_products(bronze_df: DataFrame) -> DataFrame:
         .withColumn("seller_name", F.trim(F.coalesce("seller_name", F.lit("Unknown"))))
         .withColumn("subcategory_name", F.trim(F.coalesce("subcategory_name", F.lit("Chưa phân loại"))))
         .withColumn("crawled_at", F.to_timestamp("crawled_at"))
+        # logical crawl day written by the crawler; files older than the daily layout
+        # have no crawl_date, so fall back to the date of crawled_at
+        .withColumn("crawl_date", F.coalesce(F.to_date("crawl_date"), F.to_date("crawled_at")))
     )
 
     calc_rate = F.when(

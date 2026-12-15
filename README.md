@@ -16,14 +16,18 @@
 
 | Metric | Value | Where it comes from |
 |:---|---:|:---|
-| Products crawled (Kitchen appliances, category 1882) | **2,000** | `data_collection/crawl_*.py` → `data/raw/` |
-| Reviews crawled | **7,772** | up to 20 per product, 885 products with reviews |
-| Brands / sellers / subcategories | **281 / 206 / 53** | Gold dimensions |
+| Crawl days | **2** (2026-11-16, 2026-12-15) | `data/raw/products/`, `data/raw/crawl_summaries/` |
+| Products tracked (Kitchen appliances, category 1882) | **2,172** (2,000 on day 1) | day 2: 2,172 requests, 0 failed, 0 refused, 17 min |
+| Daily price snapshots | **4,172** rows; 2,000 products have both days | `fact_product_snapshot` |
+| Selling price changed between the two days | **268** of 2,000 products (133 down, 135 up) | `fact_product_snapshot` |
+| SCD2 versions | **2,344** rows, **172** products at version 2 | `dim_product` (list price, name, seller or subcategory changed) |
+| Reviews | **8,175** (7,772 + 403 new on day 2) | day 2 fetched only the 81 products whose review count grew |
 | Data quality gate | **12 / 12 passed** | `data/lakehouse/silver_quality_report.json` |
-| Full pipeline runtime (local, `local[*]`) | **93 s** | `data/lakehouse/pipeline_run_summary.json` |
-| Re-run on unchanged data | **0** new Bronze rows, **0** SCD2 changes | MERGE-based, idempotent |
+| Full pipeline runtime (local, `local[*]`) | **153 s** on day 2 | `data/lakehouse/pipeline_run_summary.json` |
+| Re-run on unchanged data | **0** new Bronze rows, **0** SCD2 changes | MERGE-based, idempotent (measured on day 1; covered by tests) |
 | Price-alert stream latency (event → alert written) | **p50 2.3 s / p95 8.8 s** (78/78 alerts) | `python -m spark.streaming.measure_latency` (file source, 2 s micro-batches) |
-| Automated tests | **36 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
+| DWH load into PostgreSQL 15 (Docker) | **8 tables, 7 foreign keys, 9 views**; two consecutive loads, no error | `python -m data_warehouse.load_gold_to_postgres` (full rebuild in one transaction) |
+| Automated tests | **46 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
 
 ---
 
@@ -33,7 +37,8 @@
  Tiki public APIs (listings / product / reviews)
         │  recursive price-bisection crawler (data_collection/)
         ▼
- data/raw/*.jsonl ───────────────► BRONZE  (Delta, partitioned by ingest_date)
+ data/raw/<dataset>/*_YYYYMMDD.jsonl ► BRONZE  (Delta, partitioned by ingest_date)
+ (one set of files per crawl day)
                                      raw_json + _record_hash + audit columns
                                      insert-only MERGE on _record_hash  → idempotent
                                         │  explicit schemas, native Spark SQL transforms
@@ -69,21 +74,31 @@ Orchestration: `dags/dag_medallion_etl.py` (Airflow) or `spark/run_medallion_pip
 ## 💡 Engineering highlights
 
 1. **Recursive price-bisection crawler** – Tiki's listing API stops paginating at ~2,000 items per query. The crawler counts items per price range and splits the range in half until each range is under the limit, so a whole category can be collected (`crawl_product_ids.py`).
-2. **Idempotent loads everywhere** – Bronze uses an insert-only MERGE on a SHA-256 of the raw payload; Silver upserts only when a newer crawl arrives; facts MERGE on their grain; the stream sink MERGEs on `alert_id`. Re-running any task does not duplicate data.
-3. **SCD Type 2 with Delta MERGE** (`silver_to_gold_dimensions.py`) – a hash of the tracked attributes (name, list price, brand, seller, subcategory) is compared with the current row; changed products get their current version expired and a new version inserted in the same MERGE ("staged updates" pattern). Selling price, which changes daily, is kept in `fact_product_snapshot` instead of exploding the dimension.
-4. **Point-in-time joins** – facts link to the `dim_product` version that was valid at snapshot / review time.
-5. **Data quality circuit breaker** – 12 checks (not-empty, not-null, unique keys, value ranges, anomaly rate) on the Silver Delta tables; any critical failure raises and stops the DAG before Gold.
-6. **Structured Streaming with measured latency** – Kafka or file source, `foreachBatch` MERGE into Delta with a checkpoint (restart-safe), and every alert stores `latency_sec`.
-7. **No Python UDFs** – all transforms are native Spark SQL expressions; only underthesea tokenization runs on the driver over distinct review texts.
+2. **Daily snapshots** – each crawl day writes its own files and fetches every tracked product again (listing of the day + products active on the previous day), so `fact_product_snapshot` gains one row per product per day. A run interrupted mid-day resumes from that day's file. The crawler identifies itself as a script and stops after repeated HTTP 403 instead of writing a partial day.
+3. **Idempotent loads everywhere** – Bronze uses an insert-only MERGE on a SHA-256 of the raw payload; Silver upserts only when a newer crawl arrives; facts MERGE on their grain; the stream sink MERGEs on `alert_id`. Re-running any task does not duplicate data.
+4. **SCD Type 2 with Delta MERGE** (`silver_to_gold_dimensions.py`) – a hash of the tracked attributes (name, list price, brand, seller, subcategory) is compared with the current row; changed products get their current version expired and a new version inserted in the same MERGE ("staged updates" pattern). Selling price, which changes daily, is kept in `fact_product_snapshot` instead of exploding the dimension.
+5. **Point-in-time joins** – facts link to the `dim_product` version that was valid at snapshot / review time.
+6. **Data quality circuit breaker** – 12 checks (not-empty, not-null, unique keys, value ranges, anomaly rate) on the Silver Delta tables; any critical failure raises and stops the DAG before Gold.
+7. **Structured Streaming with measured latency** – Kafka or file source, `foreachBatch` MERGE into Delta with a checkpoint (restart-safe), and every alert stores `latency_sec`.
+8. **No Python UDFs** – all transforms are native Spark SQL expressions; only underthesea tokenization runs on the driver over distinct review texts.
 
 ---
 
-## 📊 Findings from the latest crawl
+## 📊 Findings from the latest crawl (2026-12-15)
 
-Numbers below come from the Gold aggregates of the run above. They describe **2,000 products (priced up to 1.3M VND, see limitations) listed in one Tiki category on one day**; "revenue" is `price × quantity_sold` as displayed by Tiki, so treat them as indicative.
+Numbers below come from the Gold aggregates and use the **latest crawl day only** (the same rule in Spark, the DWH views and the Power BI measures, so two crawl days are never added together). They describe **2,172 products (almost all priced below 1.5M VND, see limitations) in one Tiki category on one day**; "revenue" is `price × quantity_sold` as displayed by Tiki, so treat them as indicative.
 
 | Question | Result (latest crawl) | Read it as |
 |:---|:---|:---|
+| **BQ2 Brand concentration** | Top 5 brands = **71.1%** of estimated revenue across **291** brands (Lock&Lock 23.7%, Sunhouse 22.9%, Philips 9.6%, Toshiba 9.4%, VinBuy 5.5%) | A few brands dominate; the long tail is very long |
+| **1P vs 3P** | **Tiki Trading** = **67.5%** of estimated revenue (206 sellers in total) | First-party selling dominates the category |
+| **BQ1 Discount vs sales** | Median units sold: **2** at 0–10% discount (1,730 SKUs) vs **12** at 30–50% (225 SKUs) and **10** above 50% (72 SKUs). Average rating does not drop with deeper discounts (4.44 → 4.78) | Deep discounts go together with higher sales; going above 50% shows no extra gain (correlation, not causation) |
+| **BQ3 Quality watchlist** | **70** SKUs with ≥ 5 reviews and rating < 4.5 | Candidates for a vendor quality check |
+| **BQ4 Assortment gaps** | **61 of 165** subcategory × price-segment cells have no product (three segments below 1.5M VND; the 1.5M–3M segment holds 1 SKU because of the crawl cap and is left out) | Where the category has no offer at a price point |
+| **BQ6 Negative reviews** | Of **731** 1–2★ reviews, keyword rules tag **10.7%** as after-sales (returns/refunds/CS) and **13.7%** as product defects | Most negative reviews match neither keyword list, so the rules need a better classifier before drawing conclusions |
+| **Price changes (new)** | **268** of the 2,000 products seen on both days changed selling price in 29 days: 133 down, 135 up, 5 down by 30% or more | First real price history; `analytics.vw_price_changes` |
+
+---|:---|:---|
 | **BQ2 Brand concentration** | Top 5 brands = **74.1%** of estimated revenue across **281** brands (Lock&Lock 27.8%, Sunhouse 20.9%, Philips 16.5%, Damas 5.9%, Kemei 3.1%) | A few brands dominate; the long tail is very long |
 | **1P vs 3P** | **Tiki Trading** = **69.7%** of estimated revenue (206 sellers in total) | First-party selling dominates the category |
 | **BQ1 Discount vs sales** | Median units sold: **2** at 0–10% discount (1,600 SKUs) vs **17** at 30–50% (222 SKUs) and **17** above 50% (60 SKUs). Average rating does not drop with deeper discounts (4.43 → 4.79) | Deep discounts go together with higher sales; no saturation above 50% is visible in this data (correlation, not causation) |
@@ -97,7 +112,7 @@ Numbers below come from the Gold aggregates of the run above. They describe **2,
 
 ```bash
 pip install -r requirements.txt          # needs Java 17 for PySpark
-run.bat crawl                            # crawl products + reviews, simulate price events
+run.bat crawl 2000                       # today's snapshot: products + new reviews (omit 2000 for the whole category)
 run.bat medallion                        # Bronze → Silver → Quality Gate → Gold → Stream → Serving
 run.bat dwh                              # load serving layer into PostgreSQL (SQLite fallback)
 run.bat dashboard                        # refresh Power BI sources
@@ -122,21 +137,26 @@ python -m spark.streaming.price_alert_stream --source kafka --trigger continuous
 | Test | What it proves |
 |:---|:---|
 | `test_bronze_ingestion_is_idempotent` | ingesting the same file twice adds 0 rows |
+| `test_bronze_loads_new_daily_files_and_rereads_the_newest` | only new daily files are read; a day's file that grew is picked up |
+| `test_second_crawl_day_adds_snapshot_and_scd2_version` | a second crawl day adds a second `date_key` per product; a list-price change creates version 2 |
 | `test_silver_products_keeps_latest_and_normalizes` | newest crawl wins, brand aliases, discount recompute, anomaly flag; Spark rule = Python reference |
 | `test_scd2_creates_new_version_only_on_change` | changed list price → v1 expired, v2 current, `valid_to(v1) = valid_from(v2)`; re-run is a no-op |
 | `test_structured_streaming_price_alerts` | correct alerts from a file stream; restart from checkpoint reprocesses nothing |
 | `test_quality_gate_reads_delta_and_blocks_bad_data` | duplicate keys in Silver Delta stop the pipeline |
 
-The other test files cover crawler parsing, Kafka JSON-schema validation, quality checks, the DWH loader/views and the Power BI project files. CI (GitHub Actions) runs everything with Java 17 + Python 3.11.
+The other test files cover crawler parsing, Kafka JSON-schema validation, quality checks, the DWH loader and views (on two-day data: KPIs use the latest crawl day only, a second load does not fail) and the Power BI project files (facts join `dim_product` on `product_sk`). CI (GitHub Actions) runs everything with Java 17 + Python 3.11.
 
 ---
 
 ## ⚠️ Known limitations
 
-- **Sample, not the full category:** the last crawl used `--max-products 2000`. Tiki reports at most 2,000 items per query, so the bisection split the category into 10 price intervals, and these are crawled from low to high price; the cap was reached at 1.3M VND. The findings therefore describe the lower-priced part of the category. Remove the cap to collect everything.
+- **Sample, not the full category:** both crawls used a 2,000-product cap (`run.bat crawl 2000`). Tiki reports at most 2,000 items per query, so the bisection split the category into 10 price intervals, and these are crawled from low to high price; the cap was reached at 1.3M VND. The findings therefore describe the lower-priced part of the category. Remove the cap to collect everything.
 - Runs Spark in `local[*]` mode on one machine; the docker-compose Spark cluster is not used by the jobs yet.
 - Price-change events are **simulated** from real crawled products (Tiki has no public price-change feed). The latency benchmark uses the file source; the Kafka source is implemented but was not part of the benchmark.
-- One crawl so far, so every product is at SCD2 version 1; versions accumulate with daily crawls (logic covered by tests).
+- Two crawl days so far, 29 days apart, started by hand; there is no schedule yet. The pipeline has to run once per crawl day: Silver keeps only the latest state, so two crawl days ingested in one run produce a snapshot for the newer day only.
+- `quantity_sold` (all-time, as shown by Tiki) is not monotonic: it fell for 104 products between the two days, almost all of them products whose seller or subcategory changed. Day-over-day sales cannot be derived from it yet.
+- Reviews are fetched best-scored first, 20 per product, so on later days some new reviews are missed.
+- Power BI reads the exported Excel/CSV files, not PostgreSQL. The model changes for multi-day data (facts joined on `product_sk`, latest-day measures) are generated and checked by file-level tests, but the report has not been reopened in Power BI Desktop since.
 - MinIO/S3A settings exist but the `hadoop-aws` jar is not wired in; storage is the local filesystem.
 - The stock `apache/airflow` image has no Java/PySpark, so DAG tasks need a custom image; `dags/local_dag_runner.py` runs the same tasks locally.
 - Spark 3.5 Python workers do not run on Python 3.12 on Windows; the pipeline avoids Python UDFs, so it works there anyway.

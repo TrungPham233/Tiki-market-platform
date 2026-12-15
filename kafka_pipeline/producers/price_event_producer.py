@@ -14,7 +14,7 @@ from pathlib import Path
 # Add parent directory to sys.path
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 
-from data_collection.config import RAW_DATA_DIR
+from data_collection.config import latest_raw_file
 from data_collection.simulate_price_events import load_sample_products, stream_events
 from kafka_pipeline.producers.base_producer import BaseProducer
 
@@ -68,7 +68,7 @@ def stream_price_events_to_kafka(
 
 def main():
     parser = argparse.ArgumentParser(description="Stream Price Events to Kafka")
-    parser.add_argument("--input", default=str(RAW_DATA_DIR / "products_raw.jsonl"))
+    parser.add_argument("--input", default=None, help="Default: the latest products file in data/raw")
     parser.add_argument("--bootstrap", default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--rate", type=float, default=2.0, help="Events per second")
@@ -76,7 +76,7 @@ def main():
     args = parser.parse_args()
 
     stream_price_events_to_kafka(
-        products_path=Path(args.input),
+        products_path=Path(args.input) if args.input else (latest_raw_file("products") or Path("missing_products.jsonl")),
         bootstrap_servers=args.bootstrap,
         dry_run=args.dry_run,
         rate_per_sec=args.rate,

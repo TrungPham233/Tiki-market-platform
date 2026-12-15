@@ -1,16 +1,24 @@
 """
-Gold Layer to PostgreSQL Data Warehouse Loader.
+Gold Layer to Data Warehouse Loader (PostgreSQL, or a local SQLite fallback).
 
-Reads Star Schema Parquet files from Gold Lakehouse and synchronizes
-Dimension and Fact tables into PostgreSQL (or local SQLite fallback).
-Executes analytics views creation.
+The DWH is a serving copy of the Gold layer, so every load is a full rebuild:
+
+  1. drop the analytics views and the dwh tables,
+  2. PostgreSQL: create the tables from sql/schema.sql (typed columns, keys);
+     SQLite: tables are created from the data,
+  3. load the Parquet snapshots exported to data/lakehouse/serving/,
+  4. create the analytics views from sql/views.sql (same file for both databases).
+
+Everything runs in one transaction. If a step fails on PostgreSQL, the previous
+contents stay in place.
 """
 import argparse
 import logging
 import os
+import re
 import sys
 from pathlib import Path
-from typing import Dict
+from typing import Dict, List
 
 import pandas as pd
 from sqlalchemy import create_engine, text
@@ -26,6 +34,20 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 logger = logging.getLogger("dwh_loader")
+
+SQL_DIR = Path(__file__).resolve().parent / "sql"
+
+# DWH table -> serving Parquet file, in load order (dimensions before facts)
+TABLES = {
+    "dim_brand": "dim_brand",
+    "dim_seller": "dim_seller",
+    "dim_subcategory": "dim_subcategory",
+    "dim_date": "dim_date",
+    "dim_product": "dim_product",
+    "fact_product_snapshot": "fact_product_snapshot",
+    "fact_reviews": "fact_reviews",
+    "alerts": "price_alerts",
+}
 
 
 def get_db_engine():
@@ -44,137 +66,121 @@ def get_db_engine():
         logger.info("Connected to PostgreSQL DWH at %s:%s/%s", pg_host, pg_port, pg_db)
         return engine, "postgres"
     except Exception as err:
-        logger.warning("Could not connect to PostgreSQL (%s). Falling back to local SQLite DWH.", err)
+        logger.warning("Could not connect to PostgreSQL (%s). Falling back to local SQLite DWH.",
+                       str(err).splitlines()[0])
         sqlite_path = Path(__file__).resolve().parent.parent / "data" / "tiki_dwh.db"
-        sqlite_url = f"sqlite:///{sqlite_path}"
-        engine = create_engine(sqlite_url)
+        engine = create_engine(f"sqlite:///{sqlite_path}")
         logger.info("Using local SQLite Data Warehouse at: %s", sqlite_path)
         return engine, "sqlite"
 
 
-def load_parquet_table(engine, file_path: Path, table_name: str, db_type: str) -> int:
-    """Load a single parquet file into SQL table."""
-    if not file_path.exists():
-        logger.warning("File %s does not exist, skipping table %s", file_path, table_name)
-        return 0
+def _prefixes(db_type: str) -> Dict[str, str]:
+    """SQLite has no schemas, so schema names become table-name prefixes there."""
+    if db_type == "postgres":
+        return {"dwh": "dwh.", "analytics": "analytics."}
+    return {"dwh": "dwh_", "analytics": "analytics_"}
 
-    df = pd.read_parquet(file_path)
-    schema_name = "dwh" if db_type == "postgres" else None
 
-    # SQLite does not support schemas, prefix table name
-    target_table = table_name if db_type == "postgres" else f"dwh_{table_name}"
+def _statements(sql: str) -> List[str]:
+    """Split a SQL script on ';' and drop chunks that hold only comments."""
+    out = []
+    for chunk in sql.split(";"):
+        code = "\n".join(line for line in chunk.splitlines() if not line.strip().startswith("--"))
+        if code.strip():
+            out.append(chunk.strip())
+    return out
 
-    df.to_sql(
-        name=target_table,
-        con=engine,
-        schema=schema_name,
-        if_exists="replace",
-        index=False,
-        chunksize=1000,
-    )
-    logger.info("✅ Loaded %d records into %s", len(df), target_table)
-    return len(df)
+
+def view_statements(db_type: str) -> List[str]:
+    sql = (SQL_DIR / "views.sql").read_text(encoding="utf-8").format(**_prefixes(db_type))
+    return _statements(sql)
+
+
+def view_names(db_type: str) -> List[str]:
+    """Fully qualified view names, in creation order."""
+    names = []
+    for stmt in view_statements(db_type):
+        m = re.search(r"CREATE VIEW\s+(\S+)\s+AS", stmt)
+        if m:
+            names.append(m.group(1))
+    return names
+
+
+def drop_analytics_views(conn, db_type: str) -> None:
+    """Drop the views in reverse creation order (later views read earlier ones)."""
+    if db_type == "postgres":
+        conn.execute(text("CREATE SCHEMA IF NOT EXISTS analytics"))
+    for name in reversed(view_names(db_type)):
+        conn.execute(text(f"DROP VIEW IF EXISTS {name}"))
+
+
+def create_analytics_views(conn, db_type: str) -> int:
+    stmts = view_statements(db_type)
+    for stmt in stmts:
+        conn.execute(text(stmt))
+    return len(stmts)
 
 
 def execute_analytics_views(engine, db_type: str) -> None:
-    """Execute analytics views creation."""
-    sql_dir = Path(__file__).resolve().parent / "sql"
-    views_file = sql_dir / "views.sql"
-
-    if db_type == "postgres" and views_file.exists():
-        with open(views_file, "r", encoding="utf-8") as f:
-            sql_script = f.read()
-        with engine.begin() as conn:
-            # Execute views script
-            for statement in sql_script.split(";"):
-                stmt = statement.strip()
-                if stmt:
-                    try:
-                        conn.execute(text(stmt))
-                    except Exception as err:
-                        logger.warning("Error creating view: %s", err)
-        logger.info("✅ PostgreSQL analytics views created successfully.")
-    elif db_type == "sqlite":
-        # Create simplified SQLite views for local testing/Power BI
-        sqlite_views = [
-            """
-            CREATE VIEW IF NOT EXISTS analytics_vw_market_overview AS
-            SELECT
-                COUNT(DISTINCT product_id) AS total_skus,
-                SUM(quantity_sold) AS total_units_sold,
-                SUM(price * quantity_sold) AS total_estimated_revenue,
-                ROUND(AVG(rating_average), 2) AS category_avg_rating
-            FROM dwh_fact_product_snapshot
-            WHERE date_key = (SELECT MAX(date_key) FROM dwh_fact_product_snapshot);
-            """,
-            """
-            CREATE VIEW IF NOT EXISTS analytics_vw_brand_market_share AS
-            SELECT
-                COALESCE(b.brand_name, 'Unknown') AS brand_name,
-                COUNT(f.product_id) AS sku_count,
-                SUM(f.quantity_sold) AS total_units_sold,
-                SUM(f.price * f.quantity_sold) AS estimated_revenue,
-                ROUND(AVG(f.rating_average), 2) AS avg_rating
-            FROM dwh_fact_product_snapshot f
-            LEFT JOIN dwh_dim_brand b ON f.brand_id = b.brand_id
-            WHERE f.date_key = (SELECT MAX(date_key) FROM dwh_fact_product_snapshot)
-            GROUP BY b.brand_name
-            ORDER BY estimated_revenue DESC;
-            """,
-            """
-            CREATE VIEW IF NOT EXISTS analytics_vw_discount_saturation AS
-            SELECT
-                f.price_segment,
-                COUNT(f.product_id) AS sku_count,
-                ROUND(AVG(f.quantity_sold), 1) AS avg_units_sold,
-                ROUND(AVG(f.rating_average), 2) AS avg_rating
-            FROM dwh_fact_product_snapshot f
-            WHERE f.date_key = (SELECT MAX(date_key) FROM dwh_fact_product_snapshot)
-            GROUP BY f.price_segment;
-            """,
-        ]
-        with engine.begin() as conn:
-            for v_sql in sqlite_views:
-                conn.execute(text(v_sql))
-        logger.info("✅ SQLite analytics views created successfully.")
+    """(Re)create all analytics views. A broken view raises instead of being skipped."""
+    with engine.begin() as conn:
+        drop_analytics_views(conn, db_type)
+        n = create_analytics_views(conn, db_type)
+    logger.info("Created %d analytics views (%s)", n, db_type)
 
 
-def run_dwh_sync(gold_dir: Path = SERVING_DIR) -> Dict[str, int]:
+def _write_table(conn, df: pd.DataFrame, table_name: str, db_type: str) -> int:
+    if db_type == "postgres":
+        # the table already exists with the types from schema.sql
+        df.to_sql(table_name, conn, schema="dwh", if_exists="append", index=False,
+                  chunksize=1000, method="multi")
+    else:
+        df.to_sql(f"dwh_{table_name}", conn, if_exists="replace", index=False, chunksize=1000)
+    return len(df)
+
+
+def load_parquet_table(engine, file_path: Path, table_name: str, db_type: str) -> int:
+    """Load one Parquet file into its DWH table (SQLite: replaces the table)."""
+    if not file_path.exists():
+        logger.warning("File %s does not exist, skipping table %s", file_path, table_name)
+        return 0
+    with engine.begin() as conn:
+        n = _write_table(conn, pd.read_parquet(file_path), table_name, db_type)
+    logger.info("Loaded %d records into %s", n, table_name)
+    return n
+
+
+def run_dwh_sync(gold_dir: Path = SERVING_DIR, engine=None, db_type: str = None) -> Dict[str, int]:
     """
-    Execute complete sync from the Lakehouse serving layer to the Data Warehouse.
+    Rebuild the Data Warehouse from the Lakehouse serving layer.
     gold_dir holds the Parquet snapshots exported from the Gold Delta tables.
     """
-    engine, db_type = get_db_engine()
+    if engine is None:
+        engine, db_type = get_db_engine()
 
-    # Pre-create schemas in postgres
-    if db_type == "postgres":
-        with engine.begin() as conn:
-            conn.execute(text("CREATE SCHEMA IF NOT EXISTS dwh;"))
-            conn.execute(text("CREATE SCHEMA IF NOT EXISTS analytics;"))
+    frames = {}
+    for table, source in TABLES.items():
+        path = Path(gold_dir) / f"{source}.parquet"
+        if path.exists():
+            frames[table] = pd.read_parquet(path)
+        else:
+            logger.warning("File %s does not exist, table %s stays empty", path, table)
 
     tables_loaded = {}
-
-    # Dimensions
-    tables_loaded["dim_brand"] = load_parquet_table(engine, gold_dir / "dim_brand.parquet", "dim_brand", db_type)
-    tables_loaded["dim_seller"] = load_parquet_table(engine, gold_dir / "dim_seller.parquet", "dim_seller", db_type)
-    tables_loaded["dim_subcategory"] = load_parquet_table(engine, gold_dir / "dim_subcategory.parquet", "dim_subcategory", db_type)
-    tables_loaded["dim_date"] = load_parquet_table(engine, gold_dir / "dim_date.parquet", "dim_date", db_type)
-    tables_loaded["dim_product"] = load_parquet_table(engine, gold_dir / "dim_product.parquet", "dim_product", db_type)
-
-    # Facts
-    tables_loaded["fact_product_snapshot"] = load_parquet_table(engine, gold_dir / "fact_product_snapshot.parquet", "fact_product_snapshot", db_type)
-    tables_loaded["fact_reviews"] = load_parquet_table(engine, gold_dir / "fact_reviews.parquet", "fact_reviews", db_type)
-
-    # Alerts
-    alerts_file = gold_dir / "price_alerts.parquet"
-    if alerts_file.exists():
-        tables_loaded["alerts"] = load_parquet_table(engine, alerts_file, "alerts", db_type)
-
-    # Execute analytics views
-    execute_analytics_views(engine, db_type)
+    with engine.begin() as conn:
+        drop_analytics_views(conn, db_type)
+        if db_type == "postgres":
+            conn.execute(text("SET LOCAL TIME ZONE 'UTC'"))  # serving timestamps are naive UTC
+            for table in reversed(list(TABLES)):
+                conn.execute(text(f"DROP TABLE IF EXISTS dwh.{table} CASCADE"))
+            for stmt in _statements((SQL_DIR / "schema.sql").read_text(encoding="utf-8")):
+                conn.execute(text(stmt))
+        for table, df in frames.items():
+            tables_loaded[table] = _write_table(conn, df, table, db_type)
+        n_views = create_analytics_views(conn, db_type)
 
     logger.info("=====================================================")
-    logger.info("🎉 DWH SYNC COMPLETED SUCCESSFULLY (%s mode)", db_type.upper())
+    logger.info("DWH SYNC COMPLETED (%s mode, %d views)", db_type.upper(), n_views)
     for tbl, count in tables_loaded.items():
         logger.info("   - %s: %d records", tbl, count)
     logger.info("=====================================================")
@@ -192,4 +198,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

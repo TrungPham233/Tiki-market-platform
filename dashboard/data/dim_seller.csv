@@ -1,6 +1,7 @@
 seller_id,seller_name,is_official_seller
 1,Tiki Trading,False
 100773,Smart Trading,False
+101716,GIA DỤNG TIỆN ÍCH MINH NGỌC,False
 106295,Chim sẻ đi nắng,False
 107444,Thế Giới Pin Sinh Thái,False
 107895,ARCHER Official Store,False
@@ -12,7 +13,8 @@ seller_id,seller_name,is_official_seller
 110704,Kemei Official Store,False
 11119,GIA DỤNG VIỆT,False
 11176,Công Ty Phong Tiến,False
-112137,DC THẾ GIỚI PHỤ KIỆN CÔNG NGHỆ Ô TÔ,False
+112115,TỔNG KHO ĐIỆN MÁY - GIA DỤNG,False
+112137,DC VIỆT NAM - THẾ GIỚI ĐIỆN MÁY GIA DỤNG,False
 113115,Deli Official Store,False
 114507,Tân Á Đại Thành Official,False
 115414,Gold,False
@@ -162,8 +164,10 @@ seller_id,seller_name,is_official_seller
 357781,Russell Hobbs official Store,False
 357810,Pier Pharma,False
 357820,Cafetto Vietnam Store,False
+360779,AnotherZone Office,False
 3644,Hoành Gia store,False
 365897,GIA DỤNG HASUKA,False
+365977,Tiankeplus store,False
 37079,Thebeauty,False
 38510,JoyMall LocknLock Chính Hãng,False
 402,ALT,False
@@ -192,6 +196,7 @@ seller_id,seller_name,is_official_seller
 78619,Muasam247,False
 78791,FAMY,False
 81456,Shop 24719,False
+81563,ECO HOMES TECH,False
 81570,HoangHai store,False
 8272,SHOP Y KHOA,False
 8390,UniqueVN,False
@@ -205,3 +210,4 @@ seller_id,seller_name,is_official_seller
 97441,Luckky Shop,False
 99208,CORADO,False
 99996,Tiross Hà Nội,False
+unknown,Unknown,False

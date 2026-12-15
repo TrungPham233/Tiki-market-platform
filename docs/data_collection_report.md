@@ -2,11 +2,11 @@
 
 This report summarizes the health, distribution, and completeness of raw data collected from Tiki API.
 
-## 1. Products Dataset (`products_raw.jsonl`)
+## 1. Products Dataset (`products_20261215.jsonl`)
 
-- **Total Products Collected:** 2,000
-- **Price Range:** 8,000 VND → 1,300,000 VND
-- **Median Price:** 379,000 VND | **Average Price:** 385,362.0 VND
+- **Total Products Collected:** 2,172
+- **Price Range:** 8,000 VND → 1,990,000 VND
+- **Median Price:** 399,000 VND | **Average Price:** 404,680.0 VND
 - **Average Rating:** 4.49 ⭐
 - **Missing/Unknown Brand:** 0.0%
 - **Missing Price:** 0.0%
@@ -16,29 +16,29 @@ This report summarizes the health, distribution, and completeness of raw data co
 |---|---:|
 | SMY | 134 |
 | MINIIN | 93 |
-| Sunhouse | 80 |
-| NaMilux | 70 |
-| Tiross | 57 |
+| Sunhouse | 82 |
+| NaMilux | 72 |
+| Tiross | 61 |
 
 ### Top 5 Sellers by Product Count
 | Seller | Product Count |
 |---|---:|
-| Tiki Trading | 200 |
+| Tiki Trading | 202 |
 | SMY (Tp.HCM) | 150 |
-| Home Star Store | 120 |
-| GIA DỤNG VIỆT | 85 |
-| Smarthome29 | 78 |
+| Home Star Store | 132 |
+| Unknown | 115 |
+| GIA DỤNG VIỆT | 84 |
 
-## 2. Customer Reviews Dataset (`reviews_raw.jsonl`)
+## 2. Customer Reviews Dataset (2 file(s))
 
-- **Total Reviews Collected:** 7,772
-- **Reviews with empty content:** 43.43%
+- **Total Reviews Collected:** 8,175
+- **Reviews with empty content:** 43.38%
 
 ### Rating Distribution
 | Stars | Count |
 |---|---:|
-| 1 ⭐ | 530 |
-| 2 ⭐ | 163 |
-| 3 ⭐ | 294 |
-| 4 ⭐ | 1,191 |
-| 5 ⭐ | 5,594 |
+| 1 ⭐ | 563 |
+| 2 ⭐ | 168 |
+| 3 ⭐ | 310 |
+| 4 ⭐ | 1,238 |
+| 5 ⭐ | 5,896 |

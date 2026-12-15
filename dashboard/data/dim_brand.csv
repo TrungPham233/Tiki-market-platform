@@ -50,6 +50,7 @@ brand_id,brand_name
 19018,Philips
 19050,Electrolux
 1936511,ZSZ
+193677,Rạng Đông
 19589,Kangaroo
 19654,USS
 196553,Kapano
@@ -75,12 +76,14 @@ brand_id,brand_name
 226061,Hitech
 230363,Ariete
 231755,Okazaki
+234179,Đạt Tường
 237031,Povena
 238379,Osako
 238483,Tân Á Đại Thành
 238661,EMPIRE
 24876,Yoobao
 25046,Yakyo
+251439,Silit
 25229,Bosch
 25422,Xiaomi
 25706,Tiross
@@ -88,6 +91,7 @@ brand_id,brand_name
 26718,Stanley
 272449,Cảnh Phong
 273635,Kocher
+27449,Beurer
 27464,TP-Link
 276065,Lorente
 279177,Chaobo
@@ -135,6 +139,7 @@ brand_id,brand_name
 4522605,GREENCASE
 456513,KHONCC
 461707,Cafetto
+462527,Chaoba
 4630063,Keith Titanium
 4640985,KOREMI
 4649199,Takin
@@ -143,9 +148,11 @@ brand_id,brand_name
 46703,Deli
 470671,Biolomix
 4734673,Archer
+47484,MEDISANA
 47507,KitchenAid
 475611,jichen
 47599,Asanzo
+47687,DAIKIN
 48077,Lock&Lock
 4808217,Café Phố
 4820811,PEAFLO
@@ -223,6 +230,8 @@ brand_id,brand_name
 662449,KALITE
 686325,CAVARA
 699917,SOGO
+708725,iMat
+709083,Filmtec
 717695,Magic Eco
 7248127,Ecalite
 7283143,HENRYSA Bạn của mọi nhà
@@ -271,6 +280,7 @@ brand_id,brand_name
 8272437,Cuktech
 8274290,Veeco
 8274992,Lumabella
+8278905,Tiankeplus
 833169,Kanzo
 848941,Hawonkoo
 851227,Aquahandy
