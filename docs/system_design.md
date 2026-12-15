@@ -41,6 +41,12 @@
 
 ---
 
+> The diagram above is the **target** architecture. Today the batch path reads
+> `data/raw/*.jsonl` straight into Bronze; Kafka is only on the price-event path, and
+> the Telegram bot is not implemented. See section 4b and [roadmap.md](roadmap.md).
+
+---
+
 ## 4. Key Design Decisions & Trade-Offs
 
 | Decision | Alternative Considered | Justification |
@@ -66,6 +72,10 @@
 | SCD Type 2 | Delta MERGE on `dim_product`; covered by `tests/test_spark_delta.py` |
 | Price-alert stream | Spark Structured Streaming. File source benchmarked (`spark/streaming/measure_latency.py`); Kafka source implemented (`--source kafka`, needs the broker from docker-compose) |
 | Price-change events | Simulated from real crawled products (Tiki has no public price-change feed) |
+| Kafka topics `raw-products`, `raw-reviews` | Producers exist, but nothing consumes them; Bronze ingests the JSONL files directly |
+| Daily crawl | Not yet repeatable: the detail crawler skips product IDs already in `products_raw.jsonl`, so a second day adds no new snapshots (roadmap phase 1) |
+| Telegram alert bot | Not implemented (only the variables in `.env.example`) |
+| Power BI source | Excel/CSV exported to `dashboard/data/`, not a live PostgreSQL connection |
 | MinIO / S3A | Config present (`USE_MINIO=true`) but the `hadoop-aws` jar is not wired in; default storage is the local filesystem |
 | Airflow in Docker | DAG definitions are current; the stock `apache/airflow` image has no Java/PySpark, so tasks need a custom image. `dags/local_dag_runner.py` runs the same tasks locally |
 

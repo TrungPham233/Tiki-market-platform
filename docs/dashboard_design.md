@@ -77,7 +77,7 @@
 - **Business Question:** What drives customer negative reviews (1-2 stars)?
 - **Visuals:**
   - Breakdown: **After-sales / CSKH complaints** vs **Hardware technical defects** (Donut Chart)
-  - Insight Callout: Demonstrates that customer dissatisfaction on Tiki is predominantly driven by returns, delays, and dispute resolution rather than actual hardware breakdowns!
+  - Insight Callout: share of negative reviews tagged by each keyword list (latest crawl: 10.5% after-sales, 13.9% product defects). Most negative reviews match neither list, so show the untagged share as well and do not present this as a full breakdown.
   - Word cloud / Top n-grams frequency table
 
 ---

@@ -143,5 +143,12 @@ The other test files cover crawler parsing, Kafka JSON-schema validation, qualit
 
 ---
 
+## 🗺️ Roadmap & journal
+
+- [docs/roadmap.md](docs/roadmap.md) – phased plan from demo to a daily production-style run (in Vietnamese).
+- [docs/journal.md](docs/journal.md) – dated log of what was changed, why, and how it was verified (in Vietnamese).
+
+---
+
 ## 👤 Author
 - **GitHub:** [@TrungPham233](https://github.com/TrungPham233)
