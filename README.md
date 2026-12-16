@@ -19,17 +19,17 @@
 | Crawl days | **2** (2026-11-16, 2026-12-15) | `data/raw/products/`, `data/raw/crawl_summaries/` |
 | Products tracked (Kitchen appliances, category 1882) | **2,172** (2,000 on day 1) | day 2: 2,172 requests, 0 failed, 0 refused, 17 min |
 | Daily price snapshots | **4,172** rows; 2,000 products have both days | `fact_product_snapshot` |
-| Selling price changed between the two days | **268** of 2,000 products (133 down, 135 up) | `fact_product_snapshot` |
+| Selling price changed, 2026-11-16 to 2026-12-15 | **217** of the 1,886 products sold on both days (125 down, 92 up) | `fact_product_snapshot` |
 | SCD2 versions | **2,344** rows, **172** products at version 2 | `dim_product` (list price, name, seller or subcategory changed) |
 | Reviews | **8,175** (7,772 + 403 new on day 2) | day 2 fetched only the 81 products whose review count grew |
 | Data quality gate | **12 / 12 passed** | `data/lakehouse/silver_quality_report.json` |
 | Full pipeline runtime (local, `local[*]`) | **153 s** on day 2 | `data/lakehouse/pipeline_run_summary.json` |
 | Re-run on unchanged data | **0** new Bronze rows, **0** SCD2 changes | MERGE-based, idempotent (measured on day 1; covered by tests) |
-| Real price-change events | **268** changes between the two crawl days → **5** alerts (drops of 33% to 58%) | `data_collection/detect_price_changes.py` → Kafka → stream, in the Airflow run |
+| Real price-change events | **217** changes from 2026-11-16 to 2026-12-15 → **5** alerts, **19** from 2026-12-15 to 2026-12-16 → **6** alerts (drops of 33% to 70%; products with a seller on both days) | `data_collection/detect_price_changes.py` → Kafka → stream, in the Airflow run |
 | Price-alert stream latency, Kafka source (event → alert written) | **p50 6.1 s / p95 19.9 s** (73/73 alerts, simulated load) | `python -m spark.streaming.measure_latency --source kafka` (2 s micro-batches; file source measured earlier: p50 2.3 s / p95 8.8 s) |
 | DWH load into PostgreSQL 15 (Docker) | **8 tables, 7 foreign keys, 9 views**; two consecutive loads, no error | `python -m data_warehouse.load_gold_to_postgres` (full rebuild in one transaction) |
 | Scheduled run in Airflow (Docker, custom image) | crawl DAG → ETL DAG → DWH load: **12 / 12 tasks**, ETL **7 min 35 s** | Airflow 2.8 LocalExecutor; run of 2026-12-15, see `docs/journal.md` |
-| Automated tests | **66 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
+| Automated tests | **72 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
 
 ---
 
@@ -98,7 +98,7 @@ Numbers below come from the Gold aggregates and use the **latest crawl day only*
 | **BQ3 Quality watchlist** | **70** SKUs with ≥ 5 reviews and rating < 4.5 | Candidates for a vendor quality check |
 | **BQ4 Assortment gaps** | **61 of 165** subcategory × price-segment cells have no product (three segments below 1.5M VND; the 1.5M–3M segment holds 1 SKU because of the crawl cap and is left out) | Where the category has no offer at a price point |
 | **BQ6 Negative reviews** | Of **731** 1–2★ reviews, keyword rules tag **10.7%** as after-sales (returns/refunds/CS) and **13.7%** as product defects | Most negative reviews match neither keyword list, so the rules need a better classifier before drawing conclusions |
-| **Price changes (new)** | **268** of the 2,000 products seen on both days changed selling price in 29 days: 133 down, 135 up, 5 down by 30% or more | First real price history; `analytics.vw_price_changes` |
+| **Price changes (new)** | **217** of the 1,886 products sold on both 2026-11-16 and 2026-12-15 changed selling price in 29 days: 125 down, 92 up, 5 down by 30% or more | First real price history; `analytics.vw_price_changes` |
 
 ---
 
@@ -152,12 +152,14 @@ The other test files cover crawler parsing, price-change detection (same event I
 - Runs Spark in `local[*]` mode on one machine; the docker-compose Spark cluster is not used by the jobs yet.
 - Price-change events are real but coarse: they are the difference between two crawl days, so the stream learns about a change at the next crawl, not when Tiki changes the price, and a flash sale cannot be told apart from an ordinary cut (`is_flash_sale` is always false). `latency_sec` measures detection → alert written. The simulator is still used for the latency benchmark; its alerts stay out of the serving layer.
 - The Kafka-source latency was measured once, on a laptop that was also building a Docker image at the time.
-- Two crawl days so far, 29 days apart, both started by hand. The Airflow schedule exists and its DAGs ran end to end on 2026-12-15, but on a day that was already crawled (0 new requests); a scheduled run on a new day and a week of unattended runs are still to be observed. Airflow runs on a personal machine, so a day when the machine is off has no data. The pipeline has to run once per crawl day: Silver keeps only the latest state, so two crawl days ingested in one run produce a snapshot for the newer day only.
+- Three crawl days so far (2026-11-16, 2026-12-15, 2026-12-16). The third ran fully in Airflow (2,381 requests, none failed, then 12/12 ETL tasks), but as a catch-up run after the containers were started by hand; unattended daily operation is not proven yet.
+- Day-over-day revenue is not comparable while the product list changes: from 2026-12-15 to 2026-12-16 the estimate rose by 14.7 billion VND, of which 69 newly listed products brought 19.2 billion, while products present on both days fell by 4.5 billion.
+- Price changes are only counted for products with a seller on both days, because Tiki keeps showing a different price after a product loses its seller. A change that happens while a product has no seller is therefore missed by the events; `vw_price_changes` compares with the last day that had a seller.
 - `quantity_sold` (all-time, as shown by Tiki) is not monotonic: it fell for 104 products between the two days, almost all of them products whose seller or subcategory changed. Day-over-day sales cannot be derived from it yet.
-- Reviews are fetched best-scored first, 20 per product, so on later days some new reviews are missed.
+- At most 20 reviews are fetched per product and crawl day, newest first since 2026-12-15. The reviews collected before that were ordered by helpfulness, so the current review set is not a random or a most-recent sample, and a product that gets more than 20 new reviews between two crawls still loses some.
 - Power BI reads the exported Excel/CSV files, not PostgreSQL. The model was checked in Power BI Desktop by querying its engine after a refresh (relationships, measures, numbers equal to the SQL views); the pages were not reviewed visual by visual.
 - MinIO/S3A settings exist but the `hadoop-aws` jar is not wired in; storage is the local filesystem.
-- Telegram failure notifications are implemented and unit-tested with a fake HTTP call; no real message has been sent because no bot token is configured.
+- Telegram failure notifications: a test message sent by hand arrived (2026-12-15). `tiki_quality_gate_drill` (started by hand, expected to fail) exercises the gate and the notification on a damaged copy of Silver; run in Airflow on 2026-12-16: the gate failed on the planted errors, Gold did not run and the real lakehouse was unchanged.
 - The Airflow image (`docker/airflow/Dockerfile`) is about 3.7 GB and each Spark task starts its own local driver, so the ETL takes about 8.5 minutes in Airflow against about 2.5 minutes in one local session.
 - Spark 3.5 Python workers do not run on Python 3.12 on Windows; the pipeline avoids Python UDFs, so it works there anyway.
 

@@ -7,11 +7,11 @@
 
 | | |
 |:---|:---|
-| Cập nhật lần cuối | 2026-12-15 |
-| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 còn chờ đủ 7 ngày tự chạy (Airflow, Kafka, PostgreSQL đang chạy, hai DAG đang bật) |
-| Dữ liệu đang có | 2 ngày crawl (16/11 và 15/12): 2.172 sản phẩm, 4.172 snapshot giá, 8.175 review |
-| Lần chạy pipeline gần nhất | 2026-12-15, trong Airflow: 12/12 task, 7 phút 35 giây, 268 sự kiện đổi giá thật qua Kafka, 5 cảnh báo thật trong DWH |
-| Việc kế tiếp | Xem lần chạy theo lịch 09:00 ngày 16/12 (lần crawl thật đầu tiên trong container); lưu báo cáo Power BI đang mở nếu muốn giữ dữ liệu đã làm mới |
+| Cập nhật lần cuối | 2026-12-16 |
+| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 còn chờ đủ 7 ngày tự chạy (ba container đang chạy, hai DAG đang bật) |
+| Dữ liệu đang có | 3 ngày crawl (16/11, 15/12, 16/12): 2.241 sản phẩm, 6.413 snapshot giá, 8.753 review |
+| Lần chạy pipeline gần nhất | 2026-12-16, trong Airflow: crawl thật 21 phút, ETL 12/12 task trong 8 phút 49 giây |
+| Việc kế tiếp | Xem lượt 09:00 ngày 17/12 có tự chạy không |
 
 ## Cách viết một mục
 
@@ -276,3 +276,69 @@ Các thay đổi mô hình ở giai đoạn 2 mới được kiểm bằng test 
 - Gốc của vấn đề nằm ở Silver: sản phẩm thiếu ngành hàng phụ có khóa là chuỗi rỗng thay vì `unknown`. DWH vẫn nạp được vì khóa rỗng có trong `dim_subcategory`, nhưng nên chuẩn hóa ở Silver.
 - 115 sản phẩm không có người bán là các sản phẩm của ngày 15/12; chưa kiểm tra có phải đều là sản phẩm đã rời danh sách hay không.
 - Các thay đổi của mục này chưa commit.
+
+## 2026-12-15 · Dọn lỗi nhỏ và chuẩn bị diễn tập dữ liệu hỏng
+
+**Đã làm**
+- Silver: khóa hãng, người bán, ngành hàng phụ bị thiếu hoặc rỗng đều thành `unknown`; tên ngành hàng phụ rỗng thành "Chưa phân loại".
+- Dữ liệu đang có: chuyển 115 dòng khóa rỗng ở `silver/products`, `gold/dim_product` (kèm tính lại `row_hash`), `gold/fact_product_snapshot` và 1 dòng ở `gold/dim_subcategory`. Bản sao lưu: `data/_backups/lakehouse_before_unknown_key_20261215`.
+- Crawl review: đổi `sort=score|desc` thành `sort=id|desc` (mới nhất trước).
+- `LAKEHOUSE_DIR` đặt được bằng biến môi trường, để chạy job trên một bản sao.
+- DAG `tiki_quality_gate_drill` và `dags/gate_drill_data.py`: chép Silver sang `/tmp/tiki_gate_drill`, thêm 5 sản phẩm trùng có điểm 9,9, rồi chạy đúng lệnh cổng chất lượng và hàm thông báo của DAG thật. Task Gold đứng sau cổng phải không được chạy.
+- Bỏ `TIKI_API_BASE_URL` khỏi `.env.example`; sửa dòng Telegram đã cũ trong README.
+
+**Vì sao**
+- Không chuyển dữ liệu cũ thì lần crawl sau sẽ thấy khóa đổi từ rỗng sang `unknown` và tạo 115 phiên bản SCD2 giả.
+- Thứ tự `score` xếp theo độ hữu ích, không phải theo số sao. Với giới hạn 20 review mỗi sản phẩm, ngày nào cũng gặp lại review cũ và sót review mới. Đã thử cả hai kiểu trên một sản phẩm: `id|desc` trả đúng thứ tự ngày giảm dần.
+
+**Kết quả**
+- Sau khi chuyển: 0 khóa rỗng, 0 hash lệch giữa Silver và `dim_product`. Chạy lại Silver → Gold → DWH SQLite → dashboard: `dim_product` vẫn 2.344 dòng, 2.172 SKU, 203.250 lượt bán, 82.455.188.154 VND.
+- Toàn bộ test: 70 đạt (4 test mới).
+
+**Còn lại / phát sinh**
+- DAG diễn tập chưa chạy: Docker Desktop đang tắt.
+- PostgreSQL còn khóa rỗng cũ cho tới lần ETL tới (bước nạp xây lại toàn bộ).
+- Review đã thu trước hôm nay vẫn theo thứ tự hữu ích, nên tỷ lệ khiếu nại hiện tại không đại diện cho review mới nhất.
+- API review báo tổng 858 cho sản phẩm được thử, trong khi `review_count` là 74; chưa rõ vì sao.
+
+## 2026-12-16 · Giai đoạn 3 · Diễn tập dữ liệu hỏng và lần crawl thật đầu tiên trong Airflow
+
+**Đã làm**
+- Chạy DAG `tiki_quality_gate_drill` trong Airflow.
+- Chạy crawl ngày 16/12 và ETL trong Airflow.
+- `docker-compose.yml`: PostgreSQL và Kafka thêm `restart: unless-stopped`; Airflow thêm `BASE_URL` cổng 8085.
+- `dags/alerting.py`: ghi đúng số lần thử đã hỏng.
+
+**Vì sao**
+- Lượt 09:00 không chạy vì Docker tắt. Khi mở lại, chỉ Airflow tự lên; không có cơ sở dữ liệu thì nó không làm được gì.
+- Tin Telegram thật cho thấy link log trỏ cổng 8080 (cổng trong container) và ghi "Try: 2" cho lần chạy đầu: Airflow 2.8 trả về số của lần thử kế tiếp khi task đã dừng.
+
+**Kết quả**
+- Diễn tập: cổng hỏng đúng 2 luật (5 khóa trùng, 5 điểm ngoài khoảng), Gold ở trạng thái `upstream_failed`, checksum lakehouse thật trước và sau giống nhau, người dùng đã nhận tin Telegram.
+- Crawl: 2.381 request, 0 lỗi, 0 bị chặn; 2.241 sản phẩm, 578 review mới. Airflow tự tạo lượt này (chạy bù) lúc 14:51 sau khi các container được bật bằng tay.
+- ETL: 12/12 task. DWH: 6.413 snapshot, 2.500 dòng `dim_product` (2.241 hiện hành), 8.753 review, 0 khóa rỗng.
+- Thay đổi giá 15/12 → 16/12: 82 sự kiện, 14 cảnh báo giảm từ 30%.
+
+**Còn lại / phát sinh**
+- **Cảnh báo giá sai:** 72 sản phẩm mất người bán trong một ngày. Tiki khi đó trả về một mức giá khác và số đã bán bằng 0. 61/82 sự kiện thuộc sản phẩm không còn người bán, gồm 7/14 cảnh báo; thêm 1 cảnh báo so với mức giá của ngày chưa có người bán. Chỉ còn 6 cảnh báo có người bán ở cả hai ngày. Chưa sửa.
+- **Doanh thu ước tính tăng từ 82,46 lên 97,15 tỷ không phải tăng trưởng:** 69 sản phẩm mới vào danh sách mang theo 19,18 tỷ (riêng sản phẩm 4701559 là 12,42 tỷ), còn 2.172 sản phẩm có ở cả hai ngày giảm 4,49 tỷ, chủ yếu do mất người bán. Không so doanh thu giữa các ngày khi danh sách sản phẩm thay đổi.
+- Lượt này có người bật container, nên chưa tính vào 7 ngày tự chạy.
+
+## 2026-12-16 · Giai đoạn 4 (bổ sung) · Không tính thay đổi giá khi sản phẩm không có người bán
+
+**Đã làm**
+- `detect_price_changes.py`: chỉ so sản phẩm có người bán ở cả hai ngày crawl; thống kê thêm `products_compared`.
+- `vw_price_changes`: bỏ qua ngày không có người bán, so với ngày gần nhất có người bán.
+- Dọn dữ liệu cũ: lọc lại hai file sự kiện, xóa 8 cảnh báo sai khỏi `gold/price_alerts`, xuất lại và nạp lại PostgreSQL, SQLite, file dashboard. Bản sao lưu: `data/_backups/alerts_before_seller_rule_20261216`.
+
+**Vì sao**
+Khi mất người bán, Tiki vẫn hiện một mức giá, thường khác giá cũ, nhưng không ai mua được. So với mức đó tạo ra cảnh báo giảm giá không có thật.
+
+**Kết quả**
+- 16/11 → 15/12: 268 còn 217 thay đổi (125 giảm), vẫn 5 cảnh báo.
+- 15/12 → 16/12: 82 còn 19 thay đổi (14 giảm), 14 còn 6 cảnh báo. Cả 6 là lõi lọc Karofi của cùng một người bán.
+- DWH: 11 cảnh báo. Toàn bộ test: 72 đạt.
+
+**Còn lại / phát sinh**
+- Con số 268 và 82 ở các mục trước là theo quy tắc cũ.
+- Topic Kafka vẫn giữ các sự kiện cũ. Checkpoint đã đi qua chúng; nếu xóa checkpoint và đọc lại từ đầu thì 8 cảnh báo sai sẽ quay lại.

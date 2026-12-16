@@ -48,5 +48,5 @@
 
 ## Price changes between the two crawl days
 
-- Of the 2,000 products seen on both days (29 days apart), **268** changed selling price: 133 went down, 135 went up, 5 dropped by 30% or more (`analytics.vw_price_changes`).
+- Of the 1,886 products with a seller on both days (29 days apart), **217** changed selling price: 125 went down, 92 went up, 5 dropped by 30% or more (`analytics.vw_price_changes`).
 - Two days are too few for a trend; this becomes useful once the crawl runs daily (roadmap phase 3).

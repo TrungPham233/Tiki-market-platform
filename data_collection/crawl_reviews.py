@@ -52,8 +52,12 @@ def hash_identifier(val: str) -> str:
 
 
 def fetch_product_reviews(product_id: int, page: int = 1, limit: int = 20) -> dict:
-    """Fetch reviews page for a product from Tiki API."""
-    url = f"{TIKI_REVIEW_API}?product_id={product_id}&sort=score%7Cdesc&page={page}&limit={limit}&include=comments"
+    """
+    Fetch reviews page for a product from Tiki API, newest first (review IDs grow with time).
+    The site default, sort=score|desc, orders by helpfulness, so a capped crawl would
+    keep seeing the same old reviews and miss the new ones.
+    """
+    url = f"{TIKI_REVIEW_API}?product_id={product_id}&sort=id%7Cdesc&page={page}&limit={limit}&include=comments"
     return fetch_json(url, not_found={}, backoff=1.0) or {}
 
 

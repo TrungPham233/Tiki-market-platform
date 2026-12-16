@@ -3,3 +3,4 @@ local_dag_runner\.py
 data_quality\.py
 pipeline_tasks\.py
 alerting\.py
+gate_drill_data\.py

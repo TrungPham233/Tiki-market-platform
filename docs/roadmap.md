@@ -99,8 +99,9 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 - [x] Thêm bước nạp DWH và bước làm mới file nguồn dashboard vào DAG ETL.
 - [x] Báo lỗi DAG qua Telegram (`dags/alerting.py`), có test bằng lời gọi giả.
 - [x] Điền `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` vào `.env` và thử một tin thật (2026-12-15: Telegram trả HTTP 200).
-- [ ] Theo dõi 7 ngày tự chạy liên tiếp; lần chạy theo lịch đầu tiên trên một ngày mới là 09:00 ngày 16/12.
-- [ ] Thử cố tình làm hỏng dữ liệu trong Airflow để xem cổng chất lượng chặn và có thông báo (hiện mới có test tự động cho cổng, một lần task lỗi thật gọi hàm thông báo, và một tin thử gửi tay; chưa có tin nào do task lỗi thật gửi đi).
+- [ ] Theo dõi 7 ngày tự chạy liên tiếp. Ngày 16/12 đã crawl thật và ETL thành công trong Airflow, nhưng chạy bù lúc 14:51 sau khi bật container bằng tay; ngày đầu có thể tính là 17/12.
+- [x] Thử cố tình làm hỏng dữ liệu trong Airflow (2026-12-16, DAG `tiki_quality_gate_drill`): cổng chặn vì 5 khóa trùng và 5 điểm ngoài khoảng, Gold không chạy, lakehouse thật không đổi, đã gửi cảnh báo Telegram.
+- [x] PostgreSQL và Kafka tự khởi động cùng Docker (`restart: unless-stopped`, 2026-12-16).
 - [ ] Power BI đọc trực tiếp từ PostgreSQL (chưa làm: không kiểm được nếu không mở Power BI Desktop; tạm thời DAG tự làm mới file Excel/CSV mỗi ngày).
 
 **Xong khi:** hai DAG tự chạy 7 ngày liên tiếp không cần can thiệp tay, và một lần cố tình làm hỏng dữ liệu thì cổng chất lượng chặn lại và có thông báo.
@@ -127,7 +128,7 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 
 **Xong khi:** cảnh báo trên dashboard là các lần giảm giá có thật trên Tiki, và README ghi độ trễ đo bằng nguồn Kafka.
 
-**Kết quả đo ngày 2026-12-15:** 268 sự kiện đổi giá thật qua Kafka (broker xác nhận đủ 268), 5 cảnh báo giảm từ 30% trở lên trong DWH và file nguồn dashboard; độ trễ nguồn Kafka p50 6,1 giây, p95 19,9 giây (73/73 cảnh báo, tải giả lập). Chi tiết ở [journal.md](journal.md).
+**Kết quả đo ngày 2026-12-15:** 268 sự kiện đổi giá thật qua Kafka (broker xác nhận đủ 268; từ 16/12 chỉ tính sản phẩm có người bán ở cả hai ngày, còn 217), 5 cảnh báo giảm từ 30% trở lên trong DWH và file nguồn dashboard; độ trễ nguồn Kafka p50 6,1 giây, p95 19,9 giây (73/73 cảnh báo, tải giả lập). Chi tiết ở [journal.md](journal.md).
 
 **Tài liệu cập nhật cùng lúc:** `system_design.md` (sơ đồ kiến trúc), README (bảng số đo).
 
@@ -150,4 +151,6 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 ## Việc nhỏ chưa xếp giai đoạn
 
 - Repo đang chứa file nhị phân: `hadoop/bin/*`, `data/tiki_dwh.db`, `dashboard/.../cache.abf`.
-- `.env.example` có `TIKI_API_BASE_URL` nhưng mã không đọc biến này.
+- [x] Bỏ biến thừa `TIKI_API_BASE_URL` khỏi `.env.example` (2026-12-15).
+- [x] Khóa thiếu ở Silver thống nhất thành `unknown` (2026-12-15).
+- [x] Crawl review theo thứ tự mới nhất trước (2026-12-15).

@@ -9,6 +9,8 @@ the one before it and emits one event per product whose selling price changed.
   `event_source = "snapshot_diff"` (the simulator writes "simulated").
 - `event_id` is derived from the product and the two crawl days, so running the script
   again produces the same IDs and the stream's MERGE never creates a second alert.
+- Only products with a seller on both days are compared. When a product loses its seller,
+  Tiki keeps showing a price, often a different one, but nobody can buy at it.
 - `is_flash_sale` is always false: a flash sale cannot be told apart from an ordinary
   price cut with one observation per day. A drop of 30% or more still becomes an alert.
 - `event_timestamp` is the moment the change was detected, not the moment Tiki changed
@@ -74,12 +76,23 @@ def event_id(product_id: int, previous_day: str, latest_day: str) -> str:
     return f"pchg_{digest}"
 
 
+def has_seller(record: dict) -> bool:
+    """False when nobody sells the product at the moment (the crawler writes 'unknown')."""
+    return str(record.get("seller_id") or "").strip().lower() not in ("", "0", "none", "unknown")
+
+
+def comparable_products(previous: Dict[int, dict], latest: Dict[int, dict]) -> List[int]:
+    """Products present on both days with a seller on both days."""
+    return sorted(pid for pid in previous.keys() & latest.keys()
+                  if has_seller(previous[pid]) and has_seller(latest[pid]))
+
+
 def build_events(previous: Dict[int, dict], latest: Dict[int, dict],
                  previous_day: str, latest_day: str, detected_at: Optional[str] = None) -> List[dict]:
-    """One event per product present on both days whose selling price differs."""
+    """One event per product sold on both days whose selling price differs."""
     detected_at = detected_at or datetime.now(timezone.utc).isoformat()
     events = []
-    for pid in sorted(previous.keys() & latest.keys()):
+    for pid in comparable_products(previous, latest):
         old_price = previous[pid]["price"]
         new, new_price = latest[pid], latest[pid]["price"]
         if old_price == new_price:
@@ -143,13 +156,15 @@ def detect(raw_dir: Path = RAW_DATA_DIR, events_dir: Path = EVENTS_DIR, publishe
     events = build_events(previous, latest, previous_day, latest_day)
     drops = [e for e in events if e["price_change_pct"] < 0]
     steep = [e for e in drops if e["price_change_pct"] <= -30]
+    on_both_days = len(previous.keys() & latest.keys())
+    compared = len(comparable_products(previous, latest))
     stats = {
         "status": "ok", "previous_crawl_date": previous_day, "crawl_date": latest_day,
-        "products_on_both_days": len(previous.keys() & latest.keys()),
+        "products_on_both_days": on_both_days, "products_compared": compared,
         "events": len(events), "price_drops": len(drops), "drops_of_30pct_or_more": len(steep),
     }
-    logger.info("%s -> %s: %d products on both days, %d price changes (%d down, %d down by 30%% or more)",
-                previous_day, latest_day, stats["products_on_both_days"], len(events), len(drops), len(steep))
+    logger.info("%s -> %s: %d products on both days, %d with a seller on both, %d price changes (%d down, %d down by 30%% or more)",
+                previous_day, latest_day, on_both_days, compared, len(events), len(drops), len(steep))
 
     name = f"changes_{previous_day.replace('-', '')}_{latest_day.replace('-', '')}"
     out_file = events_dir / f"{name}.jsonl"

@@ -70,6 +70,26 @@ def test_bronze_ingestion_is_idempotent(spark, tmp_path):
     assert spark.read.format("delta").load(f"{bronze}/products").count() == 2
 
 
+def test_silver_products_blank_keys_become_unknown(spark, tmp_path):
+    from spark.jobs.bronze_to_silver_products import process_bronze_to_silver_products
+    from spark.jobs.ingest_to_bronze import ingest_jsonl_to_bronze
+
+    raw = tmp_path / "products_raw.jsonl"
+    write_jsonl(raw, [
+        product(1, 100_000, 100_000, subcategory_id="", subcategory_name=""),
+        product(2, 100_000, 100_000, seller=None, seller_name=" ", brand_id=" "),
+        product(3, 100_000, 100_000),
+    ])
+    bronze, silver = (tmp_path / "bronze").as_posix(), (tmp_path / "silver").as_posix()
+    ingest_jsonl_to_bronze(spark, raw, "products", bronze)
+    process_bronze_to_silver_products(spark, bronze, silver)
+
+    rows = {r["product_id"]: r for r in spark.read.format("delta").load(f"{silver}/products").collect()}
+    assert (rows[1]["subcategory_id"], rows[1]["subcategory_name"]) == ("unknown", "Chưa phân loại")
+    assert (rows[2]["seller_id"], rows[2]["seller_name"], rows[2]["brand_id"]) == ("unknown", "Unknown", "unknown")
+    assert (rows[3]["subcategory_id"], rows[3]["seller_id"], rows[3]["brand_id"]) == ("s1", "1", "b1")
+
+
 def test_silver_products_keeps_latest_and_normalizes(spark, tmp_path):
     from spark.jobs.bronze_to_silver_products import (
         normalize_brand, normalize_brand_col, process_bronze_to_silver_products,

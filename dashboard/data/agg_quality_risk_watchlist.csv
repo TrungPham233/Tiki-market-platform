@@ -2,6 +2,7 @@ product_id,name,brand_name,price,rating_average,review_count
 251302059,"Quạt Đeo Cổ Tích Điện Mini Không Cánh Tiện Lợi, Quạt Quàng Cổ 3 Cấp Độ, Kiểu Dáng Thể Thao, Sạc USB - HÀNG CHÍNH HÃNG MINIIN",MINIIN,89000.0,2.7,10
 15743658,Quạt Treo Remote USS- Hàng chính hãng,USS,440000.0,3.3,6
 278850217,Máy xay cầm tay Bear SB-MX04K - Hàng Chính Hãng,Bear,525000.0,3.3,7
+51097602,TÔNG ĐƠ CẮT TÓC SIÊU BÉN - SIÊU BỀN,Codos,510000.0,3.4,10
 63162061,"Đèn Sưởi ABG CH-A3D 3 Bóng Sưởi, Mỗi Bóng Công Suất 275W, Sưởi Ấm Nhà Tắm, Phòng Ngủ, Phòng Khách, Phù Hợp Với Phòng Tắm Rộng Từ 4-6 Mét Vuông - Hàng Chính Hãng",ABG,439000.0,3.4,9
 144162573,[Loại Tốt] Máy Hút Chân Không KhoNCC Hàng Chính Hãng - Đa Năng Có Hàn Ép Miệng Túi Thực Phẩm - KLVQ-5233-MECK,KHONCC,189000.0,3.4,22
 252641840,"Quạt Điều Hòa Hơi Nước Mini, Quạt Phun Sương Tạo Ẩm Làm Mát Để Bàn, Hẹn Giờ Thông Minh Tích Hợp Đèn Ngủ - HÀNG CHÍNH HÃNG MINIIN",MINIIN,199000.0,3.5,11
@@ -9,6 +10,7 @@ product_id,name,brand_name,price,rating_average,review_count
 86023868,(Loại Tốt) Ca Nấu Mì - Lẩu Điện Mini Nhỏ Gọn 2 Tầng KhoNCC Hàng Chính Hãng - Phù Hợp Sinh Viên Công Nhân 1-2 Người - NLM-CNM2T (Nhiều Màu),KHONCC,169000.0,3.6,5
 278113671,"Quạt Tích Điện Mini Cầm Tay Teement , Màn Hình Led, 100 Tốc Độ Gió ,cầm Tay Thông Minh, Màn Hình Hiển Thị Kỹ Thuật Số, Pin 2000mah Siêu Mát - Hàng Chính Hãng",TEEMENT,230000.0,3.6,5
 366884,Quạt Sạc USS B2 QS-01 - Xanh Lá - Hàng chính hãng,USS,490000.0,3.7,7
+45412832,Tông Đơ Cắt Tóc Cho Bé Codos T6 TẶNG Bộ Kéo Cắt Tóc Gia Đình + Lược,Codos,499000.0,3.7,25
 56522050,"Tay vặn cốc, ly lọc nước loại 20 inch - Hàng chính hãng",SMY,35000.0,3.7,6
 125900293,"Máy Xay Mini Cầm Tay Đa Năng_ Dung Tích 250ml,Sạc Pin Cao Cấp Xay Tỏi Ớt, Hành, Rau Củ Quả Tiện Dụng MORADO- HÀNG CHÍNH HÃNG",MORADO,125000.0,3.7,14
 165106847,Máy Hàn Miệng Túi Thực Phẩm Mini Đa Năng Tiện Lợi - Hàng Loại 1 - Chính Hãng MINIIN,MINIIN,74000.0,3.7,9
@@ -20,48 +22,58 @@ product_id,name,brand_name,price,rating_average,review_count
 248703712,"Máy pha cà phê mini Bear, máy pha cafe mini tự động dung tích 600ml, Anh Lam Store - Hàng chính hãng",Bear,550000.0,3.8,5
 275242477,"Máy Xay Sinh Tố, Máy Xay Đa Năng Nhật Bản 4 Lưỡi Công Suất 350W Dung Tích 750ml",PEAFLO,168000.0,3.8,9
 276319339,"Máy tạo bọt cafe, sữa, đánh trứng mini cầm tay MFB1501D kích thước nhỏ gọn, tiện dụng - Hàng Nhập Khẩu",CAVARA,190000.0,3.8,5
+53228466,"Tông đơ cắt tóc KEMEI-1997 pin sạc lithium 2000mAh cao cấp chuyên nghiệp toàn thân là chất liệu hợp kim nhôm cao cấp, có thể cắm điện sử dụng trực tiếp, chuyên dùng cắt tóc, fade tóc, chấn viền thích hợp sử dụng cho salon và cả gia đình",Kemei,699000.0,3.9,27
 275552221,"Quạt kẹp thắt lưng OVIE WF2 Yoobao tích điện 10000mAh kiêm Sạc Dự Phòng Đeo Thắt Lưng, Đeo Cổ có đèn hiển thị pin - Hàng chính hãng",Yoobao,479000.0,3.9,8
 277809791,Máy xay sinh tố cầm tay 400ml Elmich BLE9215 - Hàng chính hãng,Elmich,503000.0,3.9,25
 1644103,"Bộ Lõi Lọc Cấp 1,2,3 Máy Lọc Nước RO Aquafilter (lõi lọc than hoạt tính) - Hàng chính hãng",AQuafilter,550000.0,4.0,5
+4534531,Máy Làm Sữa Chua Lock&Lock EJY110SLV (1000ml) - Hàng chính hãng,Lock&Lock,737000.0,4.0,27
+37941768,TÔNG ĐƠ CẮT TÓC KEMEI KM - 1997,Kemei,495000.0,4.0,21
 70834481,"Máy Thổi Hút Bụi  Cầm Tay ABG Công Suất Lớn 1050W Máy Vừa Thổi Vừa Hút Công Nghiệp  Đa Năng Ứng Dụng Nhiều Trong Các Xưởng Mộc, Vệ Sinh Máy Móc (GIAO MÀU NGẪU NHIÊN) – Hàng Chính Hãng",ABG,680000.0,4.0,41
 171894493,Máy cạo râu Philips PQ206/18 - Hàng chính hãng,Philips,519000.0,4.0,14
 275971010,"Thiết bị định vị toàn cầu GPS Sualio Tag cho Apple Find My tìm đồ vật, thú cưng, chìa khoá - Hàng nhập khẩu.",PIX-LINK,256000.0,4.0,5
 276448865,Nồi cơm điện Elmich 1.2L RCE-9126 - Hàng chính hãng,Elmich,668000.0,4.0,5
+37709143,Tông đơ cắt tóc KEMEI 1997,Kemei,750000.0,4.1,175
 44114105,Bếp Gas Hồng Ngoại Đôi Cao Cấp RaiNy – Tặng bộ van dây - Hàng chính Hãng ( Màu Ngẩu Nhiên),Thiên Thủy RAINY,599000.0,4.1,21
 51534422,Máy xay sinh tố không dây Deerma DEM – NU05 ( hàng nhập khẩu ),Deerma,430000.0,4.1,9
 56551761,Vòi bình lọc nước VBL01 (Hàng chính hãng),YAMATO,129000.0,4.1,25
-58979082,Máy Cạo Râu Dùng Sạc Kemei 2801 - Có Thể Cạo Râu Khô Ướt Và Dùng Kem Cạo Sát Không Đau,Kemei,250000.0,4.1,34
+59228277,Tông đơ cắt tóc chuyên nghiệp có đèn led kemei KM1983,Kemei,569000.0,4.1,10
+68736683,Máy Cạo Râu Tiện Dụng KM 2024 - Tặng Kèm Đầu Dao Cạo,Kemei,200000.0,4.1,169
 73603606,"Ấm Siêu Tốc Inox 5L Fujika FJ-SD50 Công Suất 1500W Tiết Kiệm Điện Cho Quán,Nhà Hàng,Nhà Đông Người-Hàng Chính Hãng",FUJIKA,249000.0,4.1,29
 205543197,Ấm sắc thuốc Trường An TA 36 Vàng - Hàng chính hãng - Gốm sứ cao cấp - Điện gia dụng - Siêu thuốc,Trường An,430000.0,4.1,9
 208619044,Ấm Siêu Tốc 2 Lớp Cuckoo MINIIN- Ấm Đun Nước Siêu Tốc Công Suất Lớn 1500W Dung Tích 2.5L - Hàng Chính Hãng Loại 1,MINIIN,129000.0,4.1,19
 270712336,"Quạt điều hòa mini hơi nước làm mát không khí nhỏ gọn để bàn, nhiều chế độ làm mát, có khay chứa đá, công suất lớn, có 05 đầu phun sương - Hàng chính hãng - VinBuy",VinBuy,500000.0,4.1,10
 271199618,Máy xay sinh tố cầm tay Elmich BLE 3889 (55W) - Hàng chính hãng,Elmich,611000.0,4.1,16
+15231979,Tông Đơ Cắt Tóc Hàn Quốc CODOL 531 Lưỡi Cực Bén,Codos,250000.0,4.2,31
+41622977,Tông Đơ Cắt Tóc Trẻ Em JC 0817 TẶNG Bộ Kéo Cắt Tỉa + Áo Choàng Cắt Tóc - Tăng Đơ Cắt Tóc Trẻ Em,jichen,250000.0,4.2,401
 46384074,Tông Đơ Cắt Tóc Gia Đình JICHEN 0817 TẶNG Bộ Kéo Cắt Tỉa + 2 Lấy Ráy Tai Có Đèn - Tông Đơ Hớt Tóc Cho Bé Sơ Sinh Dưới 6 Tháng Bộ Tăng Đơ Có Lược Rất Tiện Lợi Có Thể Thay Lưỡi,jichen,199000.0,4.2,43
+47197271,Máy cạo râu khô kemei 2024,Kemei,225000.0,4.2,223
 54036421,Lọc nước đầu nguồn – lọc nước sinh hoạt có đồng hồ áp – Hàng chính hãng,SMY,120000.0,4.2,17
-68737177,Tông Đơ Cắt Tóc Chuyên Nghiệp KM - 5017 - Hàng Chính Hãng,Kemei,250000.0,4.2,18
 77657057,"Van bình áp - van khóa bình chứa nước máy lọc nước, van dùng trong bộ lọc nước, máy lọc nước (Hàng chính hãng)",SMY,21000.0,4.2,5
-89066183,"Máy xanh sinh tố Lock&Lock High Speed Blender EJM376BLK, 220-240V, 50/60Hz, 600W (Đen) - Hàng chính hãng",Lock&Lock,699000.0,4.2,5
+89066183,"Máy xanh sinh tố Lock&Lock High Speed Blender EJM376BLK, 220-240V, 50/60Hz, 600W (Đen) - Hàng chính hãng",Lock&Lock,690000.0,4.2,5
 130159955,"Quạt Điều Hòa Mini Để Bàn, Quạt Hơi Nước Làm Mát Mùa Hè- Tiện Lợi - Hàng Chính Hãng MINIIN",MINIIN,190000.0,4.2,10
 133815741,"Nồi Lẩu Điện Đa Năng Mini Ca Nấu Mì, Cơm Đa Năng 2 Tầng Cao Cấp Núm Xoay 2 Nấc Nhiệt Kèm Giá Hấp 1,8L Chính Hãng MINIIN",MINIIN,169000.0,4.2,29
+162540539,"Bộ 3 Lõi lọc nước số 1,2,3 hàng chính hãng Karofi",Karofi,150000.0,4.2,21
 163502100,Ấm Siêu Tốc 2 Lớp Thái Lan 2.5 L Cao Cấp 1800W - Sôi Nhanh Tự Động Ngắt-Inox 304-INVERTER Tiết Kiệm Điện - Hàng Loại 1 - Chính Hãng MINIIN,MINIIN,99000.0,4.2,15
 178100509,Phụ kiện thay thế Robot hút bụi Xiaomi Mijia Vacuum Mop Pro - Hàng chính hãng,Xiaomi,250000.0,4.2,5
 180308578,"Quạt sạc tích điện cao cấp thông minh tiên lợi, vừa kẹp kết hợp để bàn OLAPLE (giao màu ngẫu nhiên) - Hàng nhập khẩu",OLAPLE,169000.0,4.2,17
 193013426,"Quạt Cầm Tay Mini Tích Điện Teement, Có Giá Đở Điện Thoại, Sạc USB Di Động Tiện Lợi - Hàng Chính Hãng",TEEMENT,70000.0,4.2,31
 197162353,"Máy Làm Bắp Rang Bơ , Bỏng Ngô Mini Tại Nhà Siêu Tiện Dụng - Hàng Chính Hãng MINIIN",MINIIN,349000.0,4.2,12
 274922074,"Quạt Tích Điện Để Bàn Fan F3 Xoay 180 Động Cơ Không Tiếng Ồn, 3 Cấp Độ Gió Siêu Mát, Cổng Sạc Nhanh Type-C - Giao Màu Ngẫu Nhiên - Hàng Chính Hãng",PEAFLO,320000.0,4.2,11
+10098952,"Combo lõi lọc nước Karofi 1, 2, 3 dành cho nước Cứng - Hàng Chính Hãng",Karofi,179000.0,4.3,68
 34438039,Dàn giải nhiệt - Hàng chính hãng,Daiviet Protech,399000.0,4.3,13
-41622977,Tông Đơ Cắt Tóc Trẻ Em JC 0817 TẶNG Bộ Kéo Cắt Tỉa + Áo Choàng Cắt Tóc - Tăng Đơ Cắt Tóc Trẻ Em,jichen,199000.0,4.3,335
+41680382,Tông Đơ Hớt Tóc Điện JC-0817 TẶNG Áo Choàng Cắt Tóc,jichen,199000.0,4.3,46
 42620808,"Phụ kiện kết nối bộ lọc thô, lọc sinh hoạt 10 inch ren phi 21 dây mềm - Hàng chính hãng",SMY,139000.0,4.3,10
+42629479,Tông Đơ Cắt Tóc Codol 531 TẶNG Bộ Kéo Cắt Tỉa + Áo Choàng Cắt Tóc Chống Nước,codol,350000.0,4.3,68
 42837784,Bộ 02 nối nhanh ren 13 – Hàng chính hãng,SMY,35000.0,4.3,7
 44114426,"Nối ren ngoài 21 dùng trong lọc nước, phun sương, dàn tưới cây, bể thủy sinh, cá cảnh, bán cạn",SMY,20000.0,4.3,8
-45412832,Tông Đơ Cắt Tóc Cho Bé Codos T6 TẶNG Bộ Kéo Cắt Tóc Gia Đình + Lược,Codos,499000.0,4.3,15
-45446986,Máy cạo râu doanh nhân Việt KM1102,Kemei,300000.0,4.3,11
-48267534,"Tông Đơ Cắt Tóc Cho Bé, Trẻ Em Codol 531 TẶNG Bộ Kéo Cắt Tóc, Tỉa Tóc + Lược Chuyên Dụng - Tăng Đơ Cắt Tóc Gia Đình Cho Người Lớn Và Bé Sơ Sinh Máy Chạy Êm Lưỡi Có Thể Thay",codol,350000.0,4.3,112
+45446986,Máy cạo râu doanh nhân Việt KM1102,Kemei,175000.0,4.3,24
+48267534,"Tông Đơ Cắt Tóc Cho Bé, Trẻ Em Codol 531 TẶNG Bộ Kéo Cắt Tóc, Tỉa Tóc + Lược Chuyên Dụng - Tăng Đơ Cắt Tóc Gia Đình Cho Người Lớn Và Bé Sơ Sinh Máy Chạy Êm Lưỡi Có Thể Thay",codol,299000.0,4.3,135
 53270314,"Tông đơ KEMEI KM-1949 cao cấp không dây toàn thân là hợp kim nhôm không gỉ chuyên dùng chấn viền, cạo viền, khắc tóc",Kemei,599000.0,4.3,13
 70832055,Máy Cạo Râu Panasonic ES534DP527 - Hàng Chính Hãng,Panasonic,260000.0,4.3,9
-95569739,"Tông đơ cắt tóc không dây Kemei KM-27C chuyên dụng cắt tóc trẻ em sơ sinh, cắt tóc cá nhân và gia đình, lưỡi sứ an toàn dễ sử dụng có 4 mức điều chỉnh lưỡi",Kemei,175000.0,4.3,20
+95569739,"Tông đơ cắt tóc không dây Kemei KM-27C chuyên dụng cắt tóc trẻ em sơ sinh, cắt tóc cá nhân và gia đình, lưỡi sứ an toàn dễ sử dụng có 4 mức điều chỉnh lưỡi",Kemei,299000.0,4.3,20
 111976756,Quạt Hộp USS-H3VU-Hàng chính hãng,USS,285000.0,4.3,12
 115243711,COMBO 3 LÕI LỌC NƯỚC SỐ 1-2-3 (PP - CTO - PP) - HÀNG CHÍNH HÃNG ĐẠI VIỆT,Đại Việt,120000.0,4.3,35
+118137722,Bàn ủi hơi nước cầm tay Lock&Lock ENI223WHT 1600W - Hàng chính hãng,Lock&Lock,1008040.0,4.3,500
 171953442,Bàn Ủi Du Lịch Mini Gấp Gọn - Máy Là Hơi Nước Nhỏ Gọn Cực Tiện Lợi - HÀNG LOẠI 1 - Chính Hãng MINIIN,MINIIN,169000.0,4.3,19
 184218544,"Máy Xay Sinh Tố Cầm Tay 2 Lưỡi - Máy xay hoa quả, cháo đa năng cho bé tiện dụng nhỏ gọn",PEAFLO,179000.0,4.3,7
 242190957,"Máy hút bụi giường nệm không dây VinBuy cầm tay hiện đại diệt khuẩn đa tầng, đèn UV, lực hút mạnh 18000PA - Hàng chính hãng",VinBuy,600000.0,4.3,33

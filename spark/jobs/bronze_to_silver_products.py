@@ -103,6 +103,17 @@ def normalize_brand_col(col: Column) -> Column:
     )
 
 
+def key_or_unknown(col: Column) -> Column:
+    """Dimension key as text; a missing or blank key becomes 'unknown'."""
+    trimmed = F.trim(col)
+    return F.when(col.isNull() | (trimmed == ""), F.lit("unknown")).otherwise(trimmed)
+
+
+def name_or_default(col: Column, default: str) -> Column:
+    trimmed = F.trim(col)
+    return F.when(col.isNull() | (trimmed == ""), F.lit(default)).otherwise(trimmed)
+
+
 def price_segment_col(price: Column) -> Column:
     expr = None
     for upper, label in PRICE_SEGMENTS:
@@ -129,8 +140,12 @@ def transform_products(bronze_df: DataFrame) -> DataFrame:
         .withColumn("quantity_sold", F.coalesce("quantity_sold", F.lit(0)).cast("long"))
         .withColumn("name", F.trim(F.coalesce("name", F.lit(""))))
         .withColumn("brand_name", normalize_brand_col(F.col("brand_name")))
-        .withColumn("seller_name", F.trim(F.coalesce("seller_name", F.lit("Unknown"))))
-        .withColumn("subcategory_name", F.trim(F.coalesce("subcategory_name", F.lit("Chưa phân loại"))))
+        .withColumn("seller_name", name_or_default(F.col("seller_name"), "Unknown"))
+        .withColumn("subcategory_name", name_or_default(F.col("subcategory_name"), "Chưa phân loại"))
+        # Tiki returns an empty subcategory for some products; one spelling for "no key"
+        .withColumn("brand_id", key_or_unknown(F.col("brand_id")))
+        .withColumn("seller_id", key_or_unknown(F.col("seller_id")))
+        .withColumn("subcategory_id", key_or_unknown(F.col("subcategory_id")))
         .withColumn("crawled_at", F.to_timestamp("crawled_at"))
         # logical crawl day written by the crawler; files older than the daily layout
         # have no crawl_date, so fall back to the date of crawled_at

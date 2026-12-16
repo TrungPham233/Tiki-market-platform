@@ -12,7 +12,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 
 # Local Lakehouse Directories (Medallion Layers)
-LAKEHOUSE_DIR = DATA_DIR / "lakehouse"
+# LAKEHOUSE_DIR can be overridden to run jobs on a copy (see dags/dag_quality_gate_drill.py)
+LAKEHOUSE_DIR = Path(os.getenv("LAKEHOUSE_DIR") or DATA_DIR / "lakehouse")
 BRONZE_DIR = LAKEHOUSE_DIR / "bronze"
 SILVER_DIR = LAKEHOUSE_DIR / "silver"
 GOLD_DIR = LAKEHOUSE_DIR / "gold"

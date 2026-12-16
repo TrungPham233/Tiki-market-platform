@@ -137,7 +137,8 @@ SELECT
 FROM {dwh}alerts
 ORDER BY triggered_at DESC;
 
--- 8. Real price changes between consecutive crawl days of a product
+-- 8. Real price changes between consecutive crawl days of a product.
+--    Days without a seller are skipped: Tiki still shows a price, but nobody can buy at it.
 CREATE VIEW {analytics}vw_price_changes AS
 SELECT
     d.product_id,
@@ -156,6 +157,7 @@ FROM (
         LAG(f.price) OVER (PARTITION BY f.product_id ORDER BY f.date_key) AS previous_price,
         LAG(f.date_key) OVER (PARTITION BY f.product_id ORDER BY f.date_key) AS previous_date_key
     FROM {dwh}fact_product_snapshot f
+    WHERE COALESCE(f.seller_id, 'unknown') <> 'unknown'
 ) d
 LEFT JOIN {dwh}dim_product p ON d.product_sk = p.product_sk
 WHERE d.previous_price IS NOT NULL AND d.price <> d.previous_price;

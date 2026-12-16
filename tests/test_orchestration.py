@@ -7,6 +7,7 @@ with them, and the failure notification behaves when Telegram is or is not confi
 The DAGs are additionally parsed and run inside the Airflow container (see docs/journal.md).
 """
 import ast
+import re
 import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
@@ -70,7 +71,7 @@ def dag_source(name: str) -> str:
 
 
 def test_dag_files_are_valid_python_and_notify_on_failure():
-    for name in ("dag_daily_market_crawl.py", "dag_medallion_etl.py"):
+    for name in ("dag_daily_market_crawl.py", "dag_medallion_etl.py", "dag_quality_gate_drill.py"):
         source = dag_source(name)
         ast.parse(source)
         assert '"on_failure_callback": notify_failure' in source
@@ -86,8 +87,36 @@ def test_crawl_dag_triggers_the_etl_instead_of_a_fixed_time():
 
 def test_helper_modules_are_hidden_from_the_dag_parser():
     ignored = (ROOT / "dags" / ".airflowignore").read_text(encoding="utf-8")
-    for helper in ("local_dag_runner", "data_quality", "pipeline_tasks", "alerting"):
+    for helper in ("local_dag_runner", "data_quality", "pipeline_tasks", "alerting", "gate_drill_data"):
         assert helper in ignored
+    # the patterns are regular expressions searched in the file name: no DAG file may match
+    patterns = [p for p in ignored.splitlines() if p and not p.startswith("#")]
+    for dag_file in (ROOT / "dags").glob("dag_*.py"):
+        assert not any(re.search(p, dag_file.name) for p in patterns), dag_file.name
+
+
+def test_gate_drill_never_writes_into_the_real_data_folder(tmp_path):
+    from dags.gate_drill_data import copy_silver
+
+    lakehouse = tmp_path / "data" / "lakehouse"
+    for table in ("products", "reviews"):
+        (lakehouse / "silver" / table).mkdir(parents=True)
+        (lakehouse / "silver" / table / "part.txt").write_text(table)
+
+    for unsafe in (lakehouse, lakehouse / "drill", tmp_path / "data", tmp_path):
+        with pytest.raises(ValueError):
+            copy_silver(lakehouse, unsafe)
+
+    silver = copy_silver(lakehouse, tmp_path / "drill")
+    assert (silver / "products" / "part.txt").read_text() == "products"
+    assert (lakehouse / "silver" / "reviews" / "part.txt").exists()
+
+
+def test_gate_drill_runs_the_real_gate_on_the_copy():
+    source = dag_source("dag_quality_gate_drill.py")
+    assert 'env={"LAKEHOUSE_DIR": DRILL_DIR}' in source
+    assert '"data_quality_gate", "gold_build_dimensions_scd2"' in source
+    assert "schedule_interval=None" in source
 
 
 def test_compose_mounts_every_package_the_tasks_need():
@@ -102,8 +131,18 @@ def test_compose_mounts_every_package_the_tasks_need():
     # Airflow metadata lives in its own database, not in the warehouse
     assert env["AIRFLOW__DATABASE__SQL_ALCHEMY_CONN"].endswith("/airflow")
     assert env["POSTGRES_DB"] == "tiki_dwh"
+    host_port = airflow["ports"][0].split(":")[0]
+    assert env["AIRFLOW__WEBSERVER__BASE_URL"].endswith(f":{host_port}")
     assert env["DWH_REQUIRE_POSTGRES"] == "true"
     assert airflow["depends_on"]["airflow-db-init"]["condition"] == "service_completed_successfully"
+
+
+def test_services_of_the_daily_run_start_again_with_docker():
+    """After a reboot Airflow alone is useless: its database and Kafka must come back too."""
+    yaml = pytest.importorskip("yaml")
+    compose = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
+    for name in ("postgres", "kafka", "airflow"):
+        assert compose["services"][name]["restart"] == "unless-stopped", name
 
 
 def test_image_has_java_and_the_project_requirements():
@@ -128,7 +167,7 @@ def test_loader_refuses_sqlite_fallback_when_postgres_is_required(monkeypatch):
 
 def failure_context(error="boom"):
     ti = SimpleNamespace(dag_id="tiki_medallion_etl_pipeline", task_id="data_quality_gate",
-                         try_number=1, log_url="http://localhost:8085/log")
+                         try_number=2, prev_attempted_tries=1, log_url="http://localhost:8085/log")
     return {"task_instance": ti, "run_id": "manual__2026-12-15", "exception": RuntimeError(error)}
 
 
@@ -141,6 +180,7 @@ def test_failure_message_names_dag_task_and_error():
     message = alerting.build_failure_message(failure_context("Data Quality Gate Failed: duplicates"))
     assert "tiki_medallion_etl_pipeline" in message and "data_quality_gate" in message
     assert "Data Quality Gate Failed: duplicates" in message
+    assert "Try: 1" in message  # the attempt that failed, not the next one
     long_message = alerting.build_failure_message(failure_context("x" * 5000))
     assert len(long_message) < 1000
 

@@ -30,6 +30,8 @@ def build_failure_message(context: Dict[str, Any]) -> str:
     ti = context.get("task_instance")
     dag_id = getattr(ti, "dag_id", None) or "unknown_dag"
     task_id = getattr(ti, "task_id", None) or "unknown_task"
+    # Airflow 2.8: try_number is already the NEXT attempt once the task has stopped running
+    attempt = getattr(ti, "prev_attempted_tries", None) or getattr(ti, "try_number", "?")
     error = str(context.get("exception") or "no exception text").strip()
     if len(error) > MAX_ERROR_CHARS:
         error = error[:MAX_ERROR_CHARS] + "..."
@@ -38,7 +40,7 @@ def build_failure_message(context: Dict[str, Any]) -> str:
         f"DAG: {dag_id}",
         f"Task: {task_id}",
         f"Run: {context.get('run_id', 'unknown')}",
-        f"Try: {getattr(ti, 'try_number', '?')}",
+        f"Try: {attempt}",
         f"Error: {error}",
     ]
     log_url = getattr(ti, "log_url", None)

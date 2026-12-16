@@ -186,14 +186,15 @@ the SQL views and the Power BI measures, and each has a test.
 - `data_warehouse/sql/views.sql` is one file for both engines (`{dwh}` / `{analytics}` placeholders become
   `dwh.` / `analytics.` on PostgreSQL and `dwh_` / `analytics_` on SQLite). Views: `vw_latest_snapshot`,
   `vw_market_overview`, `vw_brand_market_share`, `vw_discount_saturation`, `vw_quality_risk_watchlist`,
-  `vw_assortment_matrix`, `vw_voice_of_customer`, `vw_live_price_alerts`, `vw_price_changes`.
+  `vw_assortment_matrix`, `vw_voice_of_customer`, `vw_live_price_alerts`, `vw_price_changes`
+  (skips crawl days on which the product has no seller).
 - The load is a full rebuild in one transaction (drop views, recreate tables, load, recreate views),
   so it can be repeated and a failed load leaves the previous state in place.
 
 ### Dashboard files (Excel / CSV)
 
 - The Power BI model types `brand_id`, `seller_id` and `subcategory_id` as whole numbers, while the
-  lakehouse keeps them as text with `unknown` (or an empty value) for a product without a seller or
+  lakehouse keeps them as text with `unknown` for a product without a seller or
   subcategory. `dashboard/export_dashboard_data.py` therefore writes these keys as integers and maps
   every missing or non-numeric key to the unknown member `-1` (named "Unknown" in the dimensions).
   Without this, Power BI reads the text key as blank and refuses to refresh the dimension.

@@ -203,19 +203,24 @@ def _write_products(path, rows):
 
 def _two_crawl_days(raw_dir):
     day1 = [
-        {"product_id": 1, "name": "A", "price": 100000, "original_price": 120000, "crawl_date": "2026-12-14",
+        {"product_id": 1, "seller_id": "s1", "name": "A", "price": 100000, "original_price": 120000, "crawl_date": "2026-12-14",
          "crawled_at": "2026-12-14T02:00:00+00:00", "is_active": True},
-        {"product_id": 2, "name": "B", "price": 200000, "crawl_date": "2026-12-14", "is_active": True},
-        {"product_id": 3, "name": "C", "price": 300000, "crawl_date": "2026-12-14", "is_active": True},
-        {"product_id": 4, "name": "only day 1", "price": 400000, "crawl_date": "2026-12-14", "is_active": True},
+        {"product_id": 2, "seller_id": "s1", "name": "B", "price": 200000, "crawl_date": "2026-12-14", "is_active": True},
+        {"product_id": 3, "seller_id": "s1", "name": "C", "price": 300000, "crawl_date": "2026-12-14", "is_active": True},
+        {"product_id": 4, "seller_id": "s1", "name": "only day 1", "price": 400000, "crawl_date": "2026-12-14", "is_active": True},
+        {"product_id": 7, "name": "lost seller", "seller_id": "s1", "price": 90000, "crawl_date": "2026-12-14"},
+        {"product_id": 8, "name": "new seller", "seller_id": "unknown", "price": 90000, "crawl_date": "2026-12-14"},
     ]
     day2 = [
-        {"product_id": 1, "name": "A", "price": 60000, "original_price": 120000, "crawl_date": "2026-12-15",
+        {"product_id": 1, "seller_id": "s1", "name": "A", "price": 60000, "original_price": 120000, "crawl_date": "2026-12-15",
          "crawled_at": "2026-12-15T02:00:00+00:00", "brand_name": "X", "is_active": True},   # -40%
-        {"product_id": 2, "name": "B", "price": 200000, "crawl_date": "2026-12-15", "is_active": True},  # same
-        {"product_id": 3, "name": "C", "price": 330000, "crawl_date": "2026-12-15", "is_active": True},  # +10%
-        {"product_id": 5, "name": "only day 2", "price": 500000, "crawl_date": "2026-12-15", "is_active": True},
+        {"product_id": 2, "seller_id": "s1", "name": "B", "price": 200000, "crawl_date": "2026-12-15", "is_active": True},  # same
+        {"product_id": 3, "seller_id": "s1", "name": "C", "price": 330000, "crawl_date": "2026-12-15", "is_active": True},  # +10%
+        {"product_id": 5, "seller_id": "s1", "name": "only day 2", "price": 500000, "crawl_date": "2026-12-15", "is_active": True},
         {"id": 6, "is_active": False},
+        # lost its seller, and got one back: Tiki's price without a seller is not a real offer
+        {"product_id": 7, "name": "lost seller", "seller_id": "unknown", "price": 10000, "crawl_date": "2026-12-15"},
+        {"product_id": 8, "name": "new seller", "seller_id": "s1", "price": 10000, "crawl_date": "2026-12-15"},
     ]
     _write_products(raw_dir / "products" / "products_20261214.jsonl", day1)
     _write_products(raw_dir / "products" / "products_20261215.jsonl", day2)
@@ -228,7 +233,7 @@ def test_price_changes_come_only_from_products_seen_on_both_days(tmp_path):
     _two_crawl_days(raw)
     stats = detect(raw_dir=raw, events_dir=raw / "price_events", published_dir=raw / "published")
 
-    assert stats["products_on_both_days"] == 3
+    assert stats["products_on_both_days"] == 5 and stats["products_compared"] == 3
     assert stats["events"] == 2 and stats["price_drops"] == 1 and stats["drops_of_30pct_or_more"] == 1
     events = [json.loads(line) for line in
               (raw / "price_events" / "changes_20261214_20261215.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -277,3 +282,13 @@ def test_price_changes_need_two_crawl_days_and_a_reachable_broker(tmp_path):
         detect(raw_dir=raw, events_dir=raw / "e", published_dir=raw / "p",
                publish_kafka=True, bootstrap_servers="127.0.0.1:1")
     assert not (raw / "p").exists()  # nothing is marked as published when delivery failed
+
+
+def test_reviews_are_requested_newest_first(monkeypatch):
+    """With a cap per product, helpfulness order would return the same old reviews every day."""
+    from data_collection import crawl_reviews
+
+    urls = []
+    monkeypatch.setattr(crawl_reviews, "fetch_json", lambda url, **kw: urls.append(url) or {"data": []})
+    crawl_reviews.fetch_product_reviews(1, page=2)
+    assert "sort=id%7Cdesc" in urls[0] and "page=2" in urls[0]
