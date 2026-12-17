@@ -7,11 +7,11 @@
 
 | | |
 |:---|:---|
-| Cập nhật lần cuối | 2026-12-16 |
-| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 còn chờ đủ 7 ngày tự chạy (ba container đang chạy, hai DAG đang bật) |
-| Dữ liệu đang có | 3 ngày crawl (16/11, 15/12, 16/12): 2.241 sản phẩm, 6.413 snapshot giá, 8.753 review |
-| Lần chạy pipeline gần nhất | 2026-12-16, trong Airflow: crawl thật 21 phút, ETL 12/12 task trong 8 phút 49 giây |
-| Việc kế tiếp | Xem lượt 09:00 ngày 17/12 có tự chạy không |
+| Cập nhật lần cuối | 2026-12-17 |
+| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: đạt 1/7 (17/12, chạy bù trong ngày) |
+| Dữ liệu đang có | 4 ngày crawl (16/11, 15/12, 16/12, 17/12): 2.259 sản phẩm, 8.672 snapshot giá, 8.975 review |
+| Lần chạy pipeline gần nhất | 2026-12-17, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 8 phút 24 giây |
+| Việc kế tiếp | Xem lượt ngày 18/12 (ngày 2/7) |
 
 ## Cách viết một mục
 
@@ -342,3 +342,18 @@ Khi mất người bán, Tiki vẫn hiện một mức giá, thường khác gi�
 **Còn lại / phát sinh**
 - Con số 268 và 82 ở các mục trước là theo quy tắc cũ.
 - Topic Kafka vẫn giữ các sự kiện cũ. Checkpoint đã đi qua chúng; nếu xóa checkpoint và đọc lại từ đầu thì 8 cảnh báo sai sẽ quay lại.
+
+## 2026-12-17 · Giai đoạn 3 · Ngày tự chạy thứ nhất
+
+**Đã làm**
+- Kiểm tra lượt crawl theo lịch và ETL của ngày 17/12, đối chiếu dữ liệu trong PostgreSQL.
+
+**Kết quả**
+- Không có thao tác tay nào vào container hay DAG. Các container lên khoảng 11:21, Airflow chạy bù lượt 09:00 lúc 11:22, xong toàn bộ lúc 11:51.
+- Crawl: 2.354 request, 0 lỗi, 0 bị chặn; 2.259 sản phẩm, 222 review mới.
+- ETL: 12/12 task, cổng chất lượng đạt. DWH: 8.672 snapshot, 2.534 dòng `dim_product` (2.259 hiện hành), 8.975 review.
+- Giá 16/12 → 17/12: 117 thay đổi trên 2.050 sản phẩm so được, 114 tăng và 3 giảm, 0 cảnh báo mới. Các lần tăng dồn theo từng cửa hàng và trước đó đều đang giảm giá, khớp với việc cửa hàng kết thúc khuyến mãi.
+
+**Còn lại / phát sinh**
+- Lượt chạy trễ hơn 2 giờ vì lúc 09:00 container chưa chạy (máy ngủ hoặc Docker chưa mở, chưa xác định). Tính là ngày 1/7 vì dữ liệu vẫn đúng ngày và không cần can thiệp.
+- Doanh thu ước tính tăng 13,87 tỷ lên 111,02 tỷ, trong đó 13,36 tỷ do 18 sản phẩm mới vào danh sách. Sản phẩm đã vào danh sách thì được theo dõi tiếp, nên tổng này chỉ có xu hướng phình ra; chưa có chỉ số so sánh trên cùng một nhóm sản phẩm.

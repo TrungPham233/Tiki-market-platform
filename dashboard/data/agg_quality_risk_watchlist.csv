@@ -20,7 +20,7 @@ product_id,name,brand_name,price,rating_average,review_count
 44174886,Adaptor – Ballast - biến áp chuyển nguồn đèn cực tím UV - 4 chấu – Hàng chính hãng,SMY,250000.0,3.8,6
 189475890,"Quạt Tích Điện Gấp Gọn - Quạt Mini Để Bàn Xoay 180 Độ, 3 Tốc Độ Gió, Cổng Sạc USB Có Thể Điều Chỉnh Độ Cao Siêu Tiện Lợi - HÀNG CHÍNH HÃNG MINIIN",MINIIN,149000.0,3.8,24
 248703712,"Máy pha cà phê mini Bear, máy pha cafe mini tự động dung tích 600ml, Anh Lam Store - Hàng chính hãng",Bear,550000.0,3.8,5
-275242477,"Máy Xay Sinh Tố, Máy Xay Đa Năng Nhật Bản 4 Lưỡi Công Suất 350W Dung Tích 750ml",PEAFLO,168000.0,3.8,9
+275242477,"Máy Xay Sinh Tố, Máy Xay Đa Năng Nhật Bản 4 Lưỡi Công Suất 350W Dung Tích 750ml",PEAFLO,175000.0,3.8,9
 276319339,"Máy tạo bọt cafe, sữa, đánh trứng mini cầm tay MFB1501D kích thước nhỏ gọn, tiện dụng - Hàng Nhập Khẩu",CAVARA,190000.0,3.8,5
 53228466,"Tông đơ cắt tóc KEMEI-1997 pin sạc lithium 2000mAh cao cấp chuyên nghiệp toàn thân là chất liệu hợp kim nhôm cao cấp, có thể cắm điện sử dụng trực tiếp, chuyên dùng cắt tóc, fade tóc, chấn viền thích hợp sử dụng cho salon và cả gia đình",Kemei,699000.0,3.9,27
 275552221,"Quạt kẹp thắt lưng OVIE WF2 Yoobao tích điện 10000mAh kiêm Sạc Dự Phòng Đeo Thắt Lưng, Đeo Cổ có đèn hiển thị pin - Hàng chính hãng",Yoobao,479000.0,3.9,8
@@ -49,7 +49,7 @@ product_id,name,brand_name,price,rating_average,review_count
 47197271,Máy cạo râu khô kemei 2024,Kemei,225000.0,4.2,223
 54036421,Lọc nước đầu nguồn – lọc nước sinh hoạt có đồng hồ áp – Hàng chính hãng,SMY,120000.0,4.2,17
 77657057,"Van bình áp - van khóa bình chứa nước máy lọc nước, van dùng trong bộ lọc nước, máy lọc nước (Hàng chính hãng)",SMY,21000.0,4.2,5
-89066183,"Máy xanh sinh tố Lock&Lock High Speed Blender EJM376BLK, 220-240V, 50/60Hz, 600W (Đen) - Hàng chính hãng",Lock&Lock,690000.0,4.2,5
+89066183,"Máy xanh sinh tố Lock&Lock High Speed Blender EJM376BLK, 220-240V, 50/60Hz, 600W (Đen) - Hàng chính hãng",Lock&Lock,719000.0,4.2,5
 130159955,"Quạt Điều Hòa Mini Để Bàn, Quạt Hơi Nước Làm Mát Mùa Hè- Tiện Lợi - Hàng Chính Hãng MINIIN",MINIIN,190000.0,4.2,10
 133815741,"Nồi Lẩu Điện Đa Năng Mini Ca Nấu Mì, Cơm Đa Năng 2 Tầng Cao Cấp Núm Xoay 2 Nấc Nhiệt Kèm Giá Hấp 1,8L Chính Hãng MINIIN",MINIIN,169000.0,4.2,29
 162540539,"Bộ 3 Lõi lọc nước số 1,2,3 hàng chính hãng Karofi",Karofi,150000.0,4.2,21
@@ -75,9 +75,9 @@ product_id,name,brand_name,price,rating_average,review_count
 115243711,COMBO 3 LÕI LỌC NƯỚC SỐ 1-2-3 (PP - CTO - PP) - HÀNG CHÍNH HÃNG ĐẠI VIỆT,Đại Việt,120000.0,4.3,35
 118137722,Bàn ủi hơi nước cầm tay Lock&Lock ENI223WHT 1600W - Hàng chính hãng,Lock&Lock,1008040.0,4.3,500
 171953442,Bàn Ủi Du Lịch Mini Gấp Gọn - Máy Là Hơi Nước Nhỏ Gọn Cực Tiện Lợi - HÀNG LOẠI 1 - Chính Hãng MINIIN,MINIIN,169000.0,4.3,19
-184218544,"Máy Xay Sinh Tố Cầm Tay 2 Lưỡi - Máy xay hoa quả, cháo đa năng cho bé tiện dụng nhỏ gọn",PEAFLO,179000.0,4.3,7
+184218544,"Máy Xay Sinh Tố Cầm Tay 2 Lưỡi - Máy xay hoa quả, cháo đa năng cho bé tiện dụng nhỏ gọn",PEAFLO,185000.0,4.3,7
 242190957,"Máy hút bụi giường nệm không dây VinBuy cầm tay hiện đại diệt khuẩn đa tầng, đèn UV, lực hút mạnh 18000PA - Hàng chính hãng",VinBuy,600000.0,4.3,33
 242696681,"Quạt đeo cổ F41 không cánh cầm tay, sử dụng không dây 3 cấp độ tiện lợi, co giãn silicone linh hoạt, giảm ồn, hàng chính hãng",HIGH TECH GATE,385000.0,4.3,7
-273582203,Bếp Nướng Điện DAMAS Electric Grill DK 7558 - Công suất 1500W mạnh mẽ - Thiết kế rãnh thoát dầu mỡ tiện dụng - Lớp phủ chống dính Greblon từ Đức - Hàng chính hãng,Damas,383000.0,4.3,12
+273582203,Bếp Nướng Điện DAMAS Electric Grill DK 7558 - Công suất 1500W mạnh mẽ - Thiết kế rãnh thoát dầu mỡ tiện dụng - Lớp phủ chống dính Greblon từ Đức - Hàng chính hãng,Damas,399000.0,4.3,12
 275376744,"Bếp từ đơn cảm ứng TẶNG KÈM NỒI có chức năng hẹn giờ, cài đặt thời gian nấu, truyền nhiệt tốt, tiết kiệm điện - Hàng Chính Hãng",Anh Lam Store,550000.0,4.3,9
 278680988,Máy xay sinh tố cầm tay Elmich BLE9213 - Hàng chính hãng,Elmich,580000.0,4.3,8
