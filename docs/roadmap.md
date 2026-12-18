@@ -99,7 +99,7 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 - [x] Thêm bước nạp DWH và bước làm mới file nguồn dashboard vào DAG ETL.
 - [x] Báo lỗi DAG qua Telegram (`dags/alerting.py`), có test bằng lời gọi giả.
 - [x] Điền `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` vào `.env` và thử một tin thật (2026-12-15: Telegram trả HTTP 200).
-- [ ] Theo dõi 7 ngày tự chạy liên tiếp: **1/7**. 17/12 đạt (tự chạy bù lúc 11:22, không can thiệp). Ngày 16/12 không tính vì container được bật bằng tay.
+- [ ] Theo dõi 7 ngày tự chạy liên tiếp: **2/7**. 17/12 và 18/12 đạt (tự chạy bù trong ngày, không can thiệp). Ngày 16/12 không tính vì container được bật bằng tay.
 - [x] Thử cố tình làm hỏng dữ liệu trong Airflow (2026-12-16, DAG `tiki_quality_gate_drill`): cổng chặn vì 5 khóa trùng và 5 điểm ngoài khoảng, Gold không chạy, lakehouse thật không đổi, đã gửi cảnh báo Telegram.
 - [x] PostgreSQL và Kafka tự khởi động cùng Docker (`restart: unless-stopped`, 2026-12-16).
 - [ ] Power BI đọc trực tiếp từ PostgreSQL (chưa làm: không kiểm được nếu không mở Power BI Desktop; tạm thời DAG tự làm mới file Excel/CSV mỗi ngày).
