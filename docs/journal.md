@@ -7,11 +7,11 @@
 
 | | |
 |:---|:---|
-| Cập nhật lần cuối | 2026-12-18 |
-| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: đạt 2/7 (17/12 và 18/12, đều chạy bù trong ngày) |
-| Dữ liệu đang có | 5 ngày crawl (16/11, 15/12 đến 18/12): 2.280 sản phẩm, 10.952 snapshot giá, 9.169 review |
-| Lần chạy pipeline gần nhất | 2026-12-18, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 8 phút 53 giây |
-| Việc kế tiếp | Xem lượt ngày 19/12 (ngày 3/7) |
+| Cập nhật lần cuối | 2026-12-19 |
+| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: đạt 3/7 (17/12 đến 19/12, đều chạy bù trong ngày) |
+| Dữ liệu đang có | 6 ngày crawl (16/11, 15/12 đến 19/12): 2.282 sản phẩm, 13.234 snapshot giá, 9.224 review |
+| Lần chạy pipeline gần nhất | 2026-12-19, Airflow tự chạy: crawl 19 phút, ETL 12/12 task trong 8 phút 34 giây |
+| Việc kế tiếp | Xem lượt ngày 20/12 (ngày 4/7) |
 
 ## Cách viết một mục
 
@@ -372,3 +372,18 @@ Khi mất người bán, Tiki vẫn hiện một mức giá, thường khác gi�
 **Còn lại / phát sinh**
 - Lượt chạy trễ hơn 8 giờ so với 09:00, vì máy hoặc Docker mở muộn. Giờ crawl lệch nhau giữa các ngày (14:51, 11:22, 17:19), nên "thay đổi trong một ngày" thực ra là trong 21 đến 30 giờ.
 - Doanh thu ước tính tăng 5,51 tỷ lên 116,53 tỷ: 1,85 tỷ từ 21 sản phẩm mới; 2,44 tỷ từ 2.224 sản phẩm giữ nguyên người bán mà tổng số đã bán chỉ tăng 31. Lý do: chỉ số này là giá hiện tại nhân số đã bán từ trước tới nay, nên tăng giá làm nó tăng dù không bán thêm.
+
+## 2026-12-19 · Giai đoạn 3 · Ngày tự chạy thứ ba
+
+**Đã làm**
+- Kiểm tra lượt crawl theo lịch và ETL của ngày 19/12, đối chiếu dữ liệu trong PostgreSQL.
+- Đặt `credential.https://github.com.username=TrungPham233` cho repo (git config cục bộ), để push không hỏi chọn tài khoản. Từ hôm nay, lượt crawl hằng ngày thành công thì tự commit và push, theo yêu cầu của người dùng.
+
+**Kết quả**
+- Không có thao tác tay nào vào container hay DAG. Các container lên khoảng 17:32, Airflow chạy bù ngay, xong toàn bộ lúc 18:00.
+- Crawl: 2.359 request, 0 lỗi, 0 bị chặn; 2.282 sản phẩm, 55 review mới.
+- ETL: 12/12 task. DWH: 13.234 snapshot, 2.601 dòng `dim_product` (2.282 hiện hành), 9.224 review.
+- Giá 18/12 → 19/12: 19 thay đổi trên 2.111 sản phẩm so được (14 giảm), 5 cảnh báo mới giảm 36% đến 49%, đều do Tiki Trading bán. DWH có 16 cảnh báo.
+
+**Còn lại / phát sinh**
+- Doanh thu ước tính giảm 2,29 tỷ còn 114,24 tỷ: 5 sản phẩm mất người bán làm mất 1,52 tỷ; 2.274 sản phẩm giữ nguyên người bán giảm 0,94 tỷ dù bán thêm 389 đơn vị, do giá giảm.
