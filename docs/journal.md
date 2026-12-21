@@ -7,11 +7,11 @@
 
 | | |
 |:---|:---|
-| Cập nhật lần cuối | 2026-12-19 |
-| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: đạt 3/7 (17/12 đến 19/12, đều chạy bù trong ngày) |
-| Dữ liệu đang có | 6 ngày crawl (16/11, 15/12 đến 19/12): 2.282 sản phẩm, 13.234 snapshot giá, 9.224 review |
-| Lần chạy pipeline gần nhất | 2026-12-19, Airflow tự chạy: crawl 19 phút, ETL 12/12 task trong 8 phút 34 giây |
-| Việc kế tiếp | Xem lượt ngày 20/12 (ngày 4/7) |
+| Cập nhật lần cuối | 2026-12-21 |
+| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: 4/7 ngày chạy (17, 18, 19, 21/12), không liên tiếp vì thiếu ngày 20/12 |
+| Dữ liệu đang có | 7 ngày crawl (16/11, 15/12 đến 19/12, 21/12; thiếu 20/12): 2.286 sản phẩm, 15.520 snapshot giá, 9.255 review |
+| Lần chạy pipeline gần nhất | 2026-12-21, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 8 phút 50 giây |
+| Việc kế tiếp | Xem lượt ngày 22/12 (ngày chạy thứ 5) |
 
 ## Cách viết một mục
 
@@ -387,3 +387,19 @@ Khi mất người bán, Tiki vẫn hiện một mức giá, thường khác gi�
 
 **Còn lại / phát sinh**
 - Doanh thu ước tính giảm 2,29 tỷ còn 114,24 tỷ: 5 sản phẩm mất người bán làm mất 1,52 tỷ; 2.274 sản phẩm giữ nguyên người bán giảm 0,94 tỷ dù bán thêm 389 đơn vị, do giá giảm.
+
+## 2026-12-21 · Giai đoạn 3 · Ngày chạy thứ tư, sau một ngày hở
+
+**Đã làm**
+- Kiểm tra lượt crawl theo lịch và ETL của ngày 21/12, đối chiếu dữ liệu trong PostgreSQL.
+
+**Kết quả**
+- Không có thao tác tay nào vào container hay DAG. Các container lên khoảng 11:40, Airflow chạy bù ngay, xong toàn bộ lúc 12:10.
+- Crawl: 2.362 request, 0 lỗi, 0 bị chặn; 2.286 sản phẩm, 31 review mới.
+- ETL: 12/12 task. DWH: 15.520 snapshot, 2.619 dòng `dim_product` (2.286 hiện hành), 9.255 review.
+- Giá 19/12 → 21/12 (hai ngày): 29 thay đổi trên 2.104 sản phẩm so được (6 giảm), 1 cảnh báo mới: máy xay thịt BlueStone CHB-5151 giảm 53,3% (Tiki Trading). DWH có 17 cảnh báo.
+
+**Còn lại / phát sinh**
+- **Thiếu ngày 20/12:** Docker Desktop không được mở trong ngày đó. Hệ thống không hỏng, nhưng giá của ngày này không lấy lại được. Airflow không tạo lại lượt đã lỡ (`catchup=False`), chỉ chạy lượt mới nhất.
+- Người dùng quyết định đếm tiếp: hôm nay là ngày chạy thứ 4. Tiêu chí "7 ngày liên tiếp" ban đầu vì thế không đạt theo nghĩa chặt; ghi là 7 ngày tự chạy có một ngày hở.
+- 2.269 sản phẩm giữ nguyên người bán chỉ tăng tổng cộng 4 đơn vị đã bán trong hai ngày (ngày 19/12 là 389). Chưa rõ vì sao số này dao động mạnh như vậy.
