@@ -7,11 +7,11 @@
 
 | | |
 |:---|:---|
-| Cập nhật lần cuối | 2026-12-21 |
-| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: 4/7 ngày chạy (17, 18, 19, 21/12), không liên tiếp vì thiếu ngày 20/12 |
-| Dữ liệu đang có | 7 ngày crawl (16/11, 15/12 đến 19/12, 21/12; thiếu 20/12): 2.286 sản phẩm, 15.520 snapshot giá, 9.255 review |
-| Lần chạy pipeline gần nhất | 2026-12-21, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 8 phút 50 giây |
-| Việc kế tiếp | Xem lượt ngày 22/12 (ngày chạy thứ 5) |
+| Cập nhật lần cuối | 2026-12-23 |
+| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: 5/7 ngày chạy (17, 18, 19, 21, 23/12), không liên tiếp vì thiếu ngày 20/12 và 22/12 |
+| Dữ liệu đang có | 8 ngày crawl (16/11, 15/12 đến 19/12, 21/12, 23/12; thiếu 20/12 và 22/12): 2.312 sản phẩm, 17.832 snapshot giá, 9.538 review |
+| Lần chạy pipeline gần nhất | 2026-12-23, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 8 phút 57 giây |
+| Việc kế tiếp | Xem lượt ngày 24/12 (ngày chạy thứ 6) |
 
 ## Cách viết một mục
 
@@ -403,3 +403,20 @@ Khi mất người bán, Tiki vẫn hiện một mức giá, thường khác gi�
 - **Thiếu ngày 20/12:** Docker Desktop không được mở trong ngày đó. Hệ thống không hỏng, nhưng giá của ngày này không lấy lại được. Airflow không tạo lại lượt đã lỡ (`catchup=False`), chỉ chạy lượt mới nhất.
 - Người dùng quyết định đếm tiếp: hôm nay là ngày chạy thứ 4. Tiêu chí "7 ngày liên tiếp" ban đầu vì thế không đạt theo nghĩa chặt; ghi là 7 ngày tự chạy có một ngày hở.
 - 2.269 sản phẩm giữ nguyên người bán chỉ tăng tổng cộng 4 đơn vị đã bán trong hai ngày (ngày 19/12 là 389). Chưa rõ vì sao số này dao động mạnh như vậy.
+
+## 2026-12-23 · Giai đoạn 3 · Ngày chạy thứ năm, sau ngày hở thứ hai
+
+**Đã làm**
+- Kiểm tra lượt crawl theo lịch và ETL của ngày 23/12, đối chiếu dữ liệu trong PostgreSQL.
+
+**Kết quả**
+- Không có thao tác tay nào vào container hay DAG. Các container lên khoảng 11:18, Airflow chạy bù ngay, xong toàn bộ lúc 11:48.
+- Crawl: 2.423 request, 0 lỗi, 0 bị chặn; 2.312 sản phẩm, 283 review mới.
+- ETL: 12/12 task. DWH: 17.832 snapshot, 2.752 dòng `dim_product` (2.312 hiện hành, không trùng), 9.538 review.
+- Giá 21/12 → 23/12 (hai ngày): 42 thay đổi trên 2.085 sản phẩm so được (27 giảm), 7 cảnh báo mới giảm 37% đến 52%, 6 trong số đó do Tiki Trading bán. DWH có 24 cảnh báo.
+- `dim_product` thêm 107 phiên bản cho sản phẩm đã có, nhiều hơn các ngày trước: 89 đổi giá niêm yết, 44 đổi người bán, 30 đổi ngành hàng phụ (một sản phẩm có thể đổi nhiều thứ).
+
+**Còn lại / phát sinh**
+- **Thiếu ngày 22/12:** không có lượt chạy nào trong ngày đó, giá của ngày này không lấy lại được. Đây là ngày hở thứ hai sau 20/12; tiếp tục đếm theo ngày chạy như người dùng đã quyết định.
+- Doanh thu ước tính tăng 13,21 tỷ lên 127,40 tỷ, chủ yếu không phải do bán thêm: 14 sản phẩm đổi người bán cộng 7,74 tỷ (số đã bán hiển thị nhảy 13.448), 26 sản phẩm mới cộng 7,44 tỷ, 24 sản phẩm mất người bán trừ 3,18 tỷ. 2.242 sản phẩm giữ nguyên người bán chỉ cộng 1,17 tỷ.
+- Số đã bán do Tiki hiển thị gắn với người bán hiện tại, nên đổi người bán làm nó nhảy bậc.
