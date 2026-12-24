@@ -242,7 +242,20 @@ def test_price_changes_come_only_from_products_seen_on_both_days(tmp_path):
     assert by_id[1]["old_price"] == 100000 and by_id[1]["new_price"] == 60000
     assert by_id[1]["price_change_pct"] == -40.0 and by_id[3]["price_change_pct"] == 10.0
     assert all(e["event_source"] == "snapshot_diff" and e["is_flash_sale"] is False for e in events)
+    assert not any(e["seller_changed"] for e in events)
     assert by_id[1]["previous_observed_at"].startswith("2026-12-14") and by_id[1]["observed_at"].startswith("2026-12-15")
+
+
+def test_price_change_event_tells_when_another_seller_took_over():
+    from data_collection.detect_price_changes import build_events
+
+    old = {"seller_id": 1, "seller_name": "Shop A", "price": 1000}
+    previous = {1: old, 2: old}
+    latest = {1: {"seller_id": 2, "seller_name": "Shop B", "price": 600},
+              2: {"seller_id": "1", "seller_name": "Shop A", "price": 600}}  # same ID, other type
+    events = {e["product_id"]: e for e in build_events(previous, latest, "2026-12-14", "2026-12-15")}
+    assert events[1]["seller_changed"] is True and events[1]["previous_seller_name"] == "Shop A"
+    assert events[2]["seller_changed"] is False
 
 
 def test_price_change_events_are_stable_and_match_the_kafka_schema(tmp_path):

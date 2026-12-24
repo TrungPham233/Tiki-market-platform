@@ -172,31 +172,37 @@ def test_structured_streaming_price_alerts(spark, tmp_path):
          "price_change_pct": -40.0, "is_flash_sale": False, "event_source": "snapshot_diff"},
         {**base, "event_id": "d", "product_id": 4, "old_price": 100.0, "new_price": 60.0,
          "price_change_pct": -40.0, "is_flash_sale": False, "event_source": "snapshot_diff"},
+        # another seller took over the page at a lower price
+        {**base, "event_id": "e", "product_id": 5, "old_price": 100.0, "new_price": 60.0,
+         "price_change_pct": -40.0, "is_flash_sale": False, "event_source": "snapshot_diff",
+         "seller_changed": True},
     ])
     gold, ckpt = (tmp_path / "gold").as_posix(), tmp_path / "ckpt"
 
     stats = run_price_alert_stream(spark, "files", "available-now", events_dir=events_dir,
                                    gold_path=gold, checkpoint_dir=ckpt)
-    assert stats["alerts"] == 3  # a, c, d (once)
+    assert stats["alerts"] == 4  # a, c, d (once), e
     alerts = {r["event_id"]: r for r in spark.read.format("delta").load(f"{gold}/price_alerts").collect()}
     assert alerts["a"]["event_source"] == "simulated"  # events without a source are not treated as real
     assert alerts["d"]["event_source"] == "snapshot_diff"
     assert alerts["a"]["alert_type"] == "STEEP_PRICE_DROP"
     assert alerts["c"]["alert_type"] == "FLASH_SALE_DETECTED"
+    assert alerts["d"]["alert_type"] == "STEEP_PRICE_DROP"
+    assert alerts["e"]["alert_type"] == "SELLER_CHANGE"
     assert alerts["a"]["latency_sec"] > 0
 
     # restart with the same checkpoint: nothing is reprocessed
     stats2 = run_price_alert_stream(spark, "files", "available-now", events_dir=events_dir,
                                     gold_path=gold, checkpoint_dir=ckpt)
-    assert stats2["alerts"] == 3
+    assert stats2["alerts"] == 4
 
     # the serving layer only gets alerts of real price changes
     import pandas as pd
     from spark.jobs.export_serving import export_real_alerts
     out = tmp_path / "serving" / "price_alerts.parquet"
-    assert export_real_alerts(spark, f"{gold}/price_alerts", out) == 1
+    assert export_real_alerts(spark, f"{gold}/price_alerts", out) == 2
     served = pd.read_parquet(out)
-    assert served["event_id"].tolist() == ["d"] and "event_source" not in served.columns
+    assert sorted(served["event_id"]) == ["d", "e"] and "event_source" not in served.columns
 
 
 def test_quality_gate_reads_delta_and_blocks_bad_data(spark, tmp_path):

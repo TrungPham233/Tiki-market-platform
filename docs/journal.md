@@ -11,7 +11,7 @@
 | Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: 6/7 ngày chạy (17, 18, 19, 21, 23, 24/12), không liên tiếp vì thiếu ngày 20/12 và 22/12 |
 | Dữ liệu đang có | 9 ngày crawl (16/11, 15/12 đến 19/12, 21/12, 23/12, 24/12; thiếu 20/12 và 22/12): 2.318 sản phẩm, 20.150 snapshot giá, 9.593 review |
 | Lần chạy pipeline gần nhất | 2026-12-24, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 9 phút 30 giây |
-| Việc kế tiếp | Xem lượt ngày 25/12 (ngày chạy thứ 7); quyết định cách xử lý cảnh báo khi sản phẩm đổi người bán |
+| Việc kế tiếp | Xem lượt ngày 25/12 (ngày chạy thứ 7) |
 
 ## Cách viết một mục
 
@@ -437,3 +437,24 @@ Khi mất người bán, Tiki vẫn hiện một mức giá, thường khác gi�
 **Còn lại / phát sinh**
 - **5/27 cảnh báo là so giá của hai người bán khác nhau** (2 của ngày 15/12, 3 của ngày 23/12). Ví dụ máy vắt cam Philips HR2738: AM MART 999.000 → Tiki Trading 610.000, hôm sau quay lại AM MART 999.000. Người mua đúng là thấy giá hạ, nhưng không cửa hàng nào giảm giá. Chưa sửa, cần quyết định nên bỏ hay gắn nhãn riêng.
 - Doanh thu ước tính giảm 4,67 tỷ còn 122,73 tỷ: 4 sản phẩm đổi người bán trừ 6,90 tỷ, riêng Philips HR2738 có số đã bán hiển thị từ 13.493 xuống 134.
+
+## 2026-12-24 · Giai đoạn 4 (bổ sung) · Nhãn riêng cho cảnh báo do đổi người bán
+
+**Đã làm**
+- Sự kiện giá có thêm `seller_changed` và `previous_seller_name` (so theo mã người bán).
+- Stream gắn `alert_type = SELLER_CHANGE` khi giá giảm từ 30% vì người bán khác tiếp quản trang sản phẩm; `STEEP_PRICE_DROP` giờ chỉ còn nghĩa là chính cửa hàng đó giảm giá.
+- `vw_price_changes` có thêm cột `seller_changed`.
+- Gắn nhãn lại 5 cảnh báo cũ và các file sự kiện, nạp lại PostgreSQL, SQLite, file dashboard. Bản sao lưu: `data/_backups/alerts_before_seller_label_20261224`.
+
+**Vì sao**
+Người mua đúng là thấy giá thấp hơn nên không bỏ cảnh báo, nhưng tính nó là khuyến mãi của cửa hàng thì sai. Người dùng chọn gắn nhãn riêng.
+
+**Kết quả**
+- 27 cảnh báo: 22 `STEEP_PRICE_DROP`, 5 `SELLER_CHANGE`, giống nhau ở PostgreSQL, SQLite và file dashboard.
+- 644 thay đổi giá trong view, 48 là do đổi người bán.
+- Toàn bộ test: 73 đạt.
+
+**Còn lại / phát sinh**
+- Đã chạy lại stream Kafka trong container với checkpoint cũ: không lỗi. Chưa có sự kiện mới nào mang nhãn đi qua Kafka; lượt ngày 25/12 sẽ là lần đầu.
+- Sự kiện cũ trong Kafka không có cờ này; nếu xóa checkpoint và đọc lại từ đầu thì 5 cảnh báo sẽ mang nhãn cũ.
+- Cột `alert_type` đã có trong mô hình Power BI nhưng chưa biểu đồ nào dùng; trang cảnh báo chưa hiện nhãn.

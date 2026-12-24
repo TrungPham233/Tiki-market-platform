@@ -1,27 +1,27 @@
 alert_id,alert_type,product_id,product_name,brand_name,seller_name,old_price,new_price,price_drop_pct,savings_amount,triggered_at
 alt_1035a8d67ac2,STEEP_PRICE_DROP,275073962,QUẠT MINI GẮN XE HƠI TIỆN DỤNG 8.5x5 CM CÓ ĐÈN LED TRANG TRÍ - Hàng chính hãng (GIAO MÀU NGẪU NHIÊN),Gro-Fa,Liên Minh 1974,139000.0,59000.0,57.55,80000.0,2026-12-15 06:58:36.589813
 alt_33816455e2e5,STEEP_PRICE_DROP,249043720,Máy vắt cam Sharp 1.5 lít EJ-J415-WH - Hàng chính hãng,Sharp,Long Hưng Official Store,599000.0,399000.0,33.39,200000.0,2026-12-15 06:58:36.589813
-alt_9cb6e2bb966e,STEEP_PRICE_DROP,276116151,"Máy xay sinh tố Lock&Lock 600ml Personal Blender màu xanh mint EJM436MIT - Hàng chính hãng, thao tác 1 chạm, lưỡi xay bén - JoyMall",Lock&Lock,Điện Máy Vymart,1014000.0,649000.0,36.0,365000.0,2026-12-15 06:58:36.589813
+alt_9cb6e2bb966e,SELLER_CHANGE,276116151,"Máy xay sinh tố Lock&Lock 600ml Personal Blender màu xanh mint EJM436MIT - Hàng chính hãng, thao tác 1 chạm, lưỡi xay bén - JoyMall",Lock&Lock,Điện Máy Vymart,1014000.0,649000.0,36.0,365000.0,2026-12-15 06:58:36.589813
 alt_c2a87d42ff30,STEEP_PRICE_DROP,248911023,Máy vắt cam Sharp 0.85 lít EJ-J408-WH - Hàng chính hãng,Sharp,Long Hưng Official Store,599000.0,399000.0,33.39,200000.0,2026-12-15 06:58:36.589813
-alt_ce9e63f00ee7,STEEP_PRICE_DROP,1953341,Máy Sấy Tóc Sunhouse SHD2306 - Đen,Sunhouse,Tiki Trading,359000.0,176000.0,50.97,183000.0,2026-12-15 06:58:36.589813
+alt_ce9e63f00ee7,SELLER_CHANGE,1953341,Máy Sấy Tóc Sunhouse SHD2306 - Đen,Sunhouse,Tiki Trading,359000.0,176000.0,50.97,183000.0,2026-12-15 06:58:36.589813
 alt_034c3ab8d74c,STEEP_PRICE_DROP,71685836,Lõi lọc số 1 Karfofi - Lõi SMAX DUO 1 - VI LỌC - hàng chính hãng Karofi,Karofi,GIA DỤNG VIỆT,100000.0,30000.0,70.0,70000.0,2026-12-16 08:19:28.447830
 alt_2d3c79893840,STEEP_PRICE_DROP,15227049,LÕI SỐ 2 – OCB KAROFI CHÍNH HÃNG,Karofi,GIA DỤNG VIỆT,72000.0,40000.0,44.44,32000.0,2026-12-16 08:19:28.447830
 alt_59b1f59414c2,STEEP_PRICE_DROP,194489062,LÕI LỌC KAROFI SỐ 2 - SMAX DUO 2 - ACTIVATED CARBON - Hàng Chính Hãng,Karofi,GIA DỤNG VIỆT,70000.0,40000.0,42.86,30000.0,2026-12-16 08:19:28.447830
 alt_d8252c94ffc6,STEEP_PRICE_DROP,23396822,Lõi Lọc Số 2 Cation Chính Hãng Karofi - Dành cho nước giếng khoan,Karofi,GIA DỤNG VIỆT,150000.0,60000.0,60.0,90000.0,2026-12-16 08:19:28.447830
 alt_db3c01c31d7f,STEEP_PRICE_DROP,150977063,Lõi lọc nước số 2 Karofi Smax Duo Activated Carbon - Hàng chính hãng,Karofi,GIA DỤNG VIỆT,90000.0,40000.0,55.56,50000.0,2026-12-16 08:19:28.447830
 alt_f498944e25bd,STEEP_PRICE_DROP,274828913,Lõi Lọc Thô Số 2 Karofi Smax Pro V 2 - Hàng Chính Hãng,Karofi,GIA DỤNG VIỆT,150000.0,100000.0,33.33,50000.0,2026-12-16 08:19:28.447830
-alt_2b236f7423fe,STEEP_PRICE_DROP,262733056,Máy Sấy Tóc Lock&Lock ENA136 2000-2200W - Hàng chính hãng,LocknLock,JoyMall LocknLock Chính Hãng,844480.0,535340.0,36.61,309140.0,2026-12-23 04:45:57.922241
-alt_4facbaa6181c,STEEP_PRICE_DROP,279449962,[Hàng chính hãng] Máy vắt cam Sunhouse SHD5510,Sunhouse,Tiki Trading,350000.0,189000.0,46.0,161000.0,2026-12-23 04:45:57.922241
-alt_68c539a3afa0,STEEP_PRICE_DROP,394854,Máy Vắt Cam Philips HR2738/00 25W - Hàng chính hãng,Philips,Tiki Trading,999000.0,610000.0,38.94,389000.0,2026-12-23 04:45:57.922241
-alt_6cb017e1c3c2,STEEP_PRICE_DROP,278850217,Máy xay cầm tay Bear SB-MX04K - Hàng Chính Hãng,Bear,Tiki Trading,950000.0,525000.0,44.74,425000.0,2026-12-23 04:45:57.922241
-alt_6d81005596ab,STEEP_PRICE_DROP,279669017,[Hàng chính hãng] Máy xay sinh tố công nghiệp Sunhouse SHD5381,Sunhouse,Tiki Trading,1990000.0,1015000.0,48.99,975000.0,2026-12-23 04:45:57.922241
-alt_6f540a8a0df7,STEEP_PRICE_DROP,279450087,[Hàng chính hãng] Máy xay thịt Sunhouse SHD5405,Sunhouse,Tiki Trading,720000.0,343000.0,52.36,377000.0,2026-12-23 04:45:57.922241
-alt_85c7a4d8ac38,STEEP_PRICE_DROP,263079168,Bàn Ủi Hơi Nước Philips DST5040/80 (2600W) - Hàng Chính Hãng,Philips,Tiki Trading,2450000.0,1429000.0,41.67,1021000.0,2026-12-23 04:45:57.922241
 alt_07a1da4495e5,STEEP_PRICE_DROP,279447204,Bàn là hơi cầm tay Sunhouse SHD2174 - Hàng chính hãng,Sunhouse,Tiki Trading,700000.0,357000.0,49.0,343000.0,2026-12-19 10:58:28.663209
 alt_2b0713ccb67e,STEEP_PRICE_DROP,277030065,Nồi cơm điện Kangaroo 1 lít KGRC10M1BE - Hàng chính hãng,Kangaroo,Tiki Trading,790000.0,406000.0,48.61,384000.0,2026-12-19 10:58:28.663209
 alt_36e159a17434,STEEP_PRICE_DROP,279669017,[Hàng chính hãng] Máy xay sinh tố công nghiệp Sunhouse SHD5381,Sunhouse,Tiki Trading,1990000.0,1015000.0,48.99,975000.0,2026-12-19 10:58:28.663209
 alt_bb18047af4e4,STEEP_PRICE_DROP,278764661,"Máy duỗi tóc không dây, tấm phủ nhiệt ceramic LocknLock 15W - Màu tím - ENA224PUP - Hàng chính hãng",LocknLock,Tiki Trading,1333000.0,773140.0,42.0,559860.0,2026-12-19 10:58:28.663209
 alt_e3994ded231c,STEEP_PRICE_DROP,278141834,"Bếp từ đơn Sunhouse SHD6154 - Công suất 2000W - 8 chế độ nấu - 10 mức nhiệt - Chế độ hẹn giờ - Bảo hành 12 tháng, Tặng kèm nồi lẩu - Hàng chính hãng",Sunhouse,Tiki Trading,926000.0,592000.0,36.07,334000.0,2026-12-19 10:58:28.663209
+alt_2b236f7423fe,SELLER_CHANGE,262733056,Máy Sấy Tóc Lock&Lock ENA136 2000-2200W - Hàng chính hãng,LocknLock,JoyMall LocknLock Chính Hãng,844480.0,535340.0,36.61,309140.0,2026-12-23 04:45:57.922241
+alt_4facbaa6181c,STEEP_PRICE_DROP,279449962,[Hàng chính hãng] Máy vắt cam Sunhouse SHD5510,Sunhouse,Tiki Trading,350000.0,189000.0,46.0,161000.0,2026-12-23 04:45:57.922241
+alt_68c539a3afa0,SELLER_CHANGE,394854,Máy Vắt Cam Philips HR2738/00 25W - Hàng chính hãng,Philips,Tiki Trading,999000.0,610000.0,38.94,389000.0,2026-12-23 04:45:57.922241
+alt_6cb017e1c3c2,STEEP_PRICE_DROP,278850217,Máy xay cầm tay Bear SB-MX04K - Hàng Chính Hãng,Bear,Tiki Trading,950000.0,525000.0,44.74,425000.0,2026-12-23 04:45:57.922241
+alt_6d81005596ab,STEEP_PRICE_DROP,279669017,[Hàng chính hãng] Máy xay sinh tố công nghiệp Sunhouse SHD5381,Sunhouse,Tiki Trading,1990000.0,1015000.0,48.99,975000.0,2026-12-23 04:45:57.922241
+alt_6f540a8a0df7,STEEP_PRICE_DROP,279450087,[Hàng chính hãng] Máy xay thịt Sunhouse SHD5405,Sunhouse,Tiki Trading,720000.0,343000.0,52.36,377000.0,2026-12-23 04:45:57.922241
+alt_85c7a4d8ac38,SELLER_CHANGE,263079168,Bàn Ủi Hơi Nước Philips DST5040/80 (2600W) - Hàng Chính Hãng,Philips,Tiki Trading,2450000.0,1429000.0,41.67,1021000.0,2026-12-23 04:45:57.922241
 alt_7a84df7863f6,STEEP_PRICE_DROP,277809787,Nồi cơm điện cao cấp Elmich 1.8L RCE-9132 - Hàng chính hãng,Elmich,Tiki Trading,1088000.0,726000.0,33.27,362000.0,2026-12-24 13:08:41.756421
 alt_cd6427d41e8a,STEEP_PRICE_DROP,278755962,Ấm siêu tốc Elmich KEE9141WG - Hàng chính hãng,Elmich,Tiki Trading,899000.0,560000.0,37.71,339000.0,2026-12-24 13:08:41.756421
 alt_d7758d2e1de4,STEEP_PRICE_DROP,278720408,"Nồi cơm điện Elmich 1.8L RCE9250, Công nghệ ủ nhiệt 3D - Hàng chính hãng",Elmich,Tiki Trading,1368000.0,821000.0,39.99,547000.0,2026-12-24 13:08:41.756421

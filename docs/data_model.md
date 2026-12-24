@@ -114,7 +114,7 @@ Also holds `event_source`: `snapshot_diff` for real price changes (difference be
 `simulated` for load-test events. Only `snapshot_diff` rows are exported to the serving layer, the DWH table
 `alerts` and the dashboard.
 
-`alert_id` (hash of `event_id`), `event_id`, `alert_type` (`FLASH_SALE_DETECTED` / `STEEP_PRICE_DROP`),
+`alert_id` (hash of `event_id`), `event_id`, `alert_type` (`FLASH_SALE_DETECTED` / `STEEP_PRICE_DROP` / `SELLER_CHANGE`: the drop comes from another seller taking over the page),
 `product_id`, `product_name`, `brand_name`, `seller_name`, `old_price`, `new_price`, `price_drop_pct`,
 `savings_amount`, `event_ts`, `triggered_at`, `latency_sec`, `stream_batch_id`.
 
@@ -187,7 +187,7 @@ the SQL views and the Power BI measures, and each has a test.
   `dwh.` / `analytics.` on PostgreSQL and `dwh_` / `analytics_` on SQLite). Views: `vw_latest_snapshot`,
   `vw_market_overview`, `vw_brand_market_share`, `vw_discount_saturation`, `vw_quality_risk_watchlist`,
   `vw_assortment_matrix`, `vw_voice_of_customer`, `vw_live_price_alerts`, `vw_price_changes`
-  (skips crawl days on which the product has no seller).
+  (skips crawl days on which the product has no seller; `seller_changed` = 1 when the two prices belong to different sellers).
 - The load is a full rebuild in one transaction (drop views, recreate tables, load, recreate views),
   so it can be repeated and a failed load leaves the previous state in place.
 

@@ -139,6 +139,7 @@ ORDER BY triggered_at DESC;
 
 -- 8. Real price changes between consecutive crawl days of a product.
 --    Days without a seller are skipped: Tiki still shows a price, but nobody can buy at it.
+--    seller_changed = 1: another seller took over the page, so no shop changed its own price.
 CREATE VIEW {analytics}vw_price_changes AS
 SELECT
     d.product_id,
@@ -147,13 +148,16 @@ SELECT
     d.date_key,
     d.previous_price,
     d.price,
-    ROUND((d.price - d.previous_price) * 100.0 / NULLIF(d.previous_price, 0), 2) AS price_change_pct
+    ROUND((d.price - d.previous_price) * 100.0 / NULLIF(d.previous_price, 0), 2) AS price_change_pct,
+    CASE WHEN d.seller_id <> d.previous_seller_id THEN 1 ELSE 0 END AS seller_changed
 FROM (
     SELECT
         f.product_id,
         f.product_sk,
         f.date_key,
         f.price,
+        f.seller_id,
+        LAG(f.seller_id) OVER (PARTITION BY f.product_id ORDER BY f.date_key) AS previous_seller_id,
         LAG(f.price) OVER (PARTITION BY f.product_id ORDER BY f.date_key) AS previous_price,
         LAG(f.date_key) OVER (PARTITION BY f.product_id ORDER BY f.date_key) AS previous_date_key
     FROM {dwh}fact_product_snapshot f

@@ -28,6 +28,12 @@
     "seller_name": {
       "type": "string"
     },
+    "previous_seller_name": {
+      "type": "string"
+    },
+    "seller_changed": {
+      "type": "boolean"
+    },
     "old_price": {
       "type": "number",
       "minimum": 0

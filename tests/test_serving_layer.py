@@ -93,12 +93,13 @@ def test_views_use_latest_crawl_day_and_shared_rules(tmp_path):
 
 
 def test_price_change_view_skips_days_without_a_seller(tmp_path):
-    days = [(20261215, 100, "s1"), (20261216, 40, "unknown"), (20261217, 90, "s1")]
+    days = [(20261215, 100, "s1"), (20261216, 40, "unknown"), (20261217, 90, "s1"), (20261218, 45, "s2")]
     snap = pd.DataFrame([{**snapshot_row(1, d, price, 1), "seller_id": seller} for d, price, seller in days])
     frames = {
         "fact_product_snapshot": snap,
         "dim_brand": pd.DataFrame({"brand_id": ["b1"], "brand_name": ["Alpha"]}),
-        "dim_seller": pd.DataFrame({"seller_id": ["s1"], "seller_name": ["Shop"], "is_official_seller": [True]}),
+        "dim_seller": pd.DataFrame({"seller_id": ["s1", "s2"], "seller_name": ["Shop", "Other"],
+                                    "is_official_seller": [True, False]}),
         "dim_subcategory": pd.DataFrame({"subcategory_id": ["c1"], "subcategory_name": ["Nồi"]}),
         "dim_product": pd.DataFrame({"product_sk": ["1_v1"], "product_id": [1], "name": ["P1"]}),
         "fact_reviews": pd.DataFrame({
@@ -107,8 +108,9 @@ def test_price_change_view_skips_days_without_a_seller(tmp_path):
     }
     engine = create_engine(f"sqlite:///{tmp_path / 'dwh.db'}")
     run_dwh_sync(write_serving(tmp_path, frames), engine, "sqlite")
-    assert query(engine, "SELECT previous_date_key, date_key, price_change_pct "
-                         "FROM analytics_vw_price_changes") == [(20261215, 20261217, -10.0)]
+    assert query(engine, "SELECT previous_date_key, date_key, price_change_pct, seller_changed "
+                         "FROM analytics_vw_price_changes ORDER BY date_key") == [
+        (20261215, 20261217, -10.0, 0), (20261217, 20261218, -50.0, 1)]
 
 
 def test_sqlite_dwh_sync_on_versioned_sample(tmp_path):

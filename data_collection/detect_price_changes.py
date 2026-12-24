@@ -11,6 +11,9 @@ the one before it and emits one event per product whose selling price changed.
   again produces the same IDs and the stream's MERGE never creates a second alert.
 - Only products with a seller on both days are compared. When a product loses its seller,
   Tiki keeps showing a price, often a different one, but nobody can buy at it.
+- `seller_changed` is true when another seller took over the product page between the two
+  days. The buyer sees a new price, but no shop changed its own price, so the stream labels
+  such an alert SELLER_CHANGE instead of STEEP_PRICE_DROP.
 - `is_flash_sale` is always false: a flash sale cannot be told apart from an ordinary
   price cut with one observation per day. A drop of 30% or more still becomes an alert.
 - `event_timestamp` is the moment the change was detected, not the moment Tiki changed
@@ -103,6 +106,8 @@ def build_events(previous: Dict[int, dict], latest: Dict[int, dict],
             "product_name": new.get("name") or "",
             "brand_name": new.get("brand_name") or "Unknown",
             "seller_name": new.get("seller_name") or "Unknown",
+            "previous_seller_name": previous[pid].get("seller_name") or "Unknown",
+            "seller_changed": str(previous[pid]["seller_id"]) != str(new["seller_id"]),
             "old_price": old_price,
             "new_price": new_price,
             "original_price": new.get("original_price") or new_price,
@@ -156,12 +161,14 @@ def detect(raw_dir: Path = RAW_DATA_DIR, events_dir: Path = EVENTS_DIR, publishe
     events = build_events(previous, latest, previous_day, latest_day)
     drops = [e for e in events if e["price_change_pct"] < 0]
     steep = [e for e in drops if e["price_change_pct"] <= -30]
+    steep_seller_changed = sum(1 for e in steep if e["seller_changed"])
     on_both_days = len(previous.keys() & latest.keys())
     compared = len(comparable_products(previous, latest))
     stats = {
         "status": "ok", "previous_crawl_date": previous_day, "crawl_date": latest_day,
         "products_on_both_days": on_both_days, "products_compared": compared,
         "events": len(events), "price_drops": len(drops), "drops_of_30pct_or_more": len(steep),
+        "of_which_seller_changed": steep_seller_changed,
     }
     logger.info("%s -> %s: %d products on both days, %d with a seller on both, %d price changes (%d down, %d down by 30%% or more)",
                 previous_day, latest_day, on_both_days, compared, len(events), len(drops), len(steep))

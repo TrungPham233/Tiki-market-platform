@@ -29,7 +29,7 @@
 | Price-alert stream latency, Kafka source (event → alert written) | **p50 6.1 s / p95 19.9 s** (73/73 alerts, simulated load) | `python -m spark.streaming.measure_latency --source kafka` (2 s micro-batches; file source measured earlier: p50 2.3 s / p95 8.8 s) |
 | DWH load into PostgreSQL 15 (Docker) | **8 tables, 7 foreign keys, 9 views**; two consecutive loads, no error | `python -m data_warehouse.load_gold_to_postgres` (full rebuild in one transaction) |
 | Scheduled run in Airflow (Docker, custom image) | crawl DAG → ETL DAG → DWH load: **12 / 12 tasks**, ETL **7 min 35 s** | Airflow 2.8 LocalExecutor; run of 2026-12-15, see `docs/journal.md` |
-| Automated tests | **72 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
+| Automated tests | **73 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
 
 ---
 
@@ -153,7 +153,7 @@ The other test files cover crawler parsing, price-change detection (same event I
 - Price-change events are real but coarse: they are the difference between two crawl days, so the stream learns about a change at the next crawl, not when Tiki changes the price, and a flash sale cannot be told apart from an ordinary cut (`is_flash_sale` is always false). `latency_sec` measures detection → alert written. The simulator is still used for the latency benchmark; its alerts stay out of the serving layer.
 - The Kafka-source latency was measured once, on a laptop that was also building a Docker image at the time.
 - Nine crawl days so far (2026-11-16, 2026-12-15 to 2026-12-19, 2026-12-21, 2026-12-23, 2026-12-24). Airflow did the last six without manual help, as catch-up runs later in the day because the containers were not up at 09:00. 2026-12-20 and 2026-12-22 are missing, and a missed day cannot be crawled afterwards. Unattended operation therefore depends on the laptop and Docker being on (6 unattended runs, not consecutive).
-- A price drop can also mean that another seller took over the product page: 5 of the 27 alerts up to 2026-12-24 compare the prices of two different sellers.
+- A price drop can also mean that another seller took over the product page. Such alerts are labelled `SELLER_CHANGE` instead of `STEEP_PRICE_DROP` (5 of the 27 alerts up to 2026-12-24); events published to Kafka before 2026-12-24 do not carry the flag, so replaying the topic from the start would label them as plain drops.
 - Day-over-day revenue is not comparable: the estimate is the current price times the all-time units sold, so it grows when products are added to the list (19.2 of the 14.7 billion VND rise on 2026-12-16) and when prices go up without any sale (2.4 billion on 2026-12-18 with 31 more units sold).
 - Price changes are only counted for products with a seller on both days, because Tiki keeps showing a different price after a product loses its seller. A change that happens while a product has no seller is therefore missed by the events; `vw_price_changes` compares with the last day that had a seller.
 - `quantity_sold` (all-time, as shown by Tiki) is not monotonic: it fell for 104 products between the two days, almost all of them products whose seller or subcategory changed. Day-over-day sales cannot be derived from it yet.

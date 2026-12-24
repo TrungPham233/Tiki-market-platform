@@ -4,7 +4,9 @@ Real-time Price Alert Stream (Spark Structured Streaming + Delta Lake).
 Source  : Kafka topic `raw-price-events` (--source kafka) or a directory of JSONL
           files (--source files, useful without a broker / in CI).
 Logic   : an event becomes an alert when it is flagged as a flash sale or the price
-          drops by 30% or more.
+          drops by 30% or more. alert_type says which: FLASH_SALE_DETECTED,
+          SELLER_CHANGE (the drop comes from another seller taking over the product
+          page) or STEEP_PRICE_DROP (the same seller cut the price).
 Sink    : gold/price_alerts (Delta). Each micro-batch is MERGEd on alert_id inside
           foreachBatch, so replays after a failure never create duplicate alerts;
           progress is tracked in a checkpoint directory.
@@ -60,9 +62,16 @@ EVENT_SCHEMA = T.StructType([
     T.StructField("is_flash_sale", T.BooleanType()),
     T.StructField("event_timestamp", T.StringType()),
     T.StructField("event_source", T.StringType()),
+    T.StructField("seller_changed", T.BooleanType()),  # absent in older and simulated events
 ])
 
 REAL_EVENT_SOURCE = "snapshot_diff"
+
+
+def alert_type(is_flash_sale: bool, seller_changed: bool) -> str:
+    if is_flash_sale:
+        return "FLASH_SALE_DETECTED"
+    return "SELLER_CHANGE" if seller_changed else "STEEP_PRICE_DROP"
 
 
 def evaluate_price_event(event: Dict) -> Dict:
@@ -75,7 +84,7 @@ def evaluate_price_event(event: Dict) -> Dict:
     if is_flash or change_pct <= PRICE_DROP_THRESHOLD_PCT:
         return {
             "alert_id": f"alt_{uuid.uuid4().hex[:10]}",
-            "alert_type": "FLASH_SALE_DETECTED" if is_flash else "STEEP_PRICE_DROP",
+            "alert_type": alert_type(is_flash, event.get("seller_changed", False)),
             "product_id": event.get("product_id"),
             "product_name": event.get("product_name", ""),
             "brand_name": event.get("brand_name", "Unknown"),
@@ -98,6 +107,7 @@ def build_alerts(events: DataFrame) -> DataFrame:
             F.concat(F.lit("alt_"), F.substring(F.sha2("event_id", 256), 1, 12)).alias("alert_id"),
             "event_id",
             F.when(F.col("is_flash_sale"), "FLASH_SALE_DETECTED")
+             .when(F.col("seller_changed"), "SELLER_CHANGE")
              .otherwise("STEEP_PRICE_DROP").alias("alert_type"),
             "product_id",
             F.coalesce("product_name", F.lit("")).alias("product_name"),
