@@ -7,11 +7,11 @@
 
 | | |
 |:---|:---|
-| Cập nhật lần cuối | 2026-12-23 |
-| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: 5/7 ngày chạy (17, 18, 19, 21, 23/12), không liên tiếp vì thiếu ngày 20/12 và 22/12 |
-| Dữ liệu đang có | 8 ngày crawl (16/11, 15/12 đến 19/12, 21/12, 23/12; thiếu 20/12 và 22/12): 2.312 sản phẩm, 17.832 snapshot giá, 9.538 review |
-| Lần chạy pipeline gần nhất | 2026-12-23, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 8 phút 57 giây |
-| Việc kế tiếp | Xem lượt ngày 24/12 (ngày chạy thứ 6) |
+| Cập nhật lần cuối | 2026-12-24 |
+| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: 6/7 ngày chạy (17, 18, 19, 21, 23, 24/12), không liên tiếp vì thiếu ngày 20/12 và 22/12 |
+| Dữ liệu đang có | 9 ngày crawl (16/11, 15/12 đến 19/12, 21/12, 23/12, 24/12; thiếu 20/12 và 22/12): 2.318 sản phẩm, 20.150 snapshot giá, 9.593 review |
+| Lần chạy pipeline gần nhất | 2026-12-24, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 9 phút 30 giây |
+| Việc kế tiếp | Xem lượt ngày 25/12 (ngày chạy thứ 7); quyết định cách xử lý cảnh báo khi sản phẩm đổi người bán |
 
 ## Cách viết một mục
 
@@ -420,3 +420,20 @@ Khi mất người bán, Tiki vẫn hiện một mức giá, thường khác gi�
 - **Thiếu ngày 22/12:** không có lượt chạy nào trong ngày đó, giá của ngày này không lấy lại được. Đây là ngày hở thứ hai sau 20/12; tiếp tục đếm theo ngày chạy như người dùng đã quyết định.
 - Doanh thu ước tính tăng 13,21 tỷ lên 127,40 tỷ, chủ yếu không phải do bán thêm: 14 sản phẩm đổi người bán cộng 7,74 tỷ (số đã bán hiển thị nhảy 13.448), 26 sản phẩm mới cộng 7,44 tỷ, 24 sản phẩm mất người bán trừ 3,18 tỷ. 2.242 sản phẩm giữ nguyên người bán chỉ cộng 1,17 tỷ.
 - Số đã bán do Tiki hiển thị gắn với người bán hiện tại, nên đổi người bán làm nó nhảy bậc.
+
+## 2026-12-24 · Giai đoạn 3 · Ngày chạy thứ sáu
+
+**Đã làm**
+- Kiểm tra lượt crawl theo lịch và ETL của ngày 24/12, đối chiếu dữ liệu trong PostgreSQL.
+- Kiểm tra xem bao nhiêu cảnh báo giảm giá trùng với việc sản phẩm đổi người bán.
+
+**Kết quả**
+- Không có thao tác tay nào vào container hay DAG. Các container lên khoảng 19:41, Airflow chạy bù ngay, xong toàn bộ lúc 20:10.
+- Crawl: 2.398 request, 0 lỗi, 0 bị chặn; 2.318 sản phẩm, 55 review mới.
+- ETL: 12/12 task. DWH: 20.150 snapshot, 2.798 dòng `dim_product` (2.318 hiện hành, không trùng), 9.593 review.
+- Giá 23/12 → 24/12: 133 thay đổi trên 2.108 sản phẩm so được, 112 giảm. Phần lớn giảm vài phần trăm và dồn theo cửa hàng (Điện Máy Vymart 24, Tiki Trading 16, DAMAS 16, SMARTWATCH 15).
+- 3 cảnh báo mới, đều là hàng Elmich do Tiki Trading bán, giảm 33% đến 40%. DWH có 27 cảnh báo.
+
+**Còn lại / phát sinh**
+- **5/27 cảnh báo là so giá của hai người bán khác nhau** (2 của ngày 15/12, 3 của ngày 23/12). Ví dụ máy vắt cam Philips HR2738: AM MART 999.000 → Tiki Trading 610.000, hôm sau quay lại AM MART 999.000. Người mua đúng là thấy giá hạ, nhưng không cửa hàng nào giảm giá. Chưa sửa, cần quyết định nên bỏ hay gắn nhãn riêng.
+- Doanh thu ước tính giảm 4,67 tỷ còn 122,73 tỷ: 4 sản phẩm đổi người bán trừ 6,90 tỷ, riêng Philips HR2738 có số đã bán hiển thị từ 13.493 xuống 134.

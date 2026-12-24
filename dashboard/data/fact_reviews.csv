@@ -152,6 +152,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 3618066,42616002_v1,42616002,20200522,717577c2adff9b88,5,positive,False,False,0,Cực_kì hài_lòng hàng đúng như hình . ok shop
 3622330,3071301_v1,3071301,20200523,83bf6d649b0acf8f,3,neutral,False,False,0,Bình_thường Trước_h tin_tưởng sp của tiki_trading nhưng lần này làm thất_vọng xíu . Sp cũ_trầy . Nhờ tiki hỗ_trợ đổi sp giúp
 3642386,488829_v1,488829,20200526,1b5439cf804d5857,5,positive,False,False,0,Cực_kì hài_lòng giao đúng sản_phẩm xài rất vừa_ý ! ! sẽ tiếp_tục ủng_hộ ! !
+3646105,51470321_v1,51470321,20200527,e84a63d1ff5be0ae,1,negative,False,True,5,"Không nên mua Mới nhận hàng xay lần đầu_tiên chưa xay xong máy đã cháy bốc_khói , gọi điện cho nhà_sản_xuất rat nhieu_lan như trên Giấy bảo_hành thì ko ai nghe máy ( điện_thoại bàn công_ty )"
 3698524,19578975_v1,19578975,20200602,cfcf196515977aa7,1,negative,False,False,0,Rất không hài_lòng
 3699314,392842_v1,392842,20200602,45ae106d35d394c4,5,positive,False,False,0,"Cực_kì hài_lòng Xịn , không hề nghe mùi nhựa khi đun có_điều đun xong nên cẩn_thận vô_tình đụng vô_thân ấm , rất nóng . Lúc đầu định_mia Xiaomi vì nhà mình đang xài rất ưng nhưng màu trắng Xiaomi_xài 1 thời_gian là đen_xì không ưng_tí nào , sau một hồi chọn_lựa thì dừng lại ở ấm này , chỉ có 1 khuyết_điểm là nóng_thân ấm thôi !"
 3703386,46211878_v1,46211878,20200603,a3463000bb6a480a,5,positive,False,False,0,Cực_kì hài_lòng
@@ -175,6 +176,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 3906648,46837899_v1,46837899,20200625,54d29088cf55565c,5,positive,False,False,1,"Tốt Mặt_nạ dày , cứng_cáp ..............................................................."
 3912195,15661652_v1,15661652,20200625,e1903f0fa74a786d,4,positive,False,False,0,Hài_lòng
 3970941,44112333_v1,44112333,20200702,e4c5f115fcc2db27,4,positive,False,False,0,Hài_lòng Sản_phẩm dùng ok . Tuy_nhiên van_đóng mở hơi bị nặng tay .
+3972395,51470321_v1,51470321,20200702,e0262926aebb6d19,4,positive,False,False,0,Hài_lòng
 3989193,44114426_v1,44114426,20200704,84e47cc37fbd9ade,1,negative,False,False,0,Rất không hài_lòng ko tốt
 3990376,1347699_v1,1347699,20200704,fb610c4f1e104a76,5,positive,False,False,0,Cực_kì hài_lòng Hài_lòng về sản_phẩm
 4010405,53228466_v1,53228466,20200707,75a190118fb6d72d,1,negative,False,False,0,không hài_lòng tí nào ko hài_lòng tí nào mua về cắt trưa đk cái đầu mà máy_nóng muốn bỏng da đầu khách ý
@@ -191,6 +193,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 4094945,56086778_v1,56086778,20200716,2969359d16940c4b,5,positive,False,False,0,"Cực_kì hài_lòng Giao_hàng nhanh , quạt siêu_mát , pin_bền , quạt thiết_kế quay 360 độ phù_hợp với mọi góc siêu tiện_dụng ."
 4095514,56086778_v1,56086778,20200716,8a476cd9f242a360,5,positive,False,False,0,"Review chất_lượng ổn ! ! !_Mới nhận được hàng đặt từ 15/7 siêu nhanh . Hàng hóa_bọc cẩn_thận , thích cái kẹp với quạt có_thể kéo chỉnh được các góc . Mùa này không sợ nóng nữa rồi ! ! Cám_ơn shop"
 4097327,56086778_v1,56086778,20200716,56fb80983dd80173,5,positive,False,False,0,"Cực_kì hài_lòng Mình mới nhận đc quạt nhỏ gọn mà siêu_máttt luôn , có 3 nấc đế kẹp chắc chắnnnn ? ? chắc sẽ mua thêm để cho ng nhà mang đi du_lịch thì siêu_tiện lợiiii"
+4103705,51470321_v1,51470321,20200717,c256aa4f262cdd33,5,positive,False,False,0,Cực_kì hài_lòng
 4105651,45412832_v1,45412832,20200717,61fd2a1f4e37c899,4,positive,False,False,3,"Sản_phẩm tốt , tuy_nhiên không hài_lòng về quà tặng đính kèm Mình đã sử_dụng sản_phẩm và máy chạy êm , cắt rất sướng tay . Tuy_nhiên bộ kéo tặng kèm thì bị rỉ sắt . Mình nghĩ nếu để sản_phẩm có giá_trị thì đừng nên tặng quà đi kèm ( kém giá_trị ) thì nó sẽ làm người mua ko có thiện_cảm với sản_phẩm mình đã mua . Thà ko tặng luôn thì sản_phẩm này ok ! cảm_ơn"
 4107536,56086778_v1,56086778,20200717,7ca238d763a0d95c,5,positive,False,False,0,"Cực_kì hài_lòng Chiếc quạt siêu_cute , có 3 nấc điều_chỉnh còn xoay đc 360 độ , đế kẹp chắc_chắn . Đi du_lịch có em này thì còn gì bằng ?"
 4109254,56086778_v1,56086778,20200717,541953c6cb7ff60c,5,positive,False,False,0,Sản_phẩm hữu_ích Quạt chạy khỏe . Màu xinh_xẻo . Nhà có con_nhỏ mang theo cực tiện_lợi . Giá thành hợp_lý với chất_lượng !
@@ -236,8 +239,10 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 4395508,45412832_v1,45412832,20200809,98e817f79ea7b6a3,5,positive,False,False,1,Cực_kì hài_lòng Sản_phẩm dùng tốt
 4418141,52460637_v1,52460637,20200811,88773b4e4d48162e,5,positive,False,False,0,Cực_kì hài_lòng
 4445656,23396822_v1,23396822,20200813,abcc293f97940c71,4,positive,False,False,0,Hài_lòng Hài_lòng
+4456193,51470321_v1,51470321,20200814,b024dc63f9947491,5,positive,False,False,0,"Cực_kì hài_lòng máy chạy êm , xay thịt 15 giây là xong hơn nửa_kí . hài_lòng"
 4463757,20955731_v1,20955731,20200814,1c1acf94c604fc6d,1,negative,False,False,0,"Giao hàng ko nhận lắp_đặt ? Nếu_như cty chỉ giao hàng mà ko lắp_đặt thì cần ghi_chú để KH biết chứ ?_Giao hàng thì nói sẽ có người liên_hệ để tới lắp_đặt , chờ ko thấy đến , hỏi tổng_đài thì được nghe ko hỗ_trợ lắp_đặt !"
 4492284,42486284_v1,42486284,20200816,3af78ae9ad7e67c1,4,positive,False,False,0,Hài_lòng
+4519853,51470321_v1,51470321,20200818,e3f4c682be744905,5,positive,False,False,0,Cực_kì hài_lòng
 4527868,46211878_v1,46211878,20200819,97cce1066e2f440d,5,positive,False,False,0,Cực_kì hài_lòng
 4577701,1347699_v1,1347699,20200823,50f9ae3f961b5a23,5,positive,False,False,0,Cực_kì hài_lòng
 4581021,54036421_v1,54036421,20200823,7b473e9ca0d51386,4,positive,False,False,0,Hài_lòng
@@ -251,6 +256,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 4653272,23356785_v1,23356785,20200828,0475c06e7ebe7203,3,neutral,False,False,0,Bình_thường
 4655221,45412832_v1,45412832,20200828,d6d9e150c1ef9703,5,positive,False,False,1,Cực_kì hài_lòng
 4663979,42598916_v1,42598916,20200829,cae71edfa7f535d8,3,neutral,False,False,6,"Bình_thường mua về đc 1 tuần mới xài , cảm_nhận về máy như sau : Ưu_điểm : máy chạy tốt , khá êm ở mấy mức đầu . Máy cầm_chắc tay và cắt tốt . Nhược_điểm : Mốc 20 mm kêu khá to . Sạc 10 tiếng đèn báo vẫn đỏ , ko có chuyển sang màu khác nên ko biết đầy hay chưa . Để máy chạy không thì chạy đc 25 ” trong khi quảng_cáo nói là đc_60-90 ” . Vỏ máy không khít , vẫn bị xô_dịch khi cắm sạc ."
+4677103,51470321_v1,51470321,20200830,21ffef34413b5783,1,negative,False,False,0,Rất không hài_lòng mới xoay chỉ một lần mà mấy đã bốc khói
 4708318,6619163_v1,6619163,20200901,b927d8c4f7dd4f87,2,negative,False,False,0,"Không hài_lòng Shop gửi hàng cái thì lõi xoắn cái thì k có xoắn , làm pải gọi thêm thợ_đổi cái ống nối ."
 4714184,44157951_v1,44157951,20200902,b68bbff209bb2e2a,5,positive,False,False,0,Cực_kì hài_lòng
 4742521,42833505_v1,42833505,20200905,42bc86fb63f4eae7,5,positive,False,False,0,Cực_kì hài_lòng chưa xài chưa biết để làm gì luôn . combo nên phải mua
@@ -281,6 +287,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 4925802,23976842_v1,23976842,20200921,f5ce2cf483426396,5,positive,False,False,0,"Cực_kì hài_lòng Sản_phẩm đóng_gói kỹ , sử_dụng tốt"
 4931483,46117734_v1,46117734,20200921,92ec0d3d1fb8b225,5,positive,False,False,0,Cực_kì hài_lòng
 4939851,22526350_v1,22526350,20200922,ed787733e223ef01,5,positive,False,False,0,Cực_kì hài_lòng
+4949730,51470321_v1,51470321,20200922,38553c861a263a04,3,neutral,False,False,0,Bình_thường
 4965064,272318660_v1,272318660,20200924,4cd1bc7893e5a9a1,4,positive,False,False,0,Hài_lòng
 4972327,63561221_v1,63561221,20200924,3afca2a8d375e8ce,4,positive,False,False,2,Hài_lòng bếp rất ok_hợp với túi_tiền của kh
 4991786,26613638_v1,26613638,20200926,459377f874ee3e99,4,positive,False,False,0,Hài_lòng
@@ -359,6 +366,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 5745535,63162061_v1,63162061,20201125,1e43621738366e9f,3,neutral,False,False,0,Bình_thường chưa sử_dụng những hơi lăn_tăn là k bít nhiệt_độ cao như_vậy có sợ Bị nổ bóng k_nua . dùng Cho_e bé nô_Thi rất nguy_hiểm
 5749377,46211878_v1,46211878,20201126,4017acabf09c691d,4,positive,False,False,0,Hài_lòng
 5757785,51336914_v1,51336914,20201126,6cc2c8731825b2a3,5,positive,False,False,0,Cực_kì hài_lòng
+5777560,51470321_v1,51470321,20201127,62a930cf8b3e541a,4,positive,False,False,0,Hài_lòng Sản_phẩm sử_dụng tốt
 5779729,23357927_v1,23357927,20201127,304a05a50341e3c4,5,positive,False,False,0,Cực_kì hài_lòng
 5780849,44174886_v1,44174886,20201127,3543f65dc4148e3a,4,positive,False,False,0,Hài_lòng hài_lòng
 5782142,42325967_v1,42325967,20201127,570463d67549ad11,4,positive,False,False,0,Hài_lòng
@@ -430,6 +438,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 6393116,20955731_v1,20955731,20201221,d920be54a116aef8,5,positive,False,False,0,Cực_kì hài_lòng tot
 6416418,42194291_v1,42194291,20201222,e89a7f11372da41a,5,positive,False,False,0,Cực_kì hài_lòng
 6435514,50430996_v1,50430996,20201223,5f4ceb85a48d9ad4,1,negative,True,True,0,Rất không hài_lòng Máy không nóng hoặc nóng_lâu nhưng 15 p mà k nóng 1 tí thì quá tệ . Yêu_cầu trả hàng
+6451674,51470321_v1,51470321,20201223,b3c65663bab55814,5,positive,False,False,1,Cực_kì hài_lòng
 6458721,56517419_v1,56517419,20201224,f6bc4703281d81f3,5,positive,False,False,0,Cực_kì hài_lòng
 6459003,55998254_v1,55998254,20201224,3b6c960405296b4c,5,positive,False,False,0,Cực_kì hài_lòng
 6459562,56525193_v1,56525193,20201224,1d09b205658e2674,5,positive,False,False,0,Cực_kì hài_lòng
@@ -1951,6 +1960,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 13476331,70383543_v1,70383543,20211127,56891f40e226fff3,5,positive,False,False,0,Cực_kì hài_lòng
 13479048,45412832_v1,45412832,20211127,dcb8be06c691e5f8,5,positive,False,False,0,Cực_kì hài_lòng
 13480253,127351313_v1,127351313,20211127,c1c6670130a49c73,5,positive,False,False,0,Cực_kì hài_lòng Hàng chất_lượng tốt
+13487045,51470321_v1,51470321,20211128,7339a02b93beef0e,5,positive,False,False,0,Cực_kì hài_lòng
 13494798,530774_v1,530774,20211128,aeb6793810719ab5,5,positive,False,False,20,"Cực_kì hài_lòng Tiki giao hàng nhanh hơn 1 ngày đóng_gói cẩn_thận , bếp mới đẹp . Mình nấu thử thấy okey . Nhưng mặt bếp rất rất nóng , sau khi tắt bếp . Do_đó phải rất cẩn_thận khi sử_dụng nếu nhà có bé_nhỏ ( vì trước_đây mình xài bếp từ , nên nấu xong ko thấy nóng như_vậy )"
 13495764,140523567_v1,140523567,20211128,eee54dd51860d38c,5,positive,False,False,2,Cực_kì hài_lòng Giao hàng nhanh . Hàng giống mô_tả .
 13499853,43547272_v1,43547272,20211128,7c61542a1a65add8,5,positive,False,False,0,Cực_kì hài_lòng Sản_phẩm tốt đúng như hình quảng_cáo
@@ -2184,6 +2194,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 14121412,44157951_v1,44157951,20211228,7295b268d456fe65,4,positive,False,False,0,Hài_lòng
 14122662,48267534_v1,48267534,20211228,f00b179136e7c372,5,positive,False,False,0,Cực_kì hài_lòng
 14128500,38138637_v1,38138637,20211228,9234ba0332688bed,4,positive,False,False,0,"Hài_lòng Mình đã nhận được hàng vẫn chưa dùng lên chưa biết hàng ra sao , bật chạy thử thấy máy kêu êm , hàng trung_quốc vì giấy hướng_dẫn sử_dụng toàn chữ trung_quốc . đánh_giá 4 * shop nhé"
+14129590,51470321_v1,51470321,20211228,7481e29627949b7e,4,positive,False,False,0,Hài_lòng
 14130585,52124502_v1,52124502,20211228,a861b607a0a975f5,5,positive,False,False,0,Cực_kì hài_lòng Ok
 14138773,11509103_v1,11509103,20211229,a7f95fe76c0c1df7,5,positive,False,False,1,"Cực_kì hài_lòng Sản_phẩm đẹp , đóng_gói khá ổn . Rất đáng mua ạ ."
 14146676,42325720_v1,42325720,20211229,4fd566314644499b,5,positive,False,False,0,Cực_kì hài_lòng
@@ -4874,6 +4885,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 19073901,216206792_v1,216206792,20230410,746efd83ee64d841,5,positive,False,False,0,"Cực_kì hài_lòng ok , hàng giống như hình , chưa xài chưa biết có bền ko"
 19073981,57588481_v1,57588481,20230410,69571b62ccf1facb,5,positive,False,False,0,"Cực_kì hài_lòng Giao_hàng nhanh , sản_phẩm chất_lượng , nấu nhanh hơn bình siêu_tốc nha các bác . Rất hài_lòng và ưng_ý . Khay luộc trứng ưng ý_nha . Tks_clock and_clock và nhà phân_phối ."
 19075427,42598916_v1,42598916,20230410,b2cd893cfdfd136a,5,positive,False,False,0,Cực_kì hài_lòng
+19075926,51470321_v1,51470321,20230410,d04e2afade5ee700,4,positive,False,False,0,Hài_lòng
 19076367,184910157_v1,184910157,20230410,4523ca73d67944bb,5,positive,False,False,0,Cực_kì hài_lòng
 19077261,70495040_v1,70495040,20230411,055b40455b7190ba,5,positive,False,False,0,Cực_kì hài_lòng
 19077681,42598916_v1,42598916,20230411,ba4de9d543d33ccd,5,positive,False,False,0,Cực_kì hài_lòng
@@ -6439,6 +6451,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 19894227,274455555_v1,274455555,20240606,9b3f506a2aa76548,4,positive,False,False,0,"Hài_lòng Chất_lượng tốt , giá hợp_lý"
 19894320,193013426_v1,193013426,20240606,b2998be968eb057d,5,positive,False,False,0,Cực_kì hài_lòng
 19894808,178549512_v1,178549512,20240607,78a1b9ff1b2f5542,2,negative,False,False,0,"Không hài_lòng Sạc 2 h đầy pin , xài 2 h hết pin , không như quảng_cáo mẫu hết pin"
+19895236,185860447_v1,185860447,20240607,ce6cf809f3014a22,5,positive,False,False,0,Cực_kì hài_lòng
 19895242,692114_v1,692114,20240607,ce6cf809f3014a22,1,negative,False,False,0,"Rất không hài_lòng Sản_phẩm nhìn biết ngay là hàng nhái , , tem dán cẩu_thả , đồ nhựa dập lem nhem"
 19895375,447316_v1,447316,20240607,3ac0cea6b0ca8d1f,3,neutral,False,False,0,"Bình_thường Ko tặng 2 cục pin để * * * hàng nhỉ , chỉ có mỗi sản_phẩm rỗng , pin phải đi mua @ @"
 19895685,125087259_v1,125087259,20240607,df5e8c2eace35e24,5,positive,False,False,0,"Cực_kì hài_lòng Thiết_kế đẹp , hoạt_động ổn_định . Kích_hoạt bảo_hành thành_công . Hàng của Bluestone nên hy_vọng bền"
@@ -6473,6 +6486,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 19903827,273562213_v1,273562213,20240616,18ae0a8111b7b210,5,positive,False,False,0,Cực_kì hài_lòng Bếp nấu nhanh lửa xanh và tiết_kiệm
 19904021,129260923_v1,129260923,20240617,87934395861d1cca,4,positive,False,False,0,Hài_lòng
 19904288,274636582_v1,274636582,20240617,7f7c1ed6f0152bbb,5,positive,False,False,0,Cực_kì hài_lòng Ok_shop
+19904684,185860447_v1,185860447,20240617,a0e169e47388e0e9,5,positive,False,False,0,Cực_kì hài_lòng Tốt
 19905118,273746005_v1,273746005,20240618,e452e5e555bdd928,5,positive,False,False,0,"Cực_kì hài_lòng Lọc nước nhanh , thích_hợp lọc nước từ 5-38_độ c"
 19905235,201843855_v1,201843855,20240618,9a6ffe9879651c00,5,positive,False,False,0,Cực_kì hài_lòng
 19905365,95052954_v1,95052954,20240618,3d346456579c294d,5,positive,False,False,0,Cực_kì hài_lòng
@@ -6528,6 +6542,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 19918629,42486284_v1,42486284,20240704,a9c04f5681fa9ce1,5,positive,False,False,0,Cực_kì hài_lòng
 19918630,105602373_v1,105602373,20240704,1f49b98f25a9afa0,5,positive,False,False,0,Cực_kì hài_lòng
 19918670,48586992_v1,48586992,20240704,f090a0d34fdc76ba,5,positive,False,False,0,Cực_kì hài_lòng
+19918820,274455548_v1,274455548,20240705,52adfa643022c208,1,negative,False,False,1,"Rất không hài_lòng Cạo_ko hề sạch , chân râu vẫn dài và lem_nhem , sờ vẫn nhám ko_nhẵn , cực_kỳ tệ"
 19918965,55719960_v1,55719960,20240705,69f760727105bd3e,3,neutral,False,False,0,Bình_thường May_Nhanh hết pin qua 1 ngày là hết
 19919430,4534531_v1,4534531,20240705,dc8504d3129b5fc0,5,positive,False,False,0,"Cực_kì hài_lòng Mẫu_mã đẹp , dễ sử_dụng . Chưa bao_giờ tự làm yaourt , phải tìm được starter tối , yaourt mới ngon ."
 19920147,276383377_v1,276383377,20240706,250b6c22e258ceb6,5,positive,False,False,0,"Cực_kì hài_lòng Động_cơ mạnh_mẽ , xay_êm , hàng nguyên_đai nguyên_kiện nhưng kích_hoạt bảo_hành k được"
@@ -6548,6 +6563,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 19923959,58057114_v1,58057114,20240710,e4f1c1ddc1c2f594,5,positive,False,False,0,Cực_kì hài_lòng
 19924233,2365901_v1,2365901,20240710,15d0f448e5f010a3,5,positive,False,False,0,"Cực_kì hài_lòng Cảm_ơn shop giao hàng cực_kì nhanh , nồi đúng chính hãng , lòng_nồi và vỏ nồi dày_dặn rất chắc_cầm nặng tay , rất đáng tiền . Mình toàn mua hàng trên Tiki vì hàng chính hãng"
 19924475,276383377_v1,276383377,20240711,a67fbc53d24322a9,5,positive,False,False,0,"Cực_kì hài_lòng máy dùng dc mọi người ạ . xay được cua , mẫu_mã đép , giá ok . nên xay nhiều , xay ít k bõ"
+19924482,185860447_v1,185860447,20240711,7c37e3f22d07f153,5,positive,False,False,0,Cực_kì hài_lòng
 19924538,15231979_v1,15231979,20240711,aa9d7ba3e098056b,3,neutral,False,False,0,Bình_thường Cái chuyển lúc xa_gần bị trượt
 19924555,276383377_v1,276383377,20240711,c9558d3091786539,5,positive,False,False,0,"Cực_kì hài_lòng Hình_thức đẹp , xay nhanh , và mọi người chú_ý cẩn_thận cái lưỡi dao nhé , bén lắm . Mua xong mà các chị ở phòng nhờ mua thêm mấy cái , ai cũng khen nhé ."
 19925112,130172671_v1,130172671,20240711,89d507c294826325,5,positive,False,False,0,"Cực_kì hài_lòng Hàng đóng_gói cẩn_thận , chân_vịt đẹp , chắc_chắn ."
@@ -6650,6 +6666,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 19948556,252641840_v1,252641840,20240808,3fc30e9213c0eccd,5,positive,False,False,0,Cực_kì hài_lòng
 19948642,44664444_v1,44664444,20240808,04c07ed41ffc046e,5,positive,False,False,0,Cực_kì hài_lòng
 19948743,48962562_v1,48962562,20240808,448913d1c524c156,5,positive,False,False,0,Cực_kì hài_lòng
+19948821,275045825_v1,275045825,20240808,92ab8bde4b8be67a,5,positive,False,False,0,Cực_kì hài_lòng
 19948860,162841495_v1,162841495,20240808,3971faa5766c5540,5,positive,False,False,0,"Cực_kì hài_lòng Xài cũng khá ok , sau_này chưa biết sao nữa"
 19949051,162841487_v1,162841487,20240808,fc6b67b37a7a4507,4,positive,False,False,0,Hài_lòng Sạc_tám tiếng lâu quá so với sản_phẩm nhỏ như_vậy . Tiếng kêu hơi ồn .
 19949578,243245301_v1,243245301,20240809,676133b6338731b7,5,positive,False,False,0,Cực_kì hài_lòng Giao nhanh đúng hàng
@@ -6716,6 +6733,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 19961556,251773246_v1,251773246,20240823,84561324b647ca7d,5,positive,False,True,0,"Cực_kì hài_lòng Máy mới đẹp , vỏ hộp ko bị móp méo , nhiệt_độ ủi_ko có vấn_đề gi"
 19961641,251773246_v1,251773246,20240823,34ad5c3171ca4e79,5,positive,False,False,0,Cực_kì hài_lòng Bàn_là siêu_nhẹ dùng rất ổn .
 19961789,11509103_v1,11509103,20240823,c80c66ec298c6e4d,4,positive,False,False,0,Hài_lòng
+19962576,51470321_v1,51470321,20240824,ef04b743dca614ef,5,positive,False,False,0,Cực_kì hài_lòng
 19962729,155098237_v1,155098237,20240824,6e046eef1e60cbd5,5,positive,False,False,0,Cực_kì hài_lòng Sản_phẩm ok so với đồng_tiền
 19962741,252636680_v1,252636680,20240824,a75a66c97a690a13,5,positive,False,False,0,Cực_kì hài_lòng
 19963278,274545314_v1,274545314,20240825,823ef99e4abc8235,4,positive,False,False,0,Hài_lòng
@@ -6810,6 +6828,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 19978936,273641747_v1,273641747,20240913,2e48b72c06d7a69c,5,positive,False,False,0,Cực_kì hài_lòng
 19979098,275128376_v1,275128376,20240913,55b4b5b34afd6b36,5,positive,False,False,0,Cực_kì hài_lòng
 19979258,177145196_v1,177145196,20240913,1a25f65cc7275a95,5,positive,False,False,0,Cực_kì hài_lòng
+19979619,185860447_v1,185860447,20240914,89e31a68a5731c3a,5,positive,False,False,0,Cực_kì hài_lòng
 19979762,392839_v1,392839,20240914,df42b8d9d85e014b,5,positive,False,False,0,"Cực_kì hài_lòng Giao_hàng nhanh , Đóng_gói cẩn_thận , Mẫu đẹp , Đun_sôi nhanh , Rất hài_lòng !"
 19979835,273262929_v1,273262929,20240914,1cbe6513f8a0e0a2,5,positive,False,False,0,Cực_kì hài_lòng
 19980043,112265564_v1,112265564,20240914,a93545b2a738bbe4,4,positive,False,False,0,Hài_lòng Giao thiếu day điện
@@ -6946,6 +6965,8 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20000796,147903536_v1,147903536,20241009,d895aec3b2c623a8,5,positive,False,False,0,"Cực_kì hài_lòng Bếp hình_thức đẹp , kích_thước vừa , nhiều chức_năng tiện sử_dụng . Tiki dons_gói cẩn_thận . giao hàng nhanh_Ok . 5 *"
 20001141,208004944_v1,208004944,20241009,41737a9fb505128f,5,positive,False,False,0,Cực_kì hài_lòng
 20001217,1695751_v1,1695751,20241009,de1503d513b42df2,5,positive,False,False,0,Cực_kì hài_lòng
+20001253,185860447_v1,185860447,20241009,0ff27fb269f620e6,5,positive,False,False,0,Cực_kì hài_lòng Minh_rat hai long
+20001274,185860447_v1,185860447,20241009,58ecdff2d9a36d95,5,positive,False,False,0,Cực_kì hài_lòng Tiện_lợi
 20001740,275583053_v1,275583053,20241010,a75b2bb8cf9e268f,5,positive,False,False,0,"Cực_kì hài_lòng Máy chạy êm , mạnh"
 20001756,118137722_v1,118137722,20241010,b1bb294c519f0d00,4,positive,False,False,0,Hài_lòng
 20002147,58057110_v1,58057110,20241010,253c42ff34095a8f,5,positive,False,False,0,Cực_kì hài_lòng
@@ -6980,6 +7001,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20005231,176150377_v1,176150377,20241013,40e6a1a3d35f8bc6,5,positive,False,False,1,Cực_kì hài_lòng Máy_sấy dùng tốt màu dehuong . Đặt ngày thường không cần săn_sale hay thức đêm vẫn rẻ hơn các sàn khác . Cố_gắng dù đắt hơn xíu cũng ủng_hộ sàn của Việt_Nam và không để các sàn khác độc_quyền vì người tiêu_dùng cuối_cùng và cả người bán đều sẽ phải chịu thiệt
 20005279,2499243_v1,2499243,20241013,9fd67ed99f6a49c5,5,positive,False,False,0,Cực_kì hài_lòng
 20005370,42617248_v1,42617248,20241013,d4a6855e20f5d5d4,5,positive,False,False,0,Cực_kì hài_lòng
+20005524,185860447_v1,185860447,20241014,f9e6898ad32403e9,5,positive,False,False,0,Cực_kì hài_lòng
 20006314,176509785_v1,176509785,20241014,8939d9f7db1e393d,5,positive,False,False,0,Cực_kì hài_lòng
 20006747,115243711_v1,115243711,20241015,79b9a297344bcace,5,positive,False,False,0,Cực_kì hài_lòng
 20006781,162540539_v1,162540539,20241015,17a4803a9b9bb79a,1,negative,False,False,0,Rất không hài_lòng Đặt_hàng giao khác loại liên_hệ đổi lại thì im_re
@@ -7007,6 +7029,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20010243,790397_v1,790397,20241019,17764b8125e282da,5,positive,False,False,0,Cực_kì hài_lòng
 20010285,186577383_v1,186577383,20241019,b169ff8b45ac9d40,5,positive,False,False,0,Cực_kì hài_lòng
 20010441,263079168_v1,263079168,20241019,365d4b5cad27c039,5,positive,False,False,0,Cực_kì hài_lòng
+20010499,185860447_v1,185860447,20241020,6e4191c2be6d8de4,5,positive,False,False,0,Cực_kì hài_lòng
 20010509,243245301_v1,243245301,20241020,13b2f5c397e59eb5,5,positive,False,False,0,Cực_kì hài_lòng
 20010696,102432143_v1,102432143,20241020,9dcd315675f3aa1a,5,positive,False,False,0,Cực_kì hài_lòng
 20010751,1695751_v1,1695751,20241020,a0d10711e32e0984,5,positive,False,False,0,Cực_kì hài_lòng
@@ -7125,13 +7148,16 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20027741,56048866_v1,56048866,20241110,01efe35b0860e809,5,positive,False,False,0,Cực_kì hài_lòng
 20027809,1953341_v1,1953341,20241110,372afa58f68e175f,5,positive,False,False,0,Cực_kì hài_lòng
 20027831,392842_v1,392842,20241110,08c9aae681ee7758,5,positive,False,False,0,Cực_kì hài_lòng
+20027962,185860447_v1,185860447,20241111,3ed8758198d6f2ba,5,positive,False,False,0,"Cực_kì hài_lòng Đã sử_dụng , ổn"
 20028053,273640582_v1,273640582,20241111,01b8bb2b424bd4c4,5,positive,False,False,0,Cực_kì hài_lòng
 20028251,192879243_v1,192879243,20241111,6e7076e8d75dfc94,2,negative,False,False,0,"Không hài_lòng Vừa mở ra thấy cái nắp hộp rời ra , nắp vung thì bị móp rất nhiều . Cái nồi_áp_suất cứng như_vậy chứng_tỏ là móp trước khi đóng_gói ."
 20028359,133815741_v1,133815741,20241111,6e7076e8d75dfc94,5,positive,False,False,0,Cực_kì hài_lòng Giao hàng đúng hẹn . Mẫu_mã đẹp như trong hình
+20028468,185860447_v1,185860447,20241111,a3ad739c002845ce,5,positive,False,False,0,Cực_kì hài_lòng
 20028677,205920423_v1,205920423,20241111,71b15e133e783432,5,positive,False,False,0,Cực_kì hài_lòng
 20028708,70832055_v1,70832055,20241111,a496eba209145c39,5,positive,False,False,0,Cực_kì hài_lòng
 20028969,185248203_v1,185248203,20241112,c8dddc25cebe5e54,5,positive,False,False,0,Cực_kì hài_lòng
 20029067,188042106_v1,188042106,20241112,39a0e0ec13c40663,5,positive,False,False,0,Cực_kì hài_lòng
+20029182,185860447_v1,185860447,20241112,7855fa617c8fa065,5,positive,False,False,0,"Cực_kì hài_lòng Nhân_viên tên Hoàng_Cảnh_Tinh . , Làm ở SGN4_shipper chạy tuyến Bình_Trị_Đông_A , nên tăng lương cho bạn này , làm_việc rất chuyên_nghiệp , uy_tín , nhà mình ở Bình_Chánh , đặt nhầm ở Bình_Tân , bạn vẫn hỗ_trợ giao rất tuyệt , hun_bạn cái 🤣_🤣 🤣"
 20029368,273953170_v1,273953170,20241112,f2a0d5e821b1c18e,5,positive,False,False,0,Cực_kì hài_lòng
 20029571,271289099_v1,271289099,20241112,372afa58f68e175f,5,positive,False,False,0,Cực_kì hài_lòng
 20029605,162822107_v1,162822107,20241112,44537a83d57f5293,4,positive,False,False,0,Hài_lòng
@@ -7196,8 +7222,10 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20040616,201622469_v1,201622469,20241201,2db3a92b023fcfa1,5,positive,False,False,0,"Cực_kì hài_lòng Pha cà_phê rất ngon , bã cà_phê đóng thành bánh . Giá rẻ mà chất_lượng nha ."
 20040656,6768703_v1,6768703,20241201,1ccacecdf525438e,5,positive,False,False,0,"Cực_kì hài_lòng Nấu nhanh , cơm ngon không bị dính nồi"
 20040835,216206792_v1,216206792,20241201,43638f3eadfb409d,5,positive,False,False,0,Cực_kì hài_lòng
+20040846,185860447_v1,185860447,20241201,455aa416c677c20d,5,positive,False,False,0,Cực_kì hài_lòng Sản_phâ . r sử_dụng ok
 20040924,176150377_v1,176150377,20241201,f14c99088977c2b5,5,positive,False,False,0,Cực_kì hài_lòng
 20040974,201843634_v1,201843634,20241201,5da6cb9d2bca9e60,4,positive,False,False,0,Hài_lòng
+20041095,185860447_v1,185860447,20241201,6c22e1bc395c2afe,5,positive,False,False,0,Cực_kì hài_lòng
 20041216,58057110_v1,58057110,20241202,9d14f729496746ab,5,positive,False,False,0,Cực_kì hài_lòng
 20041282,188042106_v1,188042106,20241202,f1b50ddd3908212d,5,positive,False,False,0,Cực_kì hài_lòng
 20041339,276620044_v1,276620044,20241202,c4bd83776d7df06e,5,positive,False,False,0,"Cực_kì hài_lòng Đúng quản_cáo , dùng rất okee , dùng để bơm bóng sinh_nhật , phao bơi cho bé , hút chân không điều được nha . Mn nên mua để sử_dụng"
@@ -7224,15 +7252,19 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20043468,48269559_v1,48269559,20241205,6a0de4ff34dc15bc,4,positive,False,False,0,Hài_lòng
 20043576,208201618_v1,208201618,20241205,ae4ffbe5fdd7fe26,5,positive,False,False,0,"Cực_kì hài_lòng Sử_dụng tốt , hàng_chác chắn , mẫu đẹp hài_lòng … .."
 20043838,71196779_v1,71196779,20241206,b73b4a6aedba030b,5,positive,False,False,0,Cực_kì hài_lòng Tốt
+20044360,147903536_v1,147903536,20241207,d012c2f447798ab3,4,positive,False,False,0,Hài_lòng
 20044362,176509785_v1,176509785,20241207,c80c66ec298c6e4d,5,positive,False,False,0,Cực_kì hài_lòng
 20044863,274990852_v1,274990852,20241209,f58bcb1cdea11641,5,positive,False,False,0,Cực_kì hài_lòng
 20045016,271354938_v1,271354938,20241209,d0677f89cf682eb2,5,positive,False,False,0,Cực_kì hài_lòng
+20045033,185860447_v1,185860447,20241209,674e66e66aabe921,5,positive,False,False,0,Cực_kì hài_lòng
 20045351,273582203_v1,273582203,20241210,327ab34069b652a7,4,positive,False,False,0,Hài_lòng
 20045353,102432143_v1,102432143,20241210,327ab34069b652a7,5,positive,False,False,0,Cực_kì hài_lòng
 20045514,24598534_v1,24598534,20241210,e872699279d6f37b,5,positive,False,False,0,"Cực_kì hài_lòng Làm_nóng nhanh , máy nhỏ gọn_tiện khi mang theo đi du_lịch !"
 20045628,21894780_v1,21894780,20241210,ce29d49458b3da2f,4,positive,False,False,0,Hài_lòng
 20045636,176545146_v1,176545146,20241210,17ff0a63f12e0852,5,positive,False,False,0,Cực_kì hài_lòng
+20045803,147903536_v1,147903536,20241210,bc9d106e7f056b33,5,positive,False,False,0,Cực_kì hài_lòng Tôi rất hài_lòng với sản_phẩm này
 20045936,276614395_v1,276614395,20241210,f8aa9da00d74762e,5,positive,False,False,0,"Cực_kì hài_lòng Dùng bơm hay hút chân không đều được và nhanh_chóng , 10 điểm cho sự đa_năng"
+20046332,51470321_v1,51470321,20241211,772a21f63aaa587d,5,positive,False,False,0,Cực_kì hài_lòng
 20046608,73628813_v1,73628813,20241211,d36d575deca8b588,5,positive,False,False,0,Cực_kì hài_lòng
 20046878,41612026_v1,41612026,20241212,1369f12df5ba1c7f,4,positive,False,False,0,Hài_lòng Giá tiền phù_hợp với chất_lượng sản_phẩm
 20046985,178462936_v1,178462936,20241212,7551b4cc94ece1dc,5,positive,False,False,1,"Cực_kì hài_lòng Tạm_thời để 5 * nhưng ko thật_sự hài_lòng . Tại_sao trên web là Made in Indonesia , trong khi trên hộp lại là Trung_Quốc . Cần_sự giải_thích rõ_ràng ."
@@ -7245,8 +7277,10 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20048158,274990852_v1,274990852,20241213,f46176494787001b,5,positive,False,False,0,Cực_kì hài_lòng
 20048175,394854_v1,394854,20241213,8a85a5c46683ba31,5,positive,False,False,0,Cực_kì hài_lòng
 20048334,185248203_v1,185248203,20241214,e9aa2f06970342f5,1,negative,False,False,0,"Rất không hài_lòng Sản_phẩm kém chất_lượng , xay một_chút phải dừng lại , cối thì bé , sau 20 phút mới xay lại được , mua phí tiền"
+20048379,185860447_v1,185860447,20241214,24873e0133ddf4f7,5,positive,False,False,0,"Cực_kì hài_lòng đẹp , dễ lau_chùi vệ_sinh , tốc_độ sôi nhanh"
 20048667,272428559_v1,272428559,20241214,69c02cb065e3007d,5,positive,False,False,0,"Cực_kì hài_lòng Đã nhận được ấm và * * * thử , sôi_siêu nhanh , đèn máy đẹp , đúng màu mình iu thik nữa , rất là hài_lòng 👍_👍"
 20048691,273263931_v1,273263931,20241214,1f6a9ffe2b46e2d2,4,positive,False,False,0,Hài_lòng Dùng tốt nóng nhanh
+20049094,185860447_v1,185860447,20241215,f20ecbb5fa2fec23,5,positive,False,False,0,Cực_kì hài_lòng
 20049114,2365981_v1,2365981,20241215,e09dc7cd5e8492c8,5,positive,False,False,0,Cực_kì hài_lòng Tốt giao nhanh
 20049143,274686354_v1,274686354,20241215,dd2ece165314ebed,5,positive,False,False,0,Cực_kì hài_lòng
 20049147,274686354_v1,274686354,20241215,dd2ece165314ebed,5,positive,False,False,0,Cực_kì hài_lòng
@@ -7266,6 +7300,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20050864,273262929_v1,273262929,20241217,6edc99b28e05f3ec,5,positive,False,False,0,Cực_kì hài_lòng Tuyệt_vời . Xay mạnh lắm
 20050872,56048866_v1,56048866,20241217,e9e8a996f1d38fb0,3,neutral,False,False,0,"Bình_thường Hình_thức hơi xấu , màng ngoài ko thẳng"
 20050929,118137722_v1,118137722,20241217,7075e985a1cb9231,5,positive,False,False,0,Cực_kì hài_lòng
+20050982,147903536_v1,147903536,20241217,dddf4d72cfe9687d,5,positive,False,False,0,Cực_kì hài_lòng
 20051232,72285990_v1,72285990,20241218,c028345511ea2c9e,5,positive,False,False,0,Cực_kì hài_lòng
 20051316,186318183_v1,186318183,20241218,5400a70e40648c6d,5,positive,False,False,0,"Cực_kì hài_lòng rất hài_lòng với sản_phẩm , đúng như mô_tả , chất_lượng tốt"
 20051753,197627322_v1,197627322,20241219,0334454dc7255f7a,5,positive,False,False,0,"Cực_kì hài_lòng Đun_sôi nhanh , mẫu_mã đẹp chắc_chắn . Nhựa_bọc ngoài an_toàn"
@@ -7289,6 +7324,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20053942,276388764_v1,276388764,20241223,2378499e8f0be60b,5,positive,False,False,0,Cực_kì hài_lòng Tôi về kiểm_tra đơn hàng nếu có việc gì tôi sẽ báo soh
 20053957,16215259_v1,16215259,20241223,0071b85ce9d2d001,4,positive,False,False,0,Hài_lòng
 20053982,276232394_v1,276232394,20241223,c0675bb9707bcde4,5,positive,False,False,0,"Cực_kì hài_lòng Nồi_nấu nhanh , có hai chức_năng nấu nhanh và chậm , có lớp chống dính an_toàn , rất dễ_dàng vệ_sinh sau khi nấu xong . Vỏ thùng carton thân_thiện với môi_trường"
+20053995,274455548_v1,274455548,20241223,33665cef50f0d36a,5,positive,False,False,0,Cực_kì hài_lòng
 20054021,186577383_v1,186577383,20241223,68977df7ee8b740e,4,positive,False,False,0,"Hài_lòng ồn , lực mạnh ."
 20054079,40721891_v1,40721891,20241223,02d78c458e07688a,5,positive,False,False,0,Cực_kì hài_lòng
 20054420,276616718_v1,276616718,20241223,22c2365ba19b4510,5,positive,False,False,0,"Cực_kì hài_lòng Giao_hàng nhanh , gấp gọn được nên dễ_dàng mang theo , có dây nên an_toàn hơn"
@@ -7313,6 +7349,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20057494,274705115_v1,274705115,20241229,6aa5961ee02f760f,1,negative,False,False,0,"Rất không hài_lòng Quạt 668 ngàn có 4 cánh , quạt này không phải quat này có giá 400 k , treo đầu dê bán thịt * * * đề_nghị đổi lại"
 20057726,185248203_v1,185248203,20241230,69dda875d65dbc31,5,positive,False,False,0,Cực_kì hài_lòng Xay_mạnh dễ vệ_sinh xoay nghiễn
 20057786,88206665_v1,88206665,20241230,8790ea5301017842,5,positive,False,False,0,Cực_kì hài_lòng
+20057999,147903536_v1,147903536,20241230,ed0e056aaac4841c,5,positive,False,False,0,Cực_kì hài_lòng
 20058154,271354938_v1,271354938,20241230,cb65631ae9201f2b,5,positive,False,False,0,Cực_kì hài_lòng
 20058228,275847974_v1,275847974,20241231,936a2a03006e41c2,5,positive,False,False,0,"Cực_kì hài_lòng Máy nhỏ gọn nhưng vẫn khỏe , chạy êm hơn các dòng 3898 , 18550 . Vấn_đề là tìm phụ_kiện rất khó ."
 20058535,207815008_v1,207815008,20241231,3273758ab77a9371,5,positive,False,False,0,Cực_kì hài_lòng
@@ -7378,6 +7415,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20066281,276962527_v1,276962527,20250114,ffe529a6718c00ce,5,positive,False,False,0,"Cực_kì hài_lòng Rất hài_lòng , đã đặt thêm để làm_quà"
 20066482,274990852_v1,274990852,20250115,7006ea9bfbc38c56,5,positive,False,False,0,"Cực_kì hài_lòng Tôi mới nhận nồi và chưa dùng . Bên Tiki giao hàng nhanh , đóng_gói cẩn_thẩn . Kiểm_tra thấy yên_tâm về chất_lượng . Nhân_viên giao hàng thân_thiện và nhiệt_tình với khách_hàng ."
 20066609,102431931_v1,102431931,20250115,78f70fd46ec299c3,5,positive,False,False,0,Cực_kì hài_lòng Rất cảm_ơn
+20066617,147903536_v1,147903536,20250115,3614d55cb95d6e07,5,positive,False,False,0,Cực_kì hài_lòng
 20066837,274990852_v1,274990852,20250115,e00112048afbc872,5,positive,False,False,0,Cực_kì hài_lòng
 20067180,95569739_v1,95569739,20250116,253c5ef69b53af2f,1,negative,False,False,0,"Rất không hài_lòng Tông_đơ tôi mua bị hư rồi , thủ_tục gửi sản_phẩm bảo_hành thế_nào ah"
 20067212,46384074_v1,46384074,20250116,d74984b851f3aaa2,5,positive,False,False,0,Cực_kì hài_lòng
@@ -7400,8 +7438,10 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20069540,36249741_v1,36249741,20250119,1558e292cbea8ee4,5,positive,False,False,0,Cực_kì hài_lòng
 20069628,200962888_v1,200962888,20250120,2dadb55e59533773,4,positive,False,False,0,"Hài_lòng Nói_chung là hài_lòng , ngoại_trừ màu không hoàn_toàn ưng vì đen quá và thông_tin công_suất không rõ_ràng , số 1800W in rất to nhưng chú_thích rất nhỏ là ở điện_áp_240V , còn ở điện_áp_220V công_suất chỉ là 1500W"
 20070221,276042566_v1,276042566,20250121,2fab65e845e9983c,4,positive,True,False,0,"Hài_lòng sử_dụng gần 1 tháng thì sản_phẩm bị lỗi . trả hàng gần 14 ngày chưa xong . liên_hệ cskh cũng chẳng giải_quyết được gì , cứ bảo chờ , bếp gas là vật_dụng sử_dụng hằng ngày bảo chờ . mua giờ ko biết bếp gas . vvv ko nên mua trên app tiki"
+20070363,147903536_v1,147903536,20250121,c67606879231845a,5,positive,False,False,0,Cực_kì hài_lòng
 20070364,118137722_v1,118137722,20250121,fb75cf09402b9ae6,3,neutral,True,False,0,Bình_thường Giao chậm . Đánh_giám 2 sao
 20070500,60222330_v1,60222330,20250121,9810e8382d50b328,4,positive,False,False,0,Hài_lòng Lõi_lọc như giới_thiệu nhé . Hài_lòng .
+20070602,147903536_v1,147903536,20250121,9449e1b0743a88a6,5,positive,False,False,0,Cực_kì hài_lòng
 20070793,143116407_v1,143116407,20250122,7a3421ead1b9d19c,1,negative,False,False,0,"Rất không hài_lòng Sản_phâm thì ok , tôi đã mua 1 sp trước đó và thấy giao hàng nhanh , sp tôi . Đơn này tôi đặt mua tiếp 2 sản_phẩm , tiền đã thanh_toán 2 sản_phâm , phía bao_bì đóng_gói ghi là 2 sp nhưng bao_bì bé chỉ như 1 sp và mở ra chỉ có 1 sp . Đề_nghị Shop và Tiki liên_hệ và giao đủ sản_phẩm hoặc hoàn lại tiền 1 sp cho tôi"
 20070846,20831735_v1,20831735,20250122,f222bb1e03de1f14,5,positive,False,False,0,Cực_kì hài_lòng
 20070867,173425151_v1,173425151,20250122,2bd21974dd211481,5,positive,False,False,0,Cực_kì hài_lòng
@@ -7409,6 +7449,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20070968,70832055_v1,70832055,20250122,621d777693b8dc49,5,positive,False,False,0,Cực_kì hài_lòng
 20071337,275840411_v1,275840411,20250123,c6512491c9a9d678,5,positive,False,False,0,Cực_kì hài_lòng
 20071501,80964740_v1,80964740,20250123,b914a2152d06855d,5,positive,False,False,0,"Cực_kì hài_lòng Hàng dùng ôk_nha , ủng_hộ shop"
+20071507,147903536_v1,147903536,20250123,9bef3a5e059e7d22,5,positive,False,False,0,"Cực_kì hài_lòng Dùng ok , giao nhanh , đúng mô_tả"
 20071749,271199618_v1,271199618,20250123,876a5478e5359973,5,positive,False,False,0,Cực_kì hài_lòng
 20071798,70832055_v1,70832055,20250123,4fa21e30e7178433,1,negative,False,False,0,Rất không hài_lòng Thật_sự máy_cạo râu_panasonic không được hài_lòng sản_phẩm cạo_Râu không_thể cắt hết chân đi được . Rất chán
 20071905,1953341_v1,1953341,20250124,76a998940953c589,5,positive,False,False,0,Cực_kì hài_lòng
@@ -7451,6 +7492,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20076810,271354938_v1,271354938,20250206,6bbd3bfbdc2b1d3c,4,positive,False,False,0,Hài_lòng
 20076852,197627322_v1,197627322,20250206,2714634b4537317f,5,positive,False,False,0,Cực_kì hài_lòng Sản_phẩm tốt
 20076971,276424012_v1,276424012,20250206,913d4c5d24bf977c,5,positive,False,False,0,Cực_kì hài_lòng Nồi rất ok nhé . Gọn_gàng mà_lại được nhiều
+20077013,147903536_v1,147903536,20250206,a2a542e84815e707,5,positive,False,False,0,Cực_kì hài_lòng Giao hàng nhanh . bếp mẫu_mã đẹp .
 20077118,273263931_v1,273263931,20250207,db231073655be032,5,positive,False,False,0,Cực_kì hài_lòng
 20077131,466383_v1,466383,20250207,54679470c2eae101,5,positive,False,False,0,Cực_kì hài_lòng Xay tốt
 20077181,10908328_v1,10908328,20250207,1806681b054eb28c,5,positive,False,False,0,Cực_kì hài_lòng
@@ -7510,6 +7552,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20084678,200960647_v1,200960647,20250220,03cf9313526ab7ec,5,positive,False,False,0,Cực_kì hài_lòng
 20084727,1953341_v1,1953341,20250220,c867371517b2314e,5,positive,False,False,0,Cực_kì hài_lòng
 20084772,276146820_v1,276146820,20250220,64fddb39c920d9ff,5,positive,False,False,0,Cực_kì hài_lòng
+20084936,147903536_v1,147903536,20250220,88b960d92fc2debf,5,positive,False,False,0,Cực_kì hài_lòng
 20084937,273262921_v1,273262921,20250220,88b960d92fc2debf,5,positive,False,False,1,Cực_kì hài_lòng
 20085041,273377117_v1,273377117,20250220,477418421a4a6b58,1,negative,False,False,0,Rất không hài_lòng Bếp đã bị vở ở bên trong
 20085045,205920423_v1,205920423,20250220,ab0413865414ca73,5,positive,False,False,0,Cực_kì hài_lòng
@@ -7597,6 +7640,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20095080,270712336_v1,270712336,20250312,63bd61fef1cc2252,5,positive,False,False,0,"Cực_kì hài_lòng sài đc 1 tháng 1 ngày , nhận 13 tháng 3 h hư_ròi"
 20095248,197627322_v1,197627322,20250312,a7afe5156e903bfc,5,positive,False,False,0,Cực_kì hài_lòng
 20095769,262733056_v1,262733056,20250313,7241a3b133d1bb7a,5,positive,False,False,0,Cực_kì hài_lòng
+20095907,147903536_v1,147903536,20250313,82acac5fc4f5d556,5,positive,False,False,0,Cực_kì hài_lòng
 20096082,47197271_v1,47197271,20250314,1a4856694d25e235,1,negative,False,False,0,Rất không hài_lòng Không cạo được râu con làm trầy da .
 20096207,263079168_v1,263079168,20250314,14dc9fc2dcb90bf9,5,positive,False,False,0,Cực_kì hài_lòng
 20096251,55719960_v1,55719960,20250314,7bb4fcf92400be51,3,neutral,False,False,0,Bình_thường Thiếu quà tặng .._bộ kéo cắt tóc không có nha shop
@@ -7609,6 +7653,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20097033,173425151_v1,173425151,20250316,4741493fd9eea106,5,positive,False,False,0,Cực_kì hài_lòng
 20097056,1953341_v1,1953341,20250316,0f99be6571bd592a,5,positive,False,False,0,Cực_kì hài_lòng
 20097089,2394877_v1,2394877,20250316,54bacb77f5a8953c,5,positive,False,False,0,Cực_kì hài_lòng
+20097139,185860447_v1,185860447,20250316,76202d36251cd5b8,4,positive,False,False,0,Hài_lòng
 20097260,186318183_v1,186318183,20250316,1665da98a50d5911,5,positive,False,False,0,Cực_kì hài_lòng
 20097567,169561154_v1,169561154,20250317,9b29f61f8c2c92e5,5,positive,False,False,0,"Cực_kì hài_lòng Máy chắc_chắn , khỏe . Dùng ok"
 20097765,34281542_v1,34281542,20250317,c084da706162e37c,5,positive,False,False,0,Cực_kì hài_lòng
@@ -8017,6 +8062,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20146019,277811686_v1,277811686,20250712,cf7f1583a2d2e816,3,neutral,False,False,0,"Bình_thường Xấu , quá nhiều nan_cản trở_gió , không có hiển_thị pin + mức gió"
 20146312,274573315_v1,274573315,20250713,6f658daf9d0bbfb1,5,positive,False,False,0,Cực_kì hài_lòng
 20146333,394854_v1,394854,20250713,96defe921533567f,5,positive,False,False,0,Cực_kì hài_lòng
+20146557,185860447_v1,185860447,20250714,58c5bffb8ea7d70d,5,positive,False,False,0,Cực_kì hài_lòng
 20146638,277780931_v1,277780931,20250714,0459b7a9091d12d2,5,positive,False,False,0,Cực_kì hài_lòng
 20146677,273640530_v1,273640530,20250714,a67a394e3a0e3502,5,positive,False,False,1,Cực_kì hài_lòng
 20146711,47197271_v1,47197271,20250714,d9bed67f0dfb1465,5,positive,False,False,0,Cực_kì hài_lòng Sản_phẩm tốt rất đáng lựa_chọn
@@ -8114,6 +8160,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20157178,276639498_v1,276639498,20250810,b3620e111377a373,5,positive,False,False,0,Cực_kì hài_lòng
 20157343,162841495_v1,162841495,20250811,db3bd96133c5e6f0,5,positive,False,False,0,"Cực_kì hài_lòng Máy chạy im , cạo sát , hàng tốt"
 20157365,3577985_v1,3577985,20250811,b79bf0f3e46cee4c,5,positive,False,False,0,Cực_kì hài_lòng
+20157414,147903536_v1,147903536,20250811,b38374f969ed1281,5,positive,False,False,0,Cực_kì hài_lòng
 20157511,278061149_v1,278061149,20250811,e4719b4c36136eae,5,positive,False,False,0,Cực_kì hài_lòng
 20157515,58047274_v1,58047274,20250811,bf66d002c117d489,5,positive,False,False,0,Cực_kì hài_lòng
 20157565,275494237_v1,275494237,20250811,77a77164959c69fb,5,positive,False,False,0,Cực_kì hài_lòng
@@ -8450,6 +8497,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20193226,178462936_v1,178462936,20251125,f4397197d1852c81,5,positive,False,False,0,"Cực_kì hài_lòng Xài_ok , sử_dụng bằng pin 2 aa"
 20193254,182849593_v1,182849593,20251125,2bb58f98c7a241e8,5,positive,False,False,0,Cực_kì hài_lòng
 20193318,81676555_v1,81676555,20251125,0c6116639d431243,5,positive,False,False,0,Cực_kì hài_lòng
+20193369,185860447_v1,185860447,20251126,c6c623908f9c9281,5,positive,False,False,0,Cực_kì hài_lòng
 20193402,392857_v1,392857,20251126,3be3893703293c3b,5,positive,False,False,0,Cực_kì hài_lòng ok
 20193668,276641396_v1,276641396,20251127,ce7157756e30a8f1,4,positive,False,False,0,"Hài_lòng Sản_phẩm ok mua máy + pin 610 k . thân máy 280 k , pin có 10 cell . Vậy mua pin riêng 20 cell có 200 k loại tốt"
 20193733,530774_v1,530774,20251127,a662e93c7a0c1c56,5,positive,False,False,0,Cực_kì hài_lòng Tốt
@@ -8477,6 +8525,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20196552,178462960_v1,178462960,20251209,6f68d95f6850cfce,5,positive,False,False,0,Cực_kì hài_lòng
 20196680,119624684_v1,119624684,20251210,871c3dcccb3308b7,4,positive,False,False,0,Hài_lòng
 20196904,276319339_v1,276319339,20251211,943e3f6247d84e57,1,negative,False,False,0,Rất không hài_lòng sp mình chọn màu bạc lại giao màu đen . Sp như răng_rụng .
+20196971,274455548_v1,274455548,20251211,85023951abdaa710,1,negative,False,False,0,Rất không hài_lòng Đồ_đểu cạo yếu không sạch . * * *
 20197094,271199618_v1,271199618,20251211,655ea0380f984270,5,positive,False,False,0,Cực_kì hài_lòng
 20197143,72580426_v1,72580426,20251211,aa32aba9c0f43443,5,positive,False,False,0,Cực_kì hài_lòng
 20197161,277809676_v1,277809676,20251211,29898387f68c7ea8,5,positive,False,False,0,Cực_kì hài_lòng
@@ -8950,6 +8999,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20228102,278755966_v1,278755966,20260421,cc23457c2f62f9c7,5,positive,False,False,0,Cực_kì hài_lòng
 20228262,16934551_v1,16934551,20260421,57f96605dbc014ec,5,positive,False,False,0,Cực_kì hài_lòng
 20228364,278531955_v1,278531955,20260422,2cb75bb29d534036,4,positive,False,False,0,Hài_lòng
+20228508,185860447_v1,185860447,20260423,b2406646b7ce3d54,5,positive,False,False,0,Cực_kì hài_lòng Nồi_nấu rất nhanh . Tốt .
 20228668,42958067_v1,42958067,20260423,f860ea9ac7159db7,4,positive,False,False,0,Hài_lòng
 20228784,178462936_v1,178462936,20260424,07917744fbcebf0f,4,positive,False,False,0,Hài_lòng Ok r_nha . Máy chạy khá ổn
 20228797,275494237_v1,275494237,20260424,f01c07b9e6b70080,4,positive,False,False,0,Hài_lòng
@@ -9513,6 +9563,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20271401,277809676_v1,277809676,20261129,4e27f3e941327153,5,positive,False,False,0,"Cực_kì hài_lòng máy đẹp , chắc_chắn , xay mịn đều tơi"
 20271593,4534531_v1,4534531,20261130,6617b9157cf1be76,5,positive,False,False,0,Cực_kì hài_lòng
 20271668,277741834_v1,277741834,20261201,a7a5642700a0511f,4,positive,False,False,0,Hài_lòng
+20271741,275045825_v1,275045825,20261201,13c9c40cbc39b216,5,positive,False,False,0,"Cực_kì hài_lòng Giao hàng khá nhanh , giá_cả hợp_lý ."
 20271787,277812167_v1,277812167,20261202,44a8b9e2673ae429,4,positive,False,False,0,Hài_lòng Máy_hơi yều
 20271999,684651_v1,684651,20261204,af5b991e7202681b,5,positive,False,False,0,Cực_kì hài_lòng
 20272581,277809787_v1,277809787,20261209,eeba5632a5828e47,5,positive,False,False,0,Cực_kì hài_lòng
@@ -9537,3 +9588,7 @@ review_id,product_sk,product_id,date_key,customer_hash,rating,sentiment_label,is
 20273923,81676555_v1,81676555,20261222,044bf981de2d1653,5,positive,False,False,0,Cực_kì hài_lòng
 20274020,272428559_v1,272428559,20261223,e2d298bac4398d08,5,positive,False,False,0,Cực_kì hài_lòng
 20274021,273358997_v3,273358997,20261223,81f95d03b0bb9f28,5,positive,False,False,0,Cực_kì hài_lòng
+20274110,147903536_v2,147903536,20261223,3059cfeb8333eadd,5,positive,False,False,0,Cực_kì hài_lòng Ok_sài tốt nên mua
+20274161,278694221_v2,278694221,20261224,f3dbb189378252c7,5,positive,False,False,0,Cực_kì hài_lòng
+20274179,276042548_v1,276042548,20261224,e86c0cd6874be861,5,positive,False,False,0,Cực_kì hài_lòng
+20274188,279668658_v2,279668658,20261224,8d8307a3d936a150,5,positive,False,False,0,Cực_kì hài_lòng
