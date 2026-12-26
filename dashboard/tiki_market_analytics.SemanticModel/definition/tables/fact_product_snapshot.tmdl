@@ -75,6 +75,107 @@ table fact_product_snapshot
 		formatString: #,##0
 		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20007
 
+	measure 'Current Price' =
+			VAR LatestDay = MAX(fact_product_snapshot[date_key])
+			RETURN
+			    CALCULATE(AVERAGE(fact_product_snapshot[price]), fact_product_snapshot[date_key] = LatestDay)
+		formatString: #,##0₫
+		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20008
+
+	measure 'On Latest Day' =
+			VAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+			RETURN
+			    IF(CALCULATE(COUNTROWS(fact_product_snapshot), fact_product_snapshot[date_key] = LastDay) > 0, 1)
+		formatString: 0
+		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20009
+
+	measure 'Is Quality Risk' =
+			VAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+			RETURN
+			    IF(
+			        CALCULATE(
+			            COUNTROWS(fact_product_snapshot),
+			            fact_product_snapshot[date_key] = LastDay,
+			            fact_product_snapshot[review_count] >= 5,
+			            fact_product_snapshot[rating_average] < 4.5
+			        ) > 0, 1
+			    )
+		formatString: 0
+		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20010
+
+	measure 'Is Star' =
+			VAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+			RETURN
+			    IF(
+			        CALCULATE(
+			            COUNTROWS(fact_product_snapshot),
+			            fact_product_snapshot[date_key] = LastDay,
+			            fact_product_snapshot[review_count] >= 5,
+			            fact_product_snapshot[rating_average] >= 4.5,
+			            fact_product_snapshot[quantity_sold] >= 100
+			        ) > 0, 1
+			    )
+		formatString: 0
+		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20011
+
+	measure Strategy =
+			VAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+			VAR Units = CALCULATE(SUM(fact_product_snapshot[quantity_sold]), fact_product_snapshot[date_key] = LastDay)
+			VAR Reviews = CALCULATE(MAX(fact_product_snapshot[review_count]), fact_product_snapshot[date_key] = LastDay)
+			VAR Rating = CALCULATE(MAX(fact_product_snapshot[rating_average]), fact_product_snapshot[date_key] = LastDay)
+			RETURN
+			    IF(
+			        HASONEVALUE(dim_product[product_id]) && NOT ISBLANK(Units),
+			        SWITCH(
+			            TRUE(),
+			            Reviews < 5, "Chưa đủ đánh giá",
+			            Rating >= 4.5 && Units >= 100, "1. Promote (Ngôi sao)",
+			            Rating >= 4.5, "2. Nurture (Cơ hội)",
+			            Units >= 100, "3. Audit (Rủi ro)",
+			            "4. Delist (Ưu tiên thấp)"
+			        )
+			    )
+		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20012
+
+	measure 'Is Assortment Gap' =
+			VAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+			VAR Segment = CALCULATE(SELECTEDVALUE(fact_product_snapshot[price_segment]), REMOVEFILTERS(dim_subcategory))
+			VAR Skus = CALCULATE(COUNTROWS(fact_product_snapshot), fact_product_snapshot[date_key] = LastDay)
+			RETURN
+			    IF(
+			        HASONEVALUE(dim_subcategory[subcategory_id])
+			            && SELECTEDVALUE(dim_subcategory[subcategory_id]) <> -1
+			            && Segment IN {"Dưới 200k", "200k - 500k", "500k - 1.5M"}
+			            && NOT ISBLANK([Subcategory SKUs])
+			            && ISBLANK(Skus), 1
+			    )
+		formatString: 0
+		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20013
+
+	measure 'Subcategory SKUs' =
+			VAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+			RETURN
+			    CALCULATE(
+			        COUNTROWS(fact_product_snapshot),
+			        ALL(fact_product_snapshot),
+			        VALUES(dim_subcategory[subcategory_id]),
+			        fact_product_snapshot[date_key] = LastDay
+			    )
+		formatString: #,##0
+		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20014
+
+	measure 'Subcategory Revenue' =
+			VAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+			RETURN
+			    CALCULATE(
+			        SUMX(fact_product_snapshot, fact_product_snapshot[price] * fact_product_snapshot[quantity_sold]),
+			        ALL(fact_product_snapshot),
+			        VALUES(dim_subcategory[subcategory_id]),
+			        fact_product_snapshot[date_key] = LastDay
+			    )
+		formatString: #,##0₫
+		lineageTag: 71a8fb12-32a1-4354-a951-8743c4a20015
+
 	column snapshot_id
 		dataType: string
 		lineageTag: 7e96287f-5956-4ac0-a2bd-c2d88773cb58

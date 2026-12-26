@@ -204,4 +204,4 @@ the SQL views and the Power BI measures, and each has a test.
 Checked by querying the model engine of Power BI Desktop 2.160 after a full refresh from the Excel file:
 all 10 relationships are ready, no measure has an error, and the measures return the same numbers as the
 SQL views (82,455,188,154 VND, 203,250 units, average rating 4.49, 2,172 SKUs for 2026-12-15).
-The visuals themselves (layout, formatting) were not inspected.
+The seven pages were reviewed visually on 2026-12-26; see `docs/journal.md` for the defects found and fixed.

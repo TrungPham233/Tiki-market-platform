@@ -11,7 +11,7 @@
 | Giai đoạn hiện tại | Giai đoạn 1 đến 4 xong; giai đoạn 3 xong theo tiêu chí đã nới (7 lượt tự chạy trong 10 ngày, thiếu 20, 22, 25/12) |
 | Dữ liệu đang có | 10 ngày crawl (16/11, 15/12 đến 19/12, 21/12, 23/12, 24/12, 26/12): 2.321 sản phẩm, 22.471 snapshot giá, 9.614 review |
 | Lần chạy pipeline gần nhất | 2026-12-26, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 9 phút 9 giây |
-| Việc kế tiếp | Người dùng bấm Refresh và xem lại các trang Power BI; giai đoạn 5 là tùy chọn |
+| Việc kế tiếp | Các việc bắt buộc đã xong; giai đoạn 5 là tùy chọn |
 
 ## Cách viết một mục
 
@@ -501,3 +501,23 @@ Thị phần Lock&Lock thô tăng từ 23,7% lên 35,3% trong 11 ngày. Nếu gh
 - Thị phần hiện tại vẫn phụ thuộc giới hạn 2.000 sản phẩm; muốn chắc hơn thì phải crawl cả danh mục.
 - Chưa xem lại các trang Power BI bằng mắt.
 - Test: 73 đạt. Lần chạy đầu, một trong hai nhóm test Spark chạy song song bị treo (JVM thoát, pytest chờ mãi); chạy lại riêng thì đạt trong 51 giây. Chưa rõ nguyên nhân; nên chạy các test Spark lần lượt.
+
+## 2026-12-26 · Giai đoạn 4 (bổ sung) · Xem 7 trang Power BI bằng mắt và sửa lỗi
+
+**Đã làm**
+- Mở báo cáo, Refresh, xem từng trang; sửa `generate_pbip_dashboards.py` và các file báo cáo.
+- Trang 4 và 6: hai bảng không bao giờ tải xong vì dùng cột giá thô cạnh cột của nhiều dimension; thay bằng measure `Current Price`. Thêm bộ lọc đúng theo thiết kế (`Is Quality Risk`, `Is Star`, `Strategy`).
+- Trang 3: biểu đồ gian hàng chính hãng dùng `is_official_seller`, cờ này luôn sai trong dữ liệu crawl; thay bằng Tiki Trading so với người bán khác.
+- Trang 1: cảnh báo mới nhất lên đầu, có `alert_type`. Trang 2: bộ lọc giá hiện lựa chọn. Trang 3: xếp hạng theo doanh thu. Trang 5: bảng khoảng trống liệt kê đúng các ô trống.
+
+**Vì sao**
+Trước đây chỉ kiểm bằng truy vấn: số tổng đúng nên không thấy các bảng trống.
+
+**Kết quả**
+- Sau Refresh, khớp PostgreSQL: 84 sản phẩm rủi ro, 4 nhóm chiến lược (166 Promote, 209 Nurture, 16 Audit, 68 Delist, 1.862 chưa đủ đánh giá), Tiki Trading 80,1%. Hai bảng bị treo giờ tải dưới 1 giây.
+- Thêm 3 test: visual chỉ dùng trường có thật, bảng không trộn cột fact thô với nhiều dimension, bảng hành động có lọc và sắp xếp. Toàn bộ test: 76 đạt.
+
+**Còn lại / phát sinh**
+- Ngưỡng "bán nhiều" là 100 sản phẩm, do mình chọn; cần người dùng xác nhận.
+- Muốn có cờ chính hãng đúng thì phải tìm trường khác trong API của Tiki.
+- Bộ lọc giá ở trang 2 chỉ tác động biểu đồ phân tán.

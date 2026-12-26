@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "table_watch_04",
   "position": {
     "x": 40,
@@ -23,10 +23,10 @@
                       "Entity": "dim_product"
                     }
                   },
-                  "Property": "name"
+                  "Property": "product_id"
                 }
               },
-              "queryRef": "dim_product.name"
+              "queryRef": "dim_product.product_id"
             },
             {
               "field": {
@@ -43,16 +43,16 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_product_snapshot"
                     }
                   },
-                  "Property": "price"
+                  "Property": "Current Price"
                 }
               },
-              "queryRef": "fact_product_snapshot.price"
+              "queryRef": "fact_product_snapshot.Current Price"
             },
             {
               "field": {
@@ -92,9 +92,39 @@
                 }
               },
               "queryRef": "fact_product_snapshot.Total Volume Sold"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "dim_product.name"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_product_snapshot"
+                  }
+                },
+                "Property": "Average Rating"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "visualContainerObjects": {
@@ -111,7 +141,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Danh sách Sản phẩm Cần Giám sát Chất lượng (Quality Risk Watchlist)'"
+                  "Value": "'Danh sách Sản phẩm Cần Giám sát Chất lượng: từ 5 đánh giá, điểm dưới 4.5 (Quality Risk Watchlist)'"
                 }
               }
             }
@@ -120,5 +150,57 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "filter_table_watch_04",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_product_snapshot"
+              }
+            },
+            "Property": "Is Quality Risk"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_product_snapshot",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "Is Quality Risk"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

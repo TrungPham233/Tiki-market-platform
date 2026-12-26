@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "table_gap_05",
   "position": {
     "x": 40,
@@ -49,10 +49,10 @@
                       "Entity": "fact_product_snapshot"
                     }
                   },
-                  "Property": "Total Active SKUs"
+                  "Property": "Subcategory SKUs"
                 }
               },
-              "queryRef": "fact_product_snapshot.Total Active SKUs"
+              "queryRef": "fact_product_snapshot.Subcategory SKUs"
             },
             {
               "field": {
@@ -62,26 +62,30 @@
                       "Entity": "fact_product_snapshot"
                     }
                   },
-                  "Property": "Total Volume Sold"
+                  "Property": "Subcategory Revenue"
                 }
               },
-              "queryRef": "fact_product_snapshot.Total Volume Sold"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_product_snapshot"
-                    }
-                  },
-                  "Property": "Total Estimated Revenue"
-                }
-              },
-              "queryRef": "fact_product_snapshot.Total Estimated Revenue"
+              "queryRef": "fact_product_snapshot.Subcategory Revenue"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_product_snapshot"
+                  }
+                },
+                "Property": "Subcategory Revenue"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "visualContainerObjects": {
@@ -98,7 +102,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi tiết Cơ hội Bổ sung Sản phẩm vào Khoảng trống Danh mục (Gap Action Plan)'"
+                  "Value": "'Khoảng trống Danh mục: phân khúc dưới 1.5M chưa có sản phẩm nào (Gap Action Plan)'"
                 }
               }
             }
@@ -107,5 +111,57 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "filter_table_gap_05",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_product_snapshot"
+              }
+            },
+            "Property": "Is Assortment Gap"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_product_snapshot",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "Is Assortment Gap"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

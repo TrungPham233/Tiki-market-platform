@@ -29,7 +29,7 @@
 | Price-alert stream latency, Kafka source (event → alert written) | **p50 6.1 s / p95 19.9 s** (73/73 alerts, simulated load) | `python -m spark.streaming.measure_latency --source kafka` (2 s micro-batches; file source measured earlier: p50 2.3 s / p95 8.8 s) |
 | DWH load into PostgreSQL 15 (Docker) | **8 tables, 7 foreign keys, 9 views**; two consecutive loads, no error | `python -m data_warehouse.load_gold_to_postgres` (full rebuild in one transaction) |
 | Scheduled run in Airflow (Docker, custom image) | crawl DAG → ETL DAG → DWH load: **12 / 12 tasks**, ETL **9 min 9 s** | Airflow 2.8 LocalExecutor; run of 2026-12-26, see `docs/journal.md` |
-| Automated tests | **73 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
+| Automated tests | **76 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
 
 ---
 
@@ -158,7 +158,7 @@ The other test files cover crawler parsing, price-change detection (same event I
 - Price changes are only counted for products with a seller on both days, because Tiki keeps showing a different price after a product loses its seller. A change that happens while a product has no seller is therefore missed by the events; `vw_price_changes` compares with the last day that had a seller.
 - `quantity_sold` (all-time, as shown by Tiki) is not monotonic: it falls to 0 when a product loses its seller and changes when another seller takes over. Even with the same seller it can jump (one juicer gained 2,047 units in a day), so day-over-day sales cannot be derived from it reliably.
 - At most 20 reviews are fetched per product and crawl day, newest first since 2026-12-15. The reviews collected before that were ordered by helpfulness, so the current review set is not a random or a most-recent sample, and a product that gets more than 20 new reviews between two crawls still loses some.
-- Power BI reads the exported Excel/CSV files, not PostgreSQL. The model was checked in Power BI Desktop by querying its engine after a refresh (relationships, measures, numbers equal to the SQL views); the pages were not reviewed visual by visual.
+- Power BI reads the exported Excel/CSV files, not PostgreSQL. The model was checked in Power BI Desktop by querying its engine after a refresh (relationships, measures, numbers equal to the SQL views); the seven pages were reviewed visually on 2026-12-26, which uncovered two tables that never loaded and a chart built on a flag that is always false (`is_official_seller`); both are fixed.
 - MinIO/S3A settings exist but the `hadoop-aws` jar is not wired in; storage is the local filesystem.
 - Telegram failure notifications: a test message sent by hand arrived (2026-12-15). `tiki_quality_gate_drill` (started by hand, expected to fail) exercises the gate and the notification on a damaged copy of Silver; run in Airflow on 2026-12-16: the gate failed on the planted errors, Gold did not run and the real lakehouse was unchanged.
 - The Airflow image (`docker/airflow/Dockerfile`) is about 3.7 GB and each Spark task starts its own local driver, so the ETL takes about 8.5 minutes in Airflow against about 2.5 minutes in one local session.

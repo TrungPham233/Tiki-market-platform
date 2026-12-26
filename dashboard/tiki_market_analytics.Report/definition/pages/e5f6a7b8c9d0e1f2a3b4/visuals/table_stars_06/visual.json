@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "table_stars_06",
   "position": {
     "x": 1180,
@@ -23,23 +23,10 @@
                       "Entity": "dim_product"
                     }
                   },
-                  "Property": "name"
+                  "Property": "product_id"
                 }
               },
-              "queryRef": "dim_product.name"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_brand"
-                    }
-                  },
-                  "Property": "brand_name"
-                }
-              },
-              "queryRef": "dim_brand.brand_name"
+              "queryRef": "dim_product.product_id"
             },
             {
               "field": {
@@ -79,9 +66,39 @@
                 }
               },
               "queryRef": "fact_product_snapshot.Total Estimated Revenue"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "dim_product.name"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_product_snapshot"
+                  }
+                },
+                "Property": "Total Volume Sold"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "visualContainerObjects": {
@@ -98,7 +115,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top Sản phẩm Ngôi sao cần Đẩy mạnh Chiến dịch (Stars & Opportunities)'"
+                  "Value": "'Sản phẩm Ngôi sao: bán từ 100, điểm từ 4.5 (Stars)'"
                 }
               }
             }
@@ -107,5 +124,57 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "filter_table_stars_06",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_product_snapshot"
+              }
+            },
+            "Property": "Is Star"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_product_snapshot",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "Is Star"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

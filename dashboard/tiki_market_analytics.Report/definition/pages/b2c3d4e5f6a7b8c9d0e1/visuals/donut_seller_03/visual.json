@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "donut_seller_03",
   "position": {
     "x": 1040,
@@ -23,10 +23,10 @@
                       "Entity": "dim_seller"
                     }
                   },
-                  "Property": "is_official_seller"
+                  "Property": "seller_group"
                 }
               },
-              "queryRef": "dim_seller.is_official_seller",
+              "queryRef": "dim_seller.seller_group",
               "active": true
             }
           ]
@@ -64,7 +64,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tỷ trọng Doanh thu Gian hàng Chính hãng (Official Store vs 3rd Party)'"
+                  "Value": "'Tỷ trọng Doanh thu Tiki Trading so với Người bán khác (1P vs 3P)'"
                 }
               }
             }

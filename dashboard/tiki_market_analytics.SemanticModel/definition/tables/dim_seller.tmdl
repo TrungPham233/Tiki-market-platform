@@ -27,6 +27,12 @@ table dim_seller
 
 		annotation SummarizationSetBy = Automatic
 
+	column seller_group = IF(dim_seller[seller_name] = "Tiki Trading", "Tiki Trading", "Người bán khác")
+		lineageTag: 51cc4baf-223f-4098-af53-6a301ad05d76
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_seller = m
 		mode: import
 		source =

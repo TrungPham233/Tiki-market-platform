@@ -7,6 +7,11 @@ REPORT_DIR = BASE_DIR / "tiki_market_analytics.Report"
 SEMANTIC_DIR = BASE_DIR / "tiki_market_analytics.SemanticModel"
 
 
+def _tmdl_name(declaration):
+    """Name in "'Total Volume Sold' = ..." or "Strategy =": Power BI quotes a name only when it has to."""
+    return declaration.split(" =")[0].strip().strip("'")
+
+
 def test_pbip_files_exist():
     assert (BASE_DIR / "tiki_market_analytics.pbip").exists()
     assert REPORT_DIR.exists()
@@ -103,7 +108,7 @@ def test_snapshot_measures_use_latest_crawl_day():
     """fact_product_snapshot holds one row per product per day; totals must not add the days up."""
     tmdl = (SEMANTIC_DIR / "definition" / "tables" / "fact_product_snapshot.tmdl").read_text(encoding="utf-8")
     measures = [m for m in tmdl.split("\tmeasure ")[1:]]
-    by_name = {m.split("'")[1]: m.split("\n\tcolumn ")[0] for m in measures}
+    by_name = {_tmdl_name(m.split("\n")[0]): m.split("\n\tcolumn ")[0] for m in measures}
     for name in ["Total Estimated Revenue", "Total Volume Sold", "Average Rating", "Total Active SKUs",
                  "Average Discount Rate %", "Average Review Count"]:
         assert "fact_product_snapshot[date_key] = LatestDay" in by_name[name], name
@@ -140,6 +145,63 @@ def test_visual_data_roles_and_theme():
             cat_labels = vdata["visual"].get("objects", {}).get("categoryLabels", [{}])[0]
             show_val = cat_labels.get("properties", {}).get("show", {}).get("expr", {}).get("Literal", {}).get("Value")
             assert show_val == "false", f"Card {page_folder.name} must have categoryLabels show=false"
+
+
+def _visual(name):
+    path = next((REPORT_DIR / "definition" / "pages").glob(f"*/visuals/{name}/visual.json"))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _fields(node):
+    """(kind, entity, property) of every field used by a visual, its sort order and its filters."""
+    if isinstance(node, dict):
+        for kind in ("Column", "Measure"):
+            ref = node.get(kind, {})
+            entity = ref.get("Expression", {}).get("SourceRef", {}).get("Entity") if isinstance(ref, dict) else None
+            if entity:
+                yield kind, entity, ref["Property"]
+        for value in node.values():
+            yield from _fields(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _fields(value)
+
+
+def test_visuals_only_use_fields_that_exist_in_the_model():
+    known = set()
+    for tmdl in (SEMANTIC_DIR / "definition" / "tables").glob("*.tmdl"):
+        for line in tmdl.read_text(encoding="utf-8").splitlines():
+            for kind in ("column", "measure"):
+                if line.startswith(f"\t{kind} "):
+                    known.add((kind.capitalize(), tmdl.stem, _tmdl_name(line.split(" ", 1)[1])))
+    for path in (REPORT_DIR / "definition" / "pages").glob("*/visuals/*/visual.json"):
+        used = set(_fields(json.loads(path.read_text(encoding="utf-8"))))
+        assert used <= known, f"{path.parent.name}: {used - known}"
+
+
+def test_tables_do_not_mix_raw_fact_columns_with_several_dimensions():
+    """Such a table is evaluated for every combination of values and never finishes loading."""
+    for path in (REPORT_DIR / "definition" / "pages").glob("*/visuals/*/visual.json"):
+        visual = json.loads(path.read_text(encoding="utf-8"))["visual"]
+        if visual["visualType"] != "tableEx":
+            continue
+        columns = {(e, p) for kind, e, p in _fields(visual["query"]["queryState"]) if kind == "Column"}
+        dims = {e for e, _ in columns if e.startswith("dim_")}
+        facts = {e for e, _ in columns if e == "fact_product_snapshot"}
+        assert not (facts and len(dims) > 1), path.parent.name
+
+
+def test_action_tables_are_filtered_and_sorted():
+    for name, flag in [("table_watch_04", "Is Quality Risk"), ("table_gap_05", "Is Assortment Gap"),
+                       ("table_stars_06", "Is Star"), ("table_all_strat_06", "On Latest Day")]:
+        visual = _visual(name)
+        assert visual["filterConfig"]["filters"][0]["field"]["Measure"]["Property"] == flag
+        assert visual["visual"]["query"]["sortDefinition"]["sort"], name
+    alerts = _visual("table_alert_01")["visual"]["query"]
+    assert ("Column", "alerts", "alert_type") in set(_fields(alerts["queryState"]))
+    assert alerts["sortDefinition"]["sort"][0]["direction"] == "Descending"
+    # is_official_seller is false for every seller in the crawl
+    assert ("Column", "dim_seller", "seller_group") in set(_fields(_visual("donut_seller_03")))
 
 
 def test_dashboard_keys_are_integers_with_an_unknown_member():

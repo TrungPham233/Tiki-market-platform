@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "table_alert_01",
   "position": {
     "x": 40,
@@ -27,6 +27,19 @@
                 }
               },
               "queryRef": "alerts.triggered_at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alerts"
+                    }
+                  },
+                  "Property": "alert_type"
+                }
+              },
+              "queryRef": "alerts.alert_type"
             },
             {
               "field": {
@@ -121,6 +134,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "alerts"
+                  }
+                },
+                "Property": "triggered_at"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "visualContainerObjects": {
@@ -137,7 +167,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cảnh báo Giảm giá sốc & Flash Sale gần đây (Real-time Price Drop Alerts)'"
+                  "Value": "'Cảnh báo Giảm giá gần đây, SELLER_CHANGE = do đổi người bán (Price Drop Alerts)'"
                 }
               }
             }

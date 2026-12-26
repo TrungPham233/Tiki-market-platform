@@ -106,6 +106,115 @@ def update_fact_product_snapshot():
 \t\t\t```
 \t\tformatString: #,##0
 \t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20007
+
+\tmeasure 'Current Price' = ```
+\t\t\tVAR LatestDay = MAX(fact_product_snapshot[date_key])
+\t\t\tRETURN
+\t\t\t    CALCULATE(AVERAGE(fact_product_snapshot[price]), fact_product_snapshot[date_key] = LatestDay)
+\t\t\t```
+\t\tformatString: #,##0₫
+\t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20008
+
+\tmeasure 'On Latest Day' = ```
+\t\t\tVAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+\t\t\tRETURN
+\t\t\t    IF(CALCULATE(COUNTROWS(fact_product_snapshot), fact_product_snapshot[date_key] = LastDay) > 0, 1)
+\t\t\t```
+\t\tformatString: 0
+\t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20009
+
+\tmeasure 'Is Quality Risk' = ```
+\t\t\tVAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+\t\t\tRETURN
+\t\t\t    IF(
+\t\t\t        CALCULATE(
+\t\t\t            COUNTROWS(fact_product_snapshot),
+\t\t\t            fact_product_snapshot[date_key] = LastDay,
+\t\t\t            fact_product_snapshot[review_count] >= 5,
+\t\t\t            fact_product_snapshot[rating_average] < 4.5
+\t\t\t        ) > 0, 1
+\t\t\t    )
+\t\t\t```
+\t\tformatString: 0
+\t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20010
+
+\tmeasure 'Is Star' = ```
+\t\t\tVAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+\t\t\tRETURN
+\t\t\t    IF(
+\t\t\t        CALCULATE(
+\t\t\t            COUNTROWS(fact_product_snapshot),
+\t\t\t            fact_product_snapshot[date_key] = LastDay,
+\t\t\t            fact_product_snapshot[review_count] >= 5,
+\t\t\t            fact_product_snapshot[rating_average] >= 4.5,
+\t\t\t            fact_product_snapshot[quantity_sold] >= 100
+\t\t\t        ) > 0, 1
+\t\t\t    )
+\t\t\t```
+\t\tformatString: 0
+\t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20011
+
+\tmeasure 'Strategy' = ```
+\t\t\tVAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+\t\t\tVAR Units = CALCULATE(SUM(fact_product_snapshot[quantity_sold]), fact_product_snapshot[date_key] = LastDay)
+\t\t\tVAR Reviews = CALCULATE(MAX(fact_product_snapshot[review_count]), fact_product_snapshot[date_key] = LastDay)
+\t\t\tVAR Rating = CALCULATE(MAX(fact_product_snapshot[rating_average]), fact_product_snapshot[date_key] = LastDay)
+\t\t\tRETURN
+\t\t\t    IF(
+\t\t\t        HASONEVALUE(dim_product[product_id]) && NOT ISBLANK(Units),
+\t\t\t        SWITCH(
+\t\t\t            TRUE(),
+\t\t\t            Reviews < 5, "Chưa đủ đánh giá",
+\t\t\t            Rating >= 4.5 && Units >= 100, "1. Promote (Ngôi sao)",
+\t\t\t            Rating >= 4.5, "2. Nurture (Cơ hội)",
+\t\t\t            Units >= 100, "3. Audit (Rủi ro)",
+\t\t\t            "4. Delist (Ưu tiên thấp)"
+\t\t\t        )
+\t\t\t    )
+\t\t\t```
+\t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20012
+
+\tmeasure 'Is Assortment Gap' = ```
+\t\t\tVAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+\t\t\tVAR Segment = CALCULATE(SELECTEDVALUE(fact_product_snapshot[price_segment]), REMOVEFILTERS(dim_subcategory))
+\t\t\tVAR Skus = CALCULATE(COUNTROWS(fact_product_snapshot), fact_product_snapshot[date_key] = LastDay)
+\t\t\tRETURN
+\t\t\t    IF(
+\t\t\t        HASONEVALUE(dim_subcategory[subcategory_id])
+\t\t\t            && SELECTEDVALUE(dim_subcategory[subcategory_id]) <> -1
+\t\t\t            && Segment IN {"Dưới 200k", "200k - 500k", "500k - 1.5M"}
+\t\t\t            && NOT ISBLANK([Subcategory SKUs])
+\t\t\t            && ISBLANK(Skus), 1
+\t\t\t    )
+\t\t\t```
+\t\tformatString: 0
+\t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20013
+
+\tmeasure 'Subcategory SKUs' = ```
+\t\t\tVAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+\t\t\tRETURN
+\t\t\t    CALCULATE(
+\t\t\t        COUNTROWS(fact_product_snapshot),
+\t\t\t        ALL(fact_product_snapshot),
+\t\t\t        VALUES(dim_subcategory[subcategory_id]),
+\t\t\t        fact_product_snapshot[date_key] = LastDay
+\t\t\t    )
+\t\t\t```
+\t\tformatString: #,##0
+\t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20014
+
+\tmeasure 'Subcategory Revenue' = ```
+\t\t\tVAR LastDay = CALCULATE(MAX(fact_product_snapshot[date_key]), ALL(fact_product_snapshot))
+\t\t\tRETURN
+\t\t\t    CALCULATE(
+\t\t\t        SUMX(fact_product_snapshot, fact_product_snapshot[price] * fact_product_snapshot[quantity_sold]),
+\t\t\t        ALL(fact_product_snapshot),
+\t\t\t        VALUES(dim_subcategory[subcategory_id]),
+\t\t\t        fact_product_snapshot[date_key] = LastDay
+\t\t\t    )
+\t\t\t```
+\t\tformatString: #,##0₫
+\t\tlineageTag: 71a8fb12-32a1-4354-a951-8743c4a20015
 """
     # Replace measures block if already present or insert
     if "measure 'Total Estimated Revenue'" in content:
@@ -121,6 +230,21 @@ def update_fact_product_snapshot():
         content = content.replace(target, replacement)
         tmdl_path.write_text(content, encoding="utf-8")
         print("Inserted DAX measures into fact_product_snapshot.tmdl")
+
+
+def update_dim_seller():
+    """Tiki Trading vs the rest: is_official_seller is false for every seller in the crawl, so it cannot be used."""
+    tmdl_path = SEMANTIC_DIR / "tables" / "dim_seller.tmdl"
+    content = tmdl_path.read_text(encoding="utf-8")
+    if "column seller_group" not in content:
+        column = (
+            '\tcolumn seller_group = IF(dim_seller[seller_name] = "Tiki Trading", "Tiki Trading", "Người bán khác")\n'
+            "\t\tlineageTag: 51cc4baf-223f-4098-af53-6a301ad05d76\n"
+            "\t\tsummarizeBy: none\n\n"
+            "\t\tannotation SummarizationSetBy = Automatic\n\n"
+        )
+        content = content.replace("\tpartition dim_seller", column + "\tpartition dim_seller", 1)
+        tmdl_path.write_text(content, encoding="utf-8")
 
 
 def update_fact_reviews():
@@ -703,8 +827,43 @@ def make_scatter_chart(name, x, y, w, h, x_entity, x_measure, y_entity, y_measur
     }
 
 
-def make_table(name, x, y, w, h, items, title, tab_order=3000):
+def flag_filter(name, measure):
+    """Visual-level filter: keep the rows where a 0/1 measure of fact_product_snapshot equals 1."""
+    entity = "fact_product_snapshot"
+    return {
+        "filters": [
+            {
+                "name": f"filter_{name}",
+                "field": {"Measure": {"Expression": {"SourceRef": {"Entity": entity}}, "Property": measure}},
+                "type": "Advanced",
+                "filter": {
+                    "Version": 2,
+                    "From": [{"Name": "f", "Entity": entity, "Type": 0}],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Comparison": {
+                                    "ComparisonKind": 0,
+                                    "Left": {
+                                        "Measure": {"Expression": {"SourceRef": {"Source": "f"}}, "Property": measure}
+                                    },
+                                    "Right": {"Literal": {"Value": "1L"}}
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+
+
+def make_table(name, x, y, w, h, items, title, tab_order=3000, sort=None, flag=None):
     """
+    sort: (entity, property, is_measure, "Ascending" | "Descending"); flag: measure that must equal 1.
+    Never list a raw fact column next to columns of several dimensions: Power BI then evaluates the
+    measures for every combination and the table does not load. Use a measure such as Current Price.
+
     Standard flat table (tableEx) uses 'Values' in queryState to hold both Column and Measure projections.
     Using 'Rows' in tableEx causes Power BI to render blank/empty rows.
     """
@@ -721,7 +880,7 @@ def make_table(name, x, y, w, h, items, title, tab_order=3000):
             "queryRef": f"{entity}.{prop}"
         })
 
-    return {
+    visual = {
         "$schema": SCHEMA_VISUAL,
         "name": name,
         "position": {"x": x, "y": y, "z": tab_order, "height": h, "width": w, "tabOrder": tab_order},
@@ -747,6 +906,15 @@ def make_table(name, x, y, w, h, items, title, tab_order=3000):
             "drillFilterOtherVisuals": True
         }
     }
+    if sort:
+        entity, prop, is_measure, direction = sort
+        field = {"Measure" if is_measure else "Column": {
+            "Expression": {"SourceRef": {"Entity": entity}}, "Property": prop}}
+        visual["visual"]["query"]["sortDefinition"] = {
+            "sort": [{"field": field, "direction": direction}], "isDefaultSort": False}
+    if flag:
+        visual["filterConfig"] = flag_filter(name, flag)
+    return visual
 
 
 def make_matrix(name, x, y, w, h, row_entity, row_col, col_entity, col_col, val_entity, val_measure, title, tab_order=2500):
@@ -845,10 +1013,13 @@ def make_slicer(name, x, y, w, h, entity, col, title, tab_order=500):
                 "general": [
                     {
                         "properties": {
-                            "orientation": {"expr": {"Literal": {"Value": "'Horizontal'"}}}
+                            "orientation": {"expr": {"Literal": {"Value": "1D"}}}  # 1 = horizontal
                         }
                     }
-                ]
+                ],
+                "data": [{"properties": {"mode": {"expr": {"Literal": {"Value": "'Basic'"}}}}}],
+                # the field name would take the place of the options in this low visual
+                "header": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]
             },
             "visualContainerObjects": {
                 "title": [
@@ -908,6 +1079,7 @@ def build_pages():
         make_treemap("tree_brand_01", 990, 240, 890, 420, "dim_brand", "brand_name", "fact_product_snapshot", "Total Estimated Revenue", "Thị phần Doanh thu theo Thương hiệu (Brand Treemap)", 2100),
         make_table("table_alert_01", 40, 680, 1840, 370, [
             ("alerts", "triggered_at", False),
+            ("alerts", "alert_type", False),
             ("alerts", "product_name", False),
             ("alerts", "brand_name", False),
             ("alerts", "seller_name", False),
@@ -915,7 +1087,8 @@ def build_pages():
             ("alerts", "new_price", False),
             ("alerts", "price_drop_pct", False),
             ("alerts", "savings_amount", False),
-        ], "Cảnh báo Giảm giá sốc & Flash Sale gần đây (Real-time Price Drop Alerts)", 3000)
+        ], "Cảnh báo Giảm giá gần đây, SELLER_CHANGE = do đổi người bán (Price Drop Alerts)", 3000,
+            sort=("alerts", "triggered_at", False, "Descending"))
     ]
     save_page_and_visuals(p1_id, "Executive Market Overview", p1_visuals)
     pages_meta.append(p1_id)
@@ -926,7 +1099,7 @@ def build_pages():
     p2_id = "e102a3b4c5d6e7f8a9b0"
     p2_visuals = [
         make_textbox("tb_header_02", 40, 20, 1840, 60, "🎯 BQ1: Pricing & Discount Saturation  |  Phân tích Điểm bão hòa Giảm giá"),
-        make_slicer("slicer_segment_02", 40, 90, 1840, 80, "fact_product_snapshot", "price_segment", "Bộ lọc Phân khúc Giá (Price Segment Slicer)", 500),
+        make_slicer("slicer_segment_02", 40, 90, 1840, 80, "fact_product_snapshot", "price_segment", "Bộ lọc Phân khúc Giá, áp dụng cho biểu đồ phân tán (Price Segment Slicer)", 500),
         make_column_chart("col_disc_qty_02", 40, 190, 890, 420, "agg_discount_saturation", "discount_bracket", "agg_discount_saturation", "Avg Units Sold", "Sản lượng bán TB theo Khung giảm giá (Units Sold by Discount Bracket)", 2000),
         make_column_chart("col_disc_sku_02", 960, 190, 920, 420, "agg_discount_saturation", "discount_bracket", "agg_discount_saturation", "Discount SKU Count", "Phân bổ số lượng SKU theo Khung giảm giá (SKU Distribution)", 2100),
         make_scatter_chart("scatter_disc_02", 40, 630, 1840, 420, "fact_product_snapshot", "Average Discount Rate %", "fact_product_snapshot", "Total Volume Sold", "dim_product", "name", "fact_product_snapshot", "Total Estimated Revenue", "Tương quan Tỷ lệ giảm giá vs Sản lượng bán thực tế (Discount % vs Volume)", 2200)
@@ -945,14 +1118,15 @@ def build_pages():
         make_card("card_vol_03", 980, 95, 430, 120, "fact_product_snapshot", "Total Volume Sold", "Tổng Sản lượng Tiêu thụ", 1200),
         make_card("card_sku_03", 1450, 95, 430, 120, "fact_product_snapshot", "Total Active SKUs", "Tổng số SKU toàn ngành", 1300),
         make_treemap("tree_brand_03", 40, 235, 960, 460, "dim_brand", "brand_name", "fact_product_snapshot", "Total Estimated Revenue", "Thị phần Doanh thu theo Thương hiệu (Brand Revenue Treemap)", 2000),
-        make_donut_chart("donut_seller_03", 1040, 235, 840, 460, "dim_seller", "is_official_seller", "fact_product_snapshot", "Total Estimated Revenue", "Tỷ trọng Doanh thu Gian hàng Chính hãng (Official Store vs 3rd Party)", 2100),
+        make_donut_chart("donut_seller_03", 1040, 235, 840, 460, "dim_seller", "seller_group", "fact_product_snapshot", "Total Estimated Revenue", "Tỷ trọng Doanh thu Tiki Trading so với Người bán khác (1P vs 3P)", 2100),
         make_table("table_brand_03", 40, 715, 1840, 340, [
             ("dim_brand", "brand_name", False),
             ("fact_product_snapshot", "Total Estimated Revenue", True),
             ("fact_product_snapshot", "Total Volume Sold", True),
             ("fact_product_snapshot", "Total Active SKUs", True),
-            ("fact_product_snapshot", "Average Rating", True)
-        ], "Bảng Tổng hợp Xếp hạng & Thị phần Thương hiệu (Brand Performance Ranking)", 3000)
+            ("fact_product_snapshot", "Average Rating", True),
+        ], "Bảng Tổng hợp Xếp hạng & Thị phần Thương hiệu (Brand Performance Ranking)", 3000,
+            sort=("fact_product_snapshot", "Total Estimated Revenue", True, "Descending"))
     ]
     save_page_and_visuals(p3_id, "Brand & Seller Market Share", p3_visuals)
     pages_meta.append(p3_id)
@@ -970,13 +1144,15 @@ def build_pages():
         make_scatter_chart("scatter_qual_04", 40, 235, 960, 460, "fact_product_snapshot", "Average Review Count", "fact_product_snapshot", "Average Rating", "dim_product", "name", None, None, "Bản đồ Nhận thức: Số lượt đánh giá vs Điểm Rating (Perception Map)", 2000),
         make_donut_chart("donut_sent_04", 1040, 235, 840, 460, "fact_reviews", "sentiment_label", "fact_reviews", "Total Reviews", "Cơ cấu Phân loại Cảm xúc Khách hàng (Sentiment Breakdown)", 2100),
         make_table("table_watch_04", 40, 715, 1840, 340, [
-            ("dim_product", "name", False),
+            ("dim_product", "product_id", False),
             ("dim_brand", "brand_name", False),
-            ("fact_product_snapshot", "price", False),
+            ("fact_product_snapshot", "Current Price", True),
             ("fact_product_snapshot", "Average Rating", True),
             ("fact_product_snapshot", "Average Review Count", True),
-            ("fact_product_snapshot", "Total Volume Sold", True)
-        ], "Danh sách Sản phẩm Cần Giám sát Chất lượng (Quality Risk Watchlist)", 3000)
+            ("fact_product_snapshot", "Total Volume Sold", True),
+            ("dim_product", "name", False),
+        ], "Danh sách Sản phẩm Cần Giám sát Chất lượng: từ 5 đánh giá, điểm dưới 4.5 (Quality Risk Watchlist)", 3000,
+            sort=("fact_product_snapshot", "Average Rating", True, "Ascending"), flag="Is Quality Risk")
     ]
     save_page_and_visuals(p4_id, "Customer Perception & Risk Watchlist", p4_visuals)
     pages_meta.append(p4_id)
@@ -995,10 +1171,10 @@ def build_pages():
         make_table("table_gap_05", 40, 715, 1840, 340, [
             ("dim_subcategory", "subcategory_name", False),
             ("fact_product_snapshot", "price_segment", False),
-            ("fact_product_snapshot", "Total Active SKUs", True),
-            ("fact_product_snapshot", "Total Volume Sold", True),
-            ("fact_product_snapshot", "Total Estimated Revenue", True)
-        ], "Chi tiết Cơ hội Bổ sung Sản phẩm vào Khoảng trống Danh mục (Gap Action Plan)", 3000)
+            ("fact_product_snapshot", "Subcategory SKUs", True),
+            ("fact_product_snapshot", "Subcategory Revenue", True),
+        ], "Khoảng trống Danh mục: phân khúc dưới 1.5M chưa có sản phẩm nào (Gap Action Plan)", 3000,
+            sort=("fact_product_snapshot", "Subcategory Revenue", True, "Descending"), flag="Is Assortment Gap")
     ]
     save_page_and_visuals(p5_id, "Assortment Gap Analysis", p5_visuals)
     pages_meta.append(p5_id)
@@ -1014,21 +1190,24 @@ def build_pages():
         make_card("card_vol_06", 1300, 95, 580, 120, "fact_product_snapshot", "Total Volume Sold", "Tổng Sản lượng Tiêu chuẩn", 1200),
         make_scatter_chart("scatter_quad_06", 40, 235, 1100, 460, "fact_product_snapshot", "Average Rating", "fact_product_snapshot", "Total Volume Sold", "dim_product", "name", "fact_product_snapshot", "Total Estimated Revenue", "Ma trận 4 Góc phần tư (Quadrant Matrix: Rating vs Sales Volume)", 2000),
         make_table("table_stars_06", 1180, 235, 700, 460, [
-            ("dim_product", "name", False),
-            ("dim_brand", "brand_name", False),
+            ("dim_product", "product_id", False),
             ("fact_product_snapshot", "Total Volume Sold", True),
             ("fact_product_snapshot", "Average Rating", True),
-            ("fact_product_snapshot", "Total Estimated Revenue", True)
-        ], "Top Sản phẩm Ngôi sao cần Đẩy mạnh Chiến dịch (Stars & Opportunities)", 2100),
+            ("fact_product_snapshot", "Total Estimated Revenue", True),
+            ("dim_product", "name", False),
+        ], "Sản phẩm Ngôi sao: bán từ 100, điểm từ 4.5 (Stars)", 2100,
+            sort=("fact_product_snapshot", "Total Volume Sold", True, "Descending"), flag="Is Star"),
         make_table("table_all_strat_06", 40, 715, 1840, 340, [
-            ("dim_product", "name", False),
+            ("dim_product", "product_id", False),
             ("dim_brand", "brand_name", False),
-            ("dim_subcategory", "subcategory_name", False),
-            ("fact_product_snapshot", "price", False),
+            ("fact_product_snapshot", "Strategy", True),
+            ("fact_product_snapshot", "Current Price", True),
             ("fact_product_snapshot", "Total Volume Sold", True),
             ("fact_product_snapshot", "Average Rating", True),
-            ("fact_product_snapshot", "Total Estimated Revenue", True)
-        ], "Chiến lược Định vị Sản phẩm Toàn diện (Promote / Nurture / Delist / Audit)", 3000)
+            ("fact_product_snapshot", "Total Estimated Revenue", True),
+            ("dim_product", "name", False),
+        ], "Chiến lược Định vị Sản phẩm Toàn diện (Promote / Nurture / Audit / Delist)", 3000,
+            sort=("fact_product_snapshot", "Total Estimated Revenue", True, "Descending"), flag="On Latest Day")
     ]
     save_page_and_visuals(p6_id, "Marketing Priority Matrix", p6_visuals)
     pages_meta.append(p6_id)
@@ -1071,6 +1250,7 @@ def build_pages():
 if __name__ == "__main__":
     print("=== Configuring Semantic Model TMDL & Measures ===")
     update_fact_product_snapshot()
+    update_dim_seller()
     update_fact_reviews()
     update_agg_tables()
     update_relationships()

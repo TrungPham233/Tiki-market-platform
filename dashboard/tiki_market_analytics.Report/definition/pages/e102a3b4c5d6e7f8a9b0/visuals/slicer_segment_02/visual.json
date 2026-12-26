@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "slicer_segment_02",
   "position": {
     "x": 40,
@@ -40,7 +40,33 @@
             "orientation": {
               "expr": {
                 "Literal": {
-                  "Value": "'Horizontal'"
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -62,7 +88,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Phân khúc Giá (Price Segment Slicer)'"
+                  "Value": "'Bộ lọc Phân khúc Giá, áp dụng cho biểu đồ phân tán (Price Segment Slicer)'"
                 }
               }
             }
