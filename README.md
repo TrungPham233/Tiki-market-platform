@@ -16,19 +16,19 @@
 
 | Metric | Value | Where it comes from |
 |:---|---:|:---|
-| Crawl days | **2** (2026-11-16, 2026-12-15) | `data/raw/products/`, `data/raw/crawl_summaries/` |
-| Products tracked (Kitchen appliances, category 1882) | **2,172** (2,000 on day 1) | day 2: 2,172 requests, 0 failed, 0 refused, 17 min |
-| Daily price snapshots | **4,172** rows; 2,000 products have both days | `fact_product_snapshot` |
-| Selling price changed, 2026-11-16 to 2026-12-15 | **217** of the 1,886 products sold on both days (125 down, 92 up) | `fact_product_snapshot` |
-| SCD2 versions | **2,344** rows, **172** products at version 2 | `dim_product` (list price, name, seller or subcategory changed) |
-| Reviews | **8,175** (7,772 + 403 new on day 2) | day 2 fetched only the 81 products whose review count grew |
+| Crawl days | **10** (2026-11-16 to 2026-12-26, 7 of them unattended in Airflow) | `data/raw/products/`, `data/raw/crawl_summaries/` |
+| Products tracked (Kitchen appliances, category 1882) | **2,321** (2,000 on day 1) | latest crawl: 2,405 requests, 0 failed, 0 refused, 20 min |
+| Daily price snapshots | **22,471** rows; 2,000 products have all ten days | `fact_product_snapshot` |
+| Selling price changes | **759** on 404 products (386 down, 373 up; 50 with a change of seller) | `analytics.vw_price_changes` |
+| SCD2 versions | **2,823** rows, **408** products with more than one version | `dim_product` (list price, name, seller or subcategory changed) |
+| Reviews | **9,614** | after day 1 only products whose review count grew are fetched again |
 | Data quality gate | **12 / 12 passed** | `data/lakehouse/silver_quality_report.json` |
-| Full pipeline runtime (local, `local[*]`) | **153 s** on day 2 | `data/lakehouse/pipeline_run_summary.json` |
+| Full pipeline runtime (local, `local[*]`) | **153 s** (measured 2026-12-15, two crawl days) | `data/lakehouse/pipeline_run_summary.json` |
 | Re-run on unchanged data | **0** new Bronze rows, **0** SCD2 changes | MERGE-based, idempotent (measured on day 1; covered by tests) |
-| Real price-change events | **217** changes from 2026-11-16 to 2026-12-15 → **5** alerts, **19** from 2026-12-15 to 2026-12-16 → **6** alerts (drops of 33% to 70%; products with a seller on both days) | `data_collection/detect_price_changes.py` → Kafka → stream, in the Airflow run |
+| Real price-change events | **739** events → **31** alerts (26 price cuts, 5 changes of seller; products with a seller on both days) | `data_collection/detect_price_changes.py` → Kafka → stream, in the Airflow runs |
 | Price-alert stream latency, Kafka source (event → alert written) | **p50 6.1 s / p95 19.9 s** (73/73 alerts, simulated load) | `python -m spark.streaming.measure_latency --source kafka` (2 s micro-batches; file source measured earlier: p50 2.3 s / p95 8.8 s) |
 | DWH load into PostgreSQL 15 (Docker) | **8 tables, 7 foreign keys, 9 views**; two consecutive loads, no error | `python -m data_warehouse.load_gold_to_postgres` (full rebuild in one transaction) |
-| Scheduled run in Airflow (Docker, custom image) | crawl DAG → ETL DAG → DWH load: **12 / 12 tasks**, ETL **7 min 35 s** | Airflow 2.8 LocalExecutor; run of 2026-12-15, see `docs/journal.md` |
+| Scheduled run in Airflow (Docker, custom image) | crawl DAG → ETL DAG → DWH load: **12 / 12 tasks**, ETL **9 min 9 s** | Airflow 2.8 LocalExecutor; run of 2026-12-26, see `docs/journal.md` |
 | Automated tests | **73 passed** | `pytest tests/` (unit + PySpark/Delta integration) |
 
 ---
@@ -86,19 +86,19 @@ Orchestration: Airflow in Docker (`run.bat airflow`). `dags/dag_daily_market_cra
 
 ---
 
-## 📊 Findings from the latest crawl (2026-12-15)
+## 📊 Findings from the latest crawl (2026-12-26)
 
-Numbers below come from the Gold aggregates and use the **latest crawl day only** (the same rule in Spark, the DWH views and the Power BI measures, so two crawl days are never added together). They describe **2,172 products (almost all priced below 1.5M VND, see limitations) in one Tiki category on one day**; "revenue" is `price × quantity_sold` as displayed by Tiki, so treat them as indicative.
+Numbers below use the **latest crawl day only** (the same rule in Spark, the DWH views and the Power BI measures, so crawl days are never added together). They describe **2,321 products (almost all priced below 1.5M VND, see limitations) in one Tiki category**; "revenue" is `price × quantity_sold` (all-time units, as displayed by Tiki), so treat it as indicative. Details: [docs/insights_and_recommendations.md](docs/insights_and_recommendations.md).
 
 | Question | Result (latest crawl) | Read it as |
 |:---|:---|:---|
-| **BQ2 Brand concentration** | Top 5 brands = **71.1%** of estimated revenue across **291** brands (Lock&Lock 23.7%, Sunhouse 22.9%, Philips 9.6%, Toshiba 9.4%, VinBuy 5.5%) | A few brands dominate; the long tail is very long |
-| **1P vs 3P** | **Tiki Trading** = **67.5%** of estimated revenue (206 sellers in total) | First-party selling dominates the category |
-| **BQ1 Discount vs sales** | Median units sold: **2** at 0–10% discount (1,730 SKUs) vs **12** at 30–50% (225 SKUs) and **10** above 50% (72 SKUs). Average rating does not drop with deeper discounts (4.44 → 4.78) | Deep discounts go together with higher sales; going above 50% shows no extra gain (correlation, not causation) |
-| **BQ3 Quality watchlist** | **70** SKUs with ≥ 5 reviews and rating < 4.5 | Candidates for a vendor quality check |
-| **BQ4 Assortment gaps** | **61 of 165** subcategory × price-segment cells have no product (three segments below 1.5M VND; the 1.5M–3M segment holds 1 SKU because of the crawl cap and is left out) | Where the category has no offer at a price point |
-| **BQ6 Negative reviews** | Of **731** 1–2★ reviews, keyword rules tag **10.7%** as after-sales (returns/refunds/CS) and **13.7%** as product defects | Most negative reviews match neither keyword list, so the rules need a better classifier before drawing conclusions |
-| **Price changes (new)** | **217** of the 1,886 products sold on both 2026-11-16 and 2026-12-15 changed selling price in 29 days: 125 down, 92 up, 5 down by 30% or more | First real price history; `analytics.vw_price_changes` |
+| **BQ2 Brand concentration** | Top 5 brands = **80.7%** of estimated revenue across **295** brands (Lock&Lock 35.3%, Toshiba 16.4%, Sunhouse 12.8%, Philips 12.0%, VinBuy 4.2%) | A few brands dominate. The rise from 71.1% on 2026-12-15 comes from products that entered the crawl list: on the same products it is 73.9% → 74.3% |
+| **1P vs 3P** | **Tiki Trading** = **80.1%** of estimated revenue (203 sellers in total) | First-party selling dominates (69% on the constant set of products) |
+| **BQ1 Discount vs sales** | Median units sold: **1** at 0–10% discount (1,793 SKUs) vs **14** at 30–50% (328 SKUs). Average rating does not drop with deeper discounts (4.45 → 4.65) | Products on a 30–50% discount are the better sellers (correlation, not causation); above 50% only 26 SKUs are left, too few to judge |
+| **BQ3 Quality watchlist** | **84** SKUs with ≥ 5 reviews and rating < 4.5 | Candidates for a vendor quality check |
+| **BQ4 Assortment gaps** | **69 of 177** subcategory × price-segment cells have no product (three segments below 1.5M VND; the 1.5M–3M segment holds 5 SKUs because of the crawl cap and is left out) | Where the category has no offer at a price point |
+| **BQ6 Negative reviews** | Of **776** 1–2★ reviews, keyword rules tag **10.4%** as after-sales (returns/refunds/CS) and **13.8%** as product defects | Most negative reviews match neither keyword list, so the rules need a better classifier before drawing conclusions |
+| **Prices, 2026-12-15 to 2026-12-26** | Price index **100.6** on 1,913 products with the same seller on all nine crawl days: 89 dearer, 34 cheaper, 1,790 unchanged | Prices were almost flat; changes come in batches by brand |
 
 ---
 
@@ -148,7 +148,7 @@ The other test files cover crawler parsing, price-change detection (same event I
 
 ## ⚠️ Known limitations
 
-- **Sample, not the full category:** both crawls used a 2,000-product cap (`run.bat crawl 2000`). Tiki reports at most 2,000 items per query, so the bisection split the category into 10 price intervals, and these are crawled from low to high price; the cap was reached at 1.3M VND. The findings therefore describe the lower-priced part of the category. Remove the cap to collect everything.
+- **Sample, not the full category:** every crawl used a 2,000-product cap (`run.bat crawl 2000`). Tiki reports at most 2,000 items per query, so the bisection split the category into price intervals, and these are crawled from low to high price; on 2026-12-15 the cap was reached at 1.3M VND. The findings therefore describe the lower-priced part of the category, and shares move when a best-seller enters the list. Remove the cap to collect everything.
 - Runs Spark in `local[*]` mode on one machine; the docker-compose Spark cluster is not used by the jobs yet.
 - Price-change events are real but coarse: they are the difference between two crawl days, so the stream learns about a change at the next crawl, not when Tiki changes the price, and a flash sale cannot be told apart from an ordinary cut (`is_flash_sale` is always false). `latency_sec` measures detection → alert written. The simulator is still used for the latency benchmark; its alerts stay out of the serving layer.
 - The Kafka-source latency was measured once, on a laptop that was also building a Docker image at the time.
@@ -156,7 +156,7 @@ The other test files cover crawler parsing, price-change detection (same event I
 - A price drop can also mean that another seller took over the product page. Such alerts are labelled `SELLER_CHANGE` instead of `STEEP_PRICE_DROP` (5 of the 27 alerts up to 2026-12-24); events published to Kafka before 2026-12-24 do not carry the flag, so replaying the topic from the start would label them as plain drops.
 - Day-over-day revenue is not comparable: the estimate is the current price times the all-time units sold, so it grows when products are added to the list (19.2 of the 14.7 billion VND rise on 2026-12-16) and when prices go up without any sale (2.4 billion on 2026-12-18 with 31 more units sold).
 - Price changes are only counted for products with a seller on both days, because Tiki keeps showing a different price after a product loses its seller. A change that happens while a product has no seller is therefore missed by the events; `vw_price_changes` compares with the last day that had a seller.
-- `quantity_sold` (all-time, as shown by Tiki) is not monotonic: it fell for 104 products between the two days, almost all of them products whose seller or subcategory changed. Day-over-day sales cannot be derived from it yet.
+- `quantity_sold` (all-time, as shown by Tiki) is not monotonic: it falls to 0 when a product loses its seller and changes when another seller takes over. Even with the same seller it can jump (one juicer gained 2,047 units in a day), so day-over-day sales cannot be derived from it reliably.
 - At most 20 reviews are fetched per product and crawl day, newest first since 2026-12-15. The reviews collected before that were ordered by helpfulness, so the current review set is not a random or a most-recent sample, and a product that gets more than 20 new reviews between two crawls still loses some.
 - Power BI reads the exported Excel/CSV files, not PostgreSQL. The model was checked in Power BI Desktop by querying its engine after a refresh (relationships, measures, numbers equal to the SQL views); the pages were not reviewed visual by visual.
 - MinIO/S3A settings exist but the `hadoop-aws` jar is not wired in; storage is the local filesystem.

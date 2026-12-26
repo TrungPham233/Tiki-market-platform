@@ -11,7 +11,7 @@
 | Giai đoạn hiện tại | Giai đoạn 1 đến 4 xong; giai đoạn 3 xong theo tiêu chí đã nới (7 lượt tự chạy trong 10 ngày, thiếu 20, 22, 25/12) |
 | Dữ liệu đang có | 10 ngày crawl (16/11, 15/12 đến 19/12, 21/12, 23/12, 24/12, 26/12): 2.321 sản phẩm, 22.471 snapshot giá, 9.614 review |
 | Lần chạy pipeline gần nhất | 2026-12-26, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 9 phút 9 giây |
-| Việc kế tiếp | Tính lại BQ1–BQ6 trên dữ liệu mới và chốt README |
+| Việc kế tiếp | Người dùng bấm Refresh và xem lại các trang Power BI; giai đoạn 5 là tùy chọn |
 
 ## Cách viết một mục
 
@@ -481,3 +481,23 @@ Người mua đúng là thấy giá thấp hơn nên không bỏ cảnh báo, nh
 - Tiêu chí "7 ngày liên tiếp" không đạt theo nghĩa chặt; người dùng chấp nhận 7 lượt không liên tiếp.
 - Cờ `seller_changed` đã đi qua Kafka trong 112 sự kiện (2 sự kiện mang giá trị đúng), nhưng cả 2 giảm dưới 30% nên chưa có cảnh báo `SELLER_CHANGE` nào do stream tự tạo từ dữ liệu thật; quy tắc này mới được kiểm bằng test.
 - Power BI đọc thẳng PostgreSQL vẫn chưa làm (không thuộc tiêu chí).
+
+## 2026-12-26 · Giai đoạn 2 và 4 (bổ sung) · Tính lại BQ1–BQ6, chốt README
+
+**Đã làm**
+- Tính lại BQ1–BQ6 trên dữ liệu ngày 26/12, cập nhật README, `insights_and_recommendations.md` và báo cáo dữ liệu thô.
+- Thêm so sánh cùng nhóm sản phẩm và chỉ số giá; câu truy vấn lưu ở `data_warehouse/sql/insight_queries.sql`.
+
+**Vì sao**
+Thị phần Lock&Lock thô tăng từ 23,7% lên 35,3% trong 11 ngày. Nếu ghi thẳng con số này thì người đọc sẽ hiểu nhầm là thị trường đổi.
+
+**Kết quả**
+- Phần tăng đến từ 149 sản phẩm mới vào danh sách crawl, mang theo số bán tích lũy (44,6 tỷ). Trên 1.926 sản phẩm giữ nguyên người bán: Lock&Lock 26,9% → 27,0%, 5 hãng đầu 73,9% → 74,3%.
+- Giá gần như đứng yên: chỉ số 100,6 (15/12 = 100) trên 1.913 sản phẩm.
+- Bỏ kết luận cũ "giảm trên 50% không lợi hơn": nhóm này chỉ còn 26 sản phẩm, không đủ để kết luận.
+- BQ4 không còn tính nhóm "không rõ danh mục": 69/177 ô trống.
+
+**Còn lại / phát sinh**
+- Thị phần hiện tại vẫn phụ thuộc giới hạn 2.000 sản phẩm; muốn chắc hơn thì phải crawl cả danh mục.
+- Chưa xem lại các trang Power BI bằng mắt.
+- Test: 73 đạt. Lần chạy đầu, một trong hai nhóm test Spark chạy song song bị treo (JVM thoát, pytest chờ mãi); chạy lại riêng thì đạt trong 51 giây. Chưa rõ nguyên nhân; nên chạy các test Spark lần lượt.
