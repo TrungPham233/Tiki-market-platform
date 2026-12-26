@@ -1,50 +1,29 @@
 product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty_type,power_wattage,capacity,product_sk,valid_from,valid_to,is_current
-130172671,Chân vịt vắt sổ Brother F015N - Hàng chính hãng,20972,149312,1882,100000.0,Đài Loan,Unknown,Công suất,,130172671_v5,2026-12-24 12:46:41.280343,2099-12-31 23:59:59.000000,True
-10908328,Máy Vắt Cam Lock&Lock EJJ231 (40W) - Hàng chính hãng,48077,88331,1882,749000.0,Trung Quốc,Unknown,40w,,10908328_v2,2026-12-24 12:43:09.011884,2099-12-31 23:59:59.000000,True
-276825929,Lòng Nồi Thay Thế Cho Nồi cơm Mini Lock&Lock  EJR326WHT – EJR426WHT - Hàng Chính Hãng,48077,88331,1882,1599000.0,Trung Quốc,Unknown,250,,276825929_v2,2026-12-24 12:58:47.470426,2099-12-31 23:59:59.000000,True
-276930171,Máy Sưởi Ấm Tay Mini Hình Bàn Chân Mèo – Đồ Dùng Mùa Đông Sạc USB - HÀNG CHÍNH HÃNG MINIIN,5132069,134678,24088,48000.0,Trung Quốc,Unknown,5W,,276930171_v2,2026-12-24 12:54:41.122927,2099-12-31 23:59:59.000000,True
-276962527,"Lược Điện Chải Tóc, Công Suất 45W, Giúp Tóc Bồng Bềnh, Óng Mượt; Làm Xoăn, Duỗi Thẳng Dễ Dàng, Có Đèn Cảnh Báo Nhiệt Độ, Tăng Giảm Nhiệt Độ Dễ Dàng- Hàng Chính Hãng",5033337,-1,-1,158000.0,Unknown,Unknown,,,276962527_v2,2026-12-24 12:58:47.874405,2099-12-31 23:59:59.000000,True
-279071462,Ấm pha trà đa năng Joyou JTM-125 Hàng Chính Hãng,111315,1,1931,1023000.0,Trung Quốc,Unknown,,,279071462_v2,2026-12-24 12:56:46.187324,2099-12-31 23:59:59.000000,True
-279424506,Máy sấy tóc Flyco FH6276/FH6278VN - Hàng chính hãng,63967,1,2334,621000.0,China,Unknown,,,279424506_v2,2026-12-24 12:57:47.728212,2099-12-31 23:59:59.000000,True
-279736145,Máy sấy giày mini gấp gọn TIROSS TS8831 - Hàng Chính Hãng,25706,1,5976,1231000.0,Trung Quốc,Unknown,150W,,279736145_v2,2026-12-24 13:01:06.772530,2099-12-31 23:59:59.000000,True
-279878835,Máy tăm nước Elmich OIE-8452,31627,1,8728,1133000.0,Trung Quốc,Unknown,N/A,,279878835_v2,2026-12-24 12:58:32.725241,2099-12-31 23:59:59.000000,True
-279878843,Máy xay thịt Elmich MCE9271IB dung tích 2L,31627,1,2110,760000.0,Trung Quốc,Unknown,N/A,,279878843_v2,2026-12-24 12:58:34.125948,2099-12-31 23:59:59.000000,True
-262733056,Máy Sấy Tóc Lock&Lock ENA136 2000-2200W - Hàng chính hãng,48077,1,2334,1456000.0,Trung Quốc,Unknown,,,262733056_v4,2026-12-24 12:50:36.790268,2099-12-31 23:59:59.000000,True
-270466895,Siêu sắc thuốc bắc tự động 3.3L Ladomax HA-8833 thân gốm sứ tráng men -hàng chính hãng,4514423,33792,1882,375000.0,Unknown,Unknown,450W,,270466895_v3,2026-12-24 12:50:50.034522,2099-12-31 23:59:59.000000,True
-275045825,Ấm Đun Siêu Tốc BlueStone KTB-3456 1.5 Lít 1800W - Hàng Chính Hãng,18977,-1,-1,899000.0,Unknown,Unknown,,,275045825_v3,2026-12-24 12:58:44.748341,2099-12-31 23:59:59.000000,True
-276374966,"Máy Vắt Cam Thế Hệ Mới Locknlock Citrus Juicer 0,9L EJJ246BLK, Hàng Chính Hãng, 40W, dễ dàng sử dụng - JoyMall",8126075,-1,-1,544000.0,Unknown,Unknown,,,276374966_v4,2026-12-24 12:58:46.607157,2099-12-31 23:59:59.000000,True
-278755415,Bàn là hơi nước đứng Elmich GSE9167 - Hàng chính hãng,31627,1,2,2471000.0,Trung Quốc,Unknown,Mô tả,,278755415_v2,2026-12-24 12:58:48.781887,2099-12-31 23:59:59.000000,True
-276116076,"Máy xay sinh tố Lock&Lock 600ml Personal Blender màu trắng EJM436WHT - Hàng chính hãng, thao tác 1 chạm, lưỡi xay bén - JoyMall",8126075,38510,1882,1014000.0,Trung Quốc,Unknown,250W,,276116076_v2,2026-12-24 12:53:47.887346,2099-12-31 23:59:59.000000,True
-277809676,"Máy xay thịt Elmich MCE8584B, dung tích 2L - Hàng chính hãng",31627,1,2110,1201000.0,Trung Quốc,Unknown,Mô tả,,277809676_v3,2026-12-24 12:55:22.899283,2099-12-31 23:59:59.000000,True
-279878839,Máy xay sinh tố cầm tay chạy pin Elmich Daily BLE1560AG dung tích 1100ml,31627,1,2850,740000.0,Trung Quốc,Unknown,N/A,,279878839_v2,2026-12-24 12:58:33.678349,2099-12-31 23:59:59.000000,True
-278621237,"Máy Duỗi Tóc LocknLock ENA224PUP, Hàng Chính Hãng, Công Suất 15W,  Không Dây - JoyMall",48077,-1,-1,1333000.0,Unknown,Unknown,,,278621237_v4,2026-12-24 12:59:32.098913,2099-12-31 23:59:59.000000,True
-394854,Máy Vắt Cam Philips HR2738/00 25W - Hàng chính hãng,19018,138278,1882,999000.0,Unknown,Unknown,,,394854_v4,2026-12-24 12:58:40.115303,2099-12-31 23:59:59.000000,True
-10909636,Máy Vắt Cam Lock&Lock EJJ241 (40W - 1.2 Lít) - Hàng chính hãng,48077,88331,1882,719000.0,Unknown,Unknown,40w,,10909636_v2,2026-12-24 12:43:09.458755,2099-12-31 23:59:59.000000,True
-59407925,"Ấm đun nước siêu tốc Điện Quang ĐQ EKT06 1518 BL (1500W, 1.8L, inox 201, nhựa PP màu đen) - Hàng chính hãng",41391,123029,1931,164000.0,Unknown,Unknown,1500W,,59407925_v3,2026-12-24 12:44:51.924950,2099-12-31 23:59:59.000000,True
-128294177,"Chảo vuông 15x20 cm đáy từ / Induction cao cấp Hàn Quốc, chống dính vân đá an toàn cho sức khỏe, dùng được tất cả các loại bếp – Hàng chính hãng",5193115,308640,1882,400000.0,China,Unknown,,,128294177_v2,2026-12-24 12:46:38.995897,2099-12-31 23:59:59.000000,True
-273310816,Máy Vắt Cam Lock&Lock EJJ231 (40W) - Hàng chính hãng,48077,88331,1882,739990.0,Trung Quốc,Unknown,40W,,273310816_v2,2026-12-24 12:51:30.528915,2099-12-31 23:59:59.000000,True
-275529046,Máy xay cafe mini đa năng siêu tiện dụng cầm tay (COFFEE GRINDER) - Hàng chính hãng,5033337,-1,-1,274000.0,Unknown,Unknown,,,275529046_v2,2026-12-24 12:58:46.108810,2099-12-31 23:59:59.000000,True
-276480851,"Ấm đun siêu tốc Locknlock Glass electric kettle EJK256BLK - 220-240V, 50-60Hz, 1850-2200W, Dung tích 1.8L- Màu đen - Hàng chính hãng",48077,-1,-1,660000.0,Unknown,Unknown,,,276480851_v2,2026-12-24 12:58:47.002692,2099-12-31 23:59:59.000000,True
-277780931,Bàn là hơi nước cầm tay Elmich SIE9161 / SIE9163 / SIE9164 - Hàng chính hãng,31627,-1,-1,952000.0,Unknown,Unknown,,,277780931_v3,2026-12-24 12:58:48.288390,2099-12-31 23:59:59.000000,True
-278893573,"Máy Sấy Tóc LocknLock Hair Dryer ENA144LBLU 1600 -1900W, Hàng Chính Hãng, 3 Chế Độ Nhiệt - JoyMall",48077,38510,1882,725000.0,Trung Quốc,Unknown,,,278893573_v3,2026-12-24 12:56:36.345352,2099-12-31 23:59:59.000000,True
-279221747,Quạt Cầm Tay Mini Sạc Pin 100 Cấp Độ Gió Màn Hình Led Hiển Thị Nhỏ Gọn Dễ Mang Đi,4820811,-1,-1,130000.0,Unknown,Unknown,,,279221747_v2,2026-12-24 12:58:49.618382,2099-12-31 23:59:59.000000,True
-279878699,Nồi lẩu điện Elmich MPE1298,31627,-1,-1,1073000.0,Unknown,Unknown,,,279878699_v3,2026-12-24 12:59:15.869549,2099-12-31 23:59:59.000000,True
-279878705,Cân điện tử sức khỏe Elmich ESE9172,31627,1,8728,1176000.0,Trung Quốc,Unknown,N/A,,279878705_v2,2026-12-24 12:58:31.698723,2099-12-31 23:59:59.000000,True
-279878707,Bàn là hơi nước Elmich SIE1500,31627,1,1994,1058000.0,Trung Quốc,Unknown,,,279878707_v2,2026-12-24 12:58:32.211021,2099-12-31 23:59:59.000000,True
-279884861,Bình đun siêu tốc Tefal Thermo Protect XL KO190AE0 - 1.9L,19813,1,1931,991000.0,Trung Quốc,Unknown,1500 - 1650W,,279884861_v2,2026-12-24 12:58:35.523274,2099-12-31 23:59:59.000000,True
-279530914,Máy Sấy Tóc BlueStone HDB-1831 1600W - Hàng chính hãng,18977,-1,-1,518000.0,Unknown,Unknown,,,279530914_v3,2026-12-24 12:58:50.027853,2099-12-31 23:59:59.000000,True
-199010513,Máy Xay Sinh Tố Cầm Tay mini BlueStone BLB-5303 - Dung tích 300ml - Công suất 35W - Lưỡi dao thép không gỉ - Xay thực phẩm mềm - Bảo hàng 2 năm - Hàng chính hãng,18977,1,2,643000.0,China,Unknown,Công suất tối ưu 35W,,199010513_v2,2026-12-24 12:48:56.680246,2099-12-31 23:59:59.000000,True
-52581394,"Nồi cơm điện nắp gài BlueStone RCB-5519 (1,8L -700W) - Hàng chính hãng",18977,253296,1882,999000.0,Trung Quốc,Unknown,700W,,52581394_v3,2026-12-24 13:00:15.397844,2099-12-31 23:59:59.000000,True
-177794805,"Ấm Đun Nước Bằng Thủy Tinh LocknLock, 1850-2200W- Dung Tích 1.7L EJK432  Có Đèn Sáng Khi Sử Dụng",48077,88331,1882,999000.0,Trung Quốc,Unknown,1850w-2200w,,177794805_v2,2026-12-24 12:58:42.917162,2099-12-31 23:59:59.000000,True
-279736056,Quạt tích điện cầm tay USB Tiross - Hàng Chính Hãng,25706,1,2008,616000.0,Unknown,Unknown,5W,,279736056_v2,2026-12-24 12:58:25.994094,2099-12-31 23:59:59.000000,True
-279878837,Máy xay sinh tố cầm tay 400ml Elmich BLE9215GB,31627,1,2850,755000.0,Trung Quốc,Unknown,N/A,,279878837_v2,2026-12-24 12:58:33.159817,2099-12-31 23:59:59.000000,True
-279878883,Máy sấy tóc Elmich HDE-1823PG,31627,1,2334,591000.0,Trung Quốc,Unknown,,,279878883_v2,2026-12-24 12:58:34.575801,2099-12-31 23:59:59.000000,True
-51470321,Máy Xay Cắt Đa Năng Magic Eco AC-15 - Hàng Chính Hãng,717695,1,1882,799000.0,Trung Quốc,Unknown,300W,,51470321_v1,2026-12-24 12:44:25.391157,2099-12-31 23:59:59.000000,True
-130871942,Đèn sưởi nhà tắm Bennix 2 bóng BN-2G - Hàng chính hãng,421431,125683,1882,650000.0,Trung Quốc,Unknown,,,130871942_v1,2026-12-24 12:46:43.149745,2099-12-31 23:59:59.000000,True
-276180028,Máy Vắt Cam BlueStone CJB-1129 1 Lít 40W - Hàng Chính Hãng,18977,253296,1882,499000.0,China,Unknown,40W,,276180028_v1,2026-12-24 12:53:54.595646,2099-12-31 23:59:59.000000,True
-185860447,Nồi điện đa năng LocknLock 2 trong 1 nướng lẩu tối ưu 4 chế độ nhiệt (4 Lít)- EJP544WHT - Hàng chính hãng,48077,1,2,2588000.0,Trung Quốc,Unknown,1300-1500W,,185860447_v1,2026-12-24 12:48:13.784945,2099-12-31 23:59:59.000000,True
-253501935,Máy lọc nước / Lõi lọc PP+C Hafele HWP-UNT400D,205197,166173,1882,690000.0,Đức,Unknown,60W,,253501935_v1,2026-12-24 12:50:29.280030,2099-12-31 23:59:59.000000,True
-274455548,Máy cạo râu du lịch Magic B-60 - Hàng chính hãng,165237,1,2,450000.0,Trung Quốc,Unknown,,,274455548_v1,2026-12-24 12:52:06.088563,2099-12-31 23:59:59.000000,True
+51470321,Máy Xay Cắt Đa Năng Magic Eco AC-15 - Hàng Chính Hãng,717695,-1,-1,799000.0,Unknown,Unknown,,,51470321_v2,2026-12-26 04:41:02.266466,2099-12-31 23:59:59.000000,True
+21894780,Máy Sấy Tóc SUNHOUSE SHD2308W (1500W) - Hàng chính hãng,41048,-1,-1,370000.0,Unknown,Unknown,,,21894780_v2,2026-12-26 04:41:01.359662,2099-12-31 23:59:59.000000,True
+194489062,LÕI LỌC KAROFI SỐ 2 - SMAX DUO 2 - ACTIVATED CARBON - Hàng Chính Hãng,53819,-1,-1,70000.0,Unknown,Unknown,,,194489062_v3,2026-12-26 04:41:04.021923,2099-12-31 23:59:59.000000,True
+270921321,Máy làm sữa hạt mini SEKA SK320 [Tím Nhạt] - 600ml - 600W - 5 chức năng - Hàng chính hãng,632677,11119,1882,500000.0,Trung Quốc,Unknown,600W,,270921321_v2,2026-12-26 04:33:07.351797,2099-12-31 23:59:59.000000,True
+273292550,"Máy Làm Sữa Hạt SEKA SK320, 5 Chức Năng, Dung Tích 600ml chống trào, xay siêu nhuyễn mịn các loại hạt - hàng chính hãng",632677,11119,1882,500000.0,Trung Quốc,Unknown,600 W,,273292550_v2,2026-12-26 04:33:43.623704,2099-12-31 23:59:59.000000,True
+278096977,Máy xay sinh tố Locknlock 950ml Duo Turbo Blender- Màu đen - EJM452BLK - Hàng chính hãng,48077,-1,-1,1404000.0,Unknown,Unknown,,,278096977_v2,2026-12-26 04:41:05.777899,2099-12-31 23:59:59.000000,True
+278720408,"Nồi cơm điện Elmich 1.8L RCE9250, Công nghệ ủ nhiệt 3D - Hàng chính hãng",31627,-1,-1,1368000.0,Unknown,Unknown,,,278720408_v3,2026-12-26 04:41:06.185706,2099-12-31 23:59:59.000000,True
+275045825,Ấm Đun Siêu Tốc BlueStone KTB-3456 1.5 Lít 1800W - Hàng Chính Hãng,18977,1,1931,646000.0,Trung Quốc,Unknown,1800W,,275045825_v4,2026-12-26 04:34:51.860403,2099-12-31 23:59:59.000000,True
+277809676,"Máy xay thịt Elmich MCE8584B, dung tích 2L - Hàng chính hãng",31627,-1,-1,952000.0,Unknown,Unknown,,,277809676_v4,2026-12-26 04:41:05.365838,2099-12-31 23:59:59.000000,True
+52393268,Máy Xay Sinh Tố BlueStone BLB-5339 (1.5 Lít) - Hàng chính hãng,18977,-1,-1,1899000.0,Unknown,Unknown,,,52393268_v2,2026-12-26 04:41:08.039725,2099-12-31 23:59:59.000000,True
+58047274,Bình đun siêu tốc Toshiba 1.7 lít KT-17SH2NV - HÀNG CHÍNH HÃNG,18634,1,1882,737500.0,Trung Quốc,Unknown,1850 - 2200 W,,58047274_v3,2026-12-26 04:27:01.444657,2099-12-31 23:59:59.000000,True
+274541135,"Máy Đánh Trứng, Đánh Sữa Và Tạo Bọt Cafe Cầm Tay Di Động 3 Tốc Độ Sử Dụng Pin Sạc Cao Cấp - Giao màu ngẫu nhiên",4820811,-1,-1,139000.0,Unknown,Unknown,,,274541135_v2,2026-12-26 04:41:04.871570,2099-12-31 23:59:59.000000,True
+274769815,Máy Làm Sữa Hạt SEKA SK320 - Hàng Chính Hãng,632677,11119,1882,500000.0,Trung Quốc,Unknown,600W,,274769815_v2,2026-12-26 04:34:37.605787,2099-12-31 23:59:59.000000,True
+59407925,"Ấm đun nước siêu tốc Điện Quang ĐQ EKT06 1518 BL (1500W, 1.8L, inox 201, nhựa PP màu đen) - Hàng chính hãng",41391,-1,-1,215099.0,Unknown,Unknown,,,59407925_v4,2026-12-26 04:41:03.217417,2099-12-31 23:59:59.000000,True
+128294177,"Chảo vuông 15x20 cm đáy từ / Induction cao cấp Hàn Quốc, chống dính vân đá an toàn cho sức khỏe, dùng được tất cả các loại bếp – Hàng chính hãng",5193115,248028,1882,500000.0,China,Unknown,,,128294177_v3,2026-12-26 04:28:48.462346,2099-12-31 23:59:59.000000,True
+278893573,"Máy Sấy Tóc LocknLock Hair Dryer ENA144LBLU 1600 -1900W, Hàng Chính Hãng, 3 Chế Độ Nhiệt - JoyMall",48077,-1,-1,725000.0,Unknown,Unknown,,,278893573_v4,2026-12-26 04:41:06.683136,2099-12-31 23:59:59.000000,True
+46117734,"Máy Xông Tinh Dầu Đuổi Muỗi Bạch Tuyết | Giúp Phun Sương, Xông Phòng | Tặng 3 Chai Tinh Dầu Kobi Sả Chanh + Bạc Hà + Oải Hương Nhập Khẩu Ấn Độ",189471,-1,-1,718000.0,Unknown,Unknown,,,46117734_v2,2026-12-26 04:41:01.769774,2099-12-31 23:59:59.000000,True
+71685836,Lõi lọc số 1 Karfofi - Lõi SMAX DUO 1 - VI LỌC - hàng chính hãng Karofi,53819,-1,-1,95000.0,Unknown,Unknown,,,71685836_v3,2026-12-26 04:41:03.614798,2099-12-31 23:59:59.000000,True
+278995712,Quạt mini A-004 Magic - Hàng Chính hãng,165237,1,24076,690000.0,Trung Quốc,Unknown,"8,5W",,278995712_v3,2026-12-26 04:39:03.621336,2099-12-31 23:59:59.000000,True
+15227049,LÕI SỐ 2 – OCB KAROFI CHÍNH HÃNG,53819,-1,-1,120000.0,Unknown,Unknown,,,15227049_v3,2026-12-26 04:41:00.839479,2099-12-31 23:59:59.000000,True
+225935859,"Máy làm sữa hạt mini, Máy xay sữa hạt đa năng SEKA SK320 600ml công suất 600W 5 chức năng bảo hành 12 tháng - Hàng chính hãng",632677,11119,1882,500000.0,Trung Quốc,Unknown,600W,,225935859_v2,2026-12-26 04:32:07.722897,2099-12-31 23:59:59.000000,True
+277345426,Máy sưởi gốm Elmich CHE-8643 - Hàng chính hãng,31627,1,1882,1251000.0,Trung Quốc,Unknown,1500W,,277345426_v3,2026-12-26 04:41:26.821212,2099-12-31 23:59:59.000000,True
+277836134,Ấm đun siêu tốc 5 mức nhiệt LocknLock Smart glow glass electric kettle 1.7L EJK276GRY - Hàng chính hãng,48077,1,1931,1613000.0,Trung Quốc,Unknown,,,277836134_v1,2026-12-26 04:37:43.849139,2099-12-31 23:59:59.000000,True
+200415406,Bàn ủi hơi nước Panasonic NI-M250TPRA - Hàng chính hãng,18804,184067,1882,550000.0,Trung Quốc,Unknown,,,200415406_v1,2026-12-26 04:31:10.440357,2099-12-31 23:59:59.000000,True
+249050350,Máy vắt cam Sharp EJ-J130-ST - Hàng chính hãng,19912,162514,1882,609000.0,Unknown,Unknown,130W,,249050350_v1,2026-12-26 04:32:24.823826,2099-12-31 23:59:59.000000,True
 359479,Máy Đánh Trứng Bluestone HMB-6333S (300W) - Hàng chính hãng,18977,218,1882,1000000.0,Unknown,Unknown,,,359479_v1,2026-11-16 12:00:52.493199,2099-12-31 23:59:59.000000,True
 366884,Quạt Sạc USS B2 QS-01 - Xanh Lá - Hàng chính hãng,19654,32850,1882,490000.0,Việt Nam,Unknown,9W,,366884_v1,2026-11-16 12:00:55.945127,2099-12-31 23:59:59.000000,True
 392067,Bàn Ủi Khô Philips HD1172/01 (1000W) - Hàng chính hãng,19018,138278,1882,390000.0,Trung Quốc,Unknown,1000W,,392067_v1,2026-11-16 12:00:56.351157,2099-12-31 23:59:59.000000,True
@@ -53,6 +32,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 392842,Bình Đun Siêu Tốc Philips HD9306 (1.5L) - Hàng chính hãng,19018,138278,1882,738000.0,Unknown,Unknown,1800W,,392842_v1,2026-11-16 12:00:57.201982,2026-12-23 04:19:41.817944,False
 392857,Bình Đun Siêu Tốc Philips HD9316 (1.7L) - Hàng chính hãng,19018,1,1931,1249000.0,Trung Quốc,Unknown,1800W,,392857_v1,2026-12-16 07:52:11.013163,2099-12-31 23:59:59.000000,True
 393735,Nồi Cơm Điện Midea CM06SA (0.6 Lít) - Hàng Chính Hãng,21541,173338,1882,737000.0,Việt Nam,Unknown,750W,,393735_v1,2026-11-16 12:00:57.676575,2099-12-31 23:59:59.000000,True
+394854,Máy Vắt Cam Philips HR2738/00 25W - Hàng chính hãng,19018,138278,1882,999000.0,Unknown,Unknown,,,394854_v4,2026-12-24 12:58:40.115303,2099-12-31 23:59:59.000000,True
 394854,Máy Vắt Cam Philips HR2738/00 25W - Hàng chính hãng,19018,1,1882,850000.0,Trung Quốc,Unknown,25W,,394854_v3,2026-12-23 04:19:43.323974,2026-12-24 12:58:40.115303,False
 394854,Máy Vắt Cam Philips HR2738/00 25W - Hàng chính hãng,19018,138278,1882,999000.0,Unknown,Unknown,,,394854_v2,2026-12-15 03:48:33.696169,2026-12-23 04:19:43.323974,False
 394854,Máy Vắt Cam Philips HR2738/00 25W - Hàng chính hãng,19018,1,1882,850000.0,Trung Quốc,Unknown,25W,,394854_v1,2026-11-16 12:00:58.112216,2026-12-15 03:48:33.696169,False
@@ -147,7 +127,9 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 10098952,"Combo lõi lọc nước Karofi 1, 2, 3 dành cho nước Cứng - Hàng Chính Hãng",53819,11119,1882,220000.0,Unknown,Unknown,,,10098952_v1,2026-11-16 12:01:25.853350,2026-12-16 08:09:09.604055,False
 10231021,Nồi lẩu điện 2 ngăn Mishio MK112 5L - Hàng chính hãng,51325,160749,1882,499000.0,Trung Quốc,Unknown,1500W,,10231021_v1,2026-11-16 12:01:26.386125,2099-12-31 23:59:59.000000,True
 10403854,Nồi Cơm Điện Bluestone RCB-5520 (1.8L) - Hàng chính hãng,18977,1,1882,999000.0,Trung Quốc,Unknown,700W,,10403854_v1,2026-11-16 12:01:26.792927,2099-12-31 23:59:59.000000,True
+10908328,Máy Vắt Cam Lock&Lock EJJ231 (40W) - Hàng chính hãng,48077,88331,1882,749000.0,Trung Quốc,Unknown,40w,,10908328_v2,2026-12-24 12:43:09.011884,2099-12-31 23:59:59.000000,True
 10908328,Máy Vắt Cam Lock&Lock EJJ231 (40W) - Hàng chính hãng,48077,88331,1882,719000.0,Trung Quốc,Unknown,40w,,10908328_v1,2026-11-16 12:01:27.298743,2026-12-24 12:43:09.011884,False
+10909636,Máy Vắt Cam Lock&Lock EJJ241 (40W - 1.2 Lít) - Hàng chính hãng,48077,88331,1882,719000.0,Unknown,Unknown,40w,,10909636_v2,2026-12-24 12:43:09.458755,2099-12-31 23:59:59.000000,True
 10909636,Máy Vắt Cam Lock&Lock EJJ241 (40W - 1.2 Lít) - Hàng chính hãng,48077,88331,1882,700000.0,Unknown,Unknown,40w,,10909636_v1,2026-11-16 12:01:27.795908,2026-12-24 12:43:09.458755,False
 11509103,"Máy xay thịt đa năng Mishio MK-135 1,8L - Hàng chính hãng",51325,160749,1882,499000.0,Trung Quốc,Unknown,300,,11509103_v1,2026-11-16 12:01:28.362763,2099-12-31 23:59:59.000000,True
 11593944,Máy Vắt Cam Tiross TS1392 (0.7L) - Hàng chính hãng,25706,99996,1882,299000.0,Trung Quốc,Unknown,,,11593944_v1,2026-11-16 12:01:28.771427,2099-12-31 23:59:59.000000,True
@@ -163,7 +145,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 14340665,Tê đều nối nhanh 3 đầu dây 6 (702-Q003A) - Hàng chính hãng,212647,8413,1882,20000.0,Unknown,Unknown,,,14340665_v1,2026-11-16 12:01:33.204294,2099-12-31 23:59:59.000000,True
 14767917,Lõi Lọc R.O Sunhouse Số 2 SHRLL2 - Hàng Chính Hãng,41048,1,2,130000.0,Việt Nam,Unknown,27.000 lít,,14767917_v1,2026-11-16 12:01:33.609046,2099-12-31 23:59:59.000000,True
 14767919,Lõi Lọc R.O Sunhouse Số 3 SHRLL3 - Hàng chính hãng,41048,1,2,120000.0,Việt Nam,Unknown,36.000 lít,,14767919_v1,2026-11-16 12:01:34.001595,2099-12-31 23:59:59.000000,True
-15227049,LÕI SỐ 2 – OCB KAROFI CHÍNH HÃNG,53819,11119,1882,40000.0,Việt Nam,Unknown,,,15227049_v2,2026-12-16 07:52:51.587083,2099-12-31 23:59:59.000000,True
+15227049,LÕI SỐ 2 – OCB KAROFI CHÍNH HÃNG,53819,11119,1882,40000.0,Việt Nam,Unknown,,,15227049_v2,2026-12-16 07:52:51.587083,2026-12-26 04:41:00.839479,False
 15227049,LÕI SỐ 2 – OCB KAROFI CHÍNH HÃNG,53819,11119,1882,72000.0,Việt Nam,Unknown,,,15227049_v1,2026-11-16 12:01:34.403292,2026-12-16 07:52:51.587083,False
 15231979,Tông Đơ Cắt Tóc Hàn Quốc CODOL 531 Lưỡi Cực Bén,164597,-1,-1,400000.0,Unknown,Unknown,,,15231979_v2,2026-12-16 08:09:10.085261,2099-12-31 23:59:59.000000,True
 15231979,Tông Đơ Cắt Tóc Hàn Quốc CODOL 531 Lưỡi Cực Bén,164597,117627,1520,275000.0,Hàn Quốc / Trung Quốc,Unknown,,,15231979_v1,2026-11-16 12:01:34.827805,2026-12-16 08:09:10.085261,False
@@ -193,7 +175,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 21190039,Bình Đun Siêu Tốc SmartCook KES-3854 (1.8 Lít) - Hàng Chính Hãng,31626,1,2,395000.0,Trung Quốc,Unknown,1800W,,21190039_v1,2026-11-16 12:01:44.751730,2099-12-31 23:59:59.000000,True
 21408862,Bếp Ga Du Lịch Namilux 1911PF (Chính Hãng-Nhiều Màu),113919,69337,1882,359000.0,Unknown,Unknown,,,21408862_v1,2026-11-16 12:01:45.156185,2099-12-31 23:59:59.000000,True
 21431382,Nồi Cơm Nắp Rời Sharp KSH-D19V (1.8 Lít) - Màu ngẫu nhiên - Hàng chính hãng,19912,218,1882,1100000.0,Thái Lan,Unknown,700W,,21431382_v1,2026-11-16 12:01:45.611271,2099-12-31 23:59:59.000000,True
-21894780,Máy Sấy Tóc SUNHOUSE SHD2308W (1500W) - Hàng chính hãng,41048,1,2334,385000.0,Việt Nam,Unknown,,,21894780_v1,2026-11-16 12:01:46.004763,2099-12-31 23:59:59.000000,True
+21894780,Máy Sấy Tóc SUNHOUSE SHD2308W (1500W) - Hàng chính hãng,41048,1,2334,385000.0,Việt Nam,Unknown,,,21894780_v1,2026-11-16 12:01:46.004763,2026-12-26 04:41:01.359662,False
 22526350,Ấm siêu tốc Daewoo DEK-MF180 (2.0L) - Hàng chính hãng,20056,1,2,620000.0,Trung Quốc,Unknown,1500W,,22526350_v1,2026-11-16 12:01:46.492941,2099-12-31 23:59:59.000000,True
 22631769,Bình Đun Siêu Tốc Kangaroo KG17K1 (1.7 Lít) - Hàng Chính Hãng,19589,1957,2,599000.0,Unknown,Unknown,1800W,,22631769_v1,2026-11-16 12:01:47.013884,2099-12-31 23:59:59.000000,True
 22965459,Bàn là hơi nước Panasonic NI-M250TPRA - Hàng chính hãng,18804,1,1882,610000.0,Trung Quốc,Unknown,1550W,,22965459_v1,2026-11-16 12:01:47.418595,2099-12-31 23:59:59.000000,True
@@ -334,7 +316,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 45536974,Tông Đơ Hớt Tóc Gia ĐÌnh Cho Bé G5 TẶNG Lược Cắt Tóc,371751,273268,1520,399000.0,Trung Quốc,Unknown,,,45536974_v1,2026-12-15 03:34:36.211130,2099-12-31 23:59:59.000000,True
 45560050,"Tăng Đơ Hớt Tóc Gia Đình Cho Bé G10 Máy Chạy Êm TẶNG Lược 2 Đầu(Dày-Thưa) - Tông Đơ Cắt Tóc Gia Đình Cho Bé Sơ Sinh Dưới 6 Tháng , Người Già Có Hai Pin Rất Tiện Cho Việc Di Chuyên Cắt Liên Tục 150 Phút",616039,273268,1520,349000.0,Trung Quốc,Unknown,,,45560050_v1,2026-11-16 12:02:32.792315,2099-12-31 23:59:59.000000,True
 45878476,Ấm Đun Siêu Tốc Tiross TS495 1.7L - Hàng chính hãng,25706,99996,1882,449000.0,Trung Quốc,Unknown,,,45878476_v1,2026-11-16 12:02:33.297861,2099-12-31 23:59:59.000000,True
-46117734,"Máy Xông Tinh Dầu Đuổi Muỗi Bạch Tuyết | Giúp Phun Sương, Xông Phòng | Tặng 3 Chai Tinh Dầu Kobi Sả Chanh + Bạc Hà + Oải Hương Nhập Khẩu Ấn Độ",189471,5321,1882,718000.0,Trung Quốc,Unknown,,,46117734_v1,2026-11-16 12:02:33.799561,2099-12-31 23:59:59.000000,True
+46117734,"Máy Xông Tinh Dầu Đuổi Muỗi Bạch Tuyết | Giúp Phun Sương, Xông Phòng | Tặng 3 Chai Tinh Dầu Kobi Sả Chanh + Bạc Hà + Oải Hương Nhập Khẩu Ấn Độ",189471,5321,1882,718000.0,Trung Quốc,Unknown,,,46117734_v1,2026-11-16 12:02:33.799561,2026-12-26 04:41:01.769774,False
 46211878,Tông đơ cắt  tóc chuyên nghiệp SPA kemei KM1984,63894,-1,-1,1280000.0,Unknown,Unknown,,,46211878_v2,2026-12-16 08:09:19.249956,2099-12-31 23:59:59.000000,True
 46211878,Tông đơ cắt  tóc chuyên nghiệp SPA kemei KM1984,63894,117627,1520,650000.0,Trung Quốc,Unknown,,,46211878_v1,2026-11-16 12:02:34.300883,2026-12-16 08:09:19.249956,False
 46384074,Tông Đơ Cắt Tóc Gia Đình JICHEN 0817 TẶNG Bộ Kéo Cắt Tỉa + 2 Lấy Ráy Tai Có Đèn - Tông Đơ Hớt Tóc Cho Bé Sơ Sinh Dưới 6 Tháng Bộ Tăng Đơ Có Lược Rất Tiện Lợi Có Thể Thay Lưỡi,475611,-1,-1,250000.0,Unknown,Unknown,,,46384074_v2,2026-12-16 08:09:19.765983,2099-12-31 23:59:59.000000,True
@@ -375,6 +357,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 51336961,"Đầu hút bảng lớn Stanley 19-1300 phụ kiện máy hút bụi Stanley: SL19117, SL19417-8A, SL19199P, SL19156, SL19403PE-8A; Dewalt: DXV15T, DXV23P, DXV25S, DXV30S, DXV34P và DXV38S ( Hàng chính hãng)",26718,551,2,180000.0,Trung Quốc,Unknown,Phụ kiện thay thế,,51336961_v1,2026-11-16 12:02:45.043586,2099-12-31 23:59:59.000000,True
 51336987,"Đầu hút bụi bảng lớn Stanley 13-1570 phụ kiện máy hút bụi Stanley các dòng máy SL19116 , SL19116P , SL19128P , SL19136, SL19301-4B ( Hàng chính hãng)",26718,551,2,235000.0,Unknown,Unknown,Phụ kiện thay thế,,51336987_v1,2026-11-16 12:02:45.454104,2099-12-31 23:59:59.000000,True
 51337072,"Bộ 3 túi đựng bụi MODEL 19-3100N dùng cho máy hút bụi STANLEY SL19117, SL19116, SL19116P- Hàng chính hãng",26718,551,2,325000.0,Trung Quốc,Unknown,Phụ kiện thay thế,,51337072_v1,2026-11-16 12:02:45.946837,2099-12-31 23:59:59.000000,True
+51470321,Máy Xay Cắt Đa Năng Magic Eco AC-15 - Hàng Chính Hãng,717695,1,1882,799000.0,Trung Quốc,Unknown,300W,,51470321_v1,2026-12-24 12:44:25.391157,2026-12-26 04:41:02.266466,False
 51534422,Máy xay sinh tố không dây Deerma DEM – NU05 ( hàng nhập khẩu ),189947,16996,1882,430000.0,Unknown,Unknown,,,51534422_v1,2026-11-16 12:02:46.335643,2099-12-31 23:59:59.000000,True
 51558757,Ấm Siêu Tốc Inox Happy Time Sunhouse HTD1081 (1.8 lít) - Hàng chính hãng KM,41048,173338,1882,250000.0,Unknown,Unknown,1500W,,51558757_v1,2026-11-16 12:02:46.838119,2099-12-31 23:59:59.000000,True
 51629609,"Tông đơ cắt tóc vỏ thép nguyên khối,màn hình hiển thị LCD kemei 1984 vàng,chuyên dùng fade tóc và cắt lược",63894,-1,-1,1100000.0,Unknown,Unknown,,,51629609_v2,2026-12-16 08:09:22.467903,2099-12-31 23:59:59.000000,True
@@ -389,7 +372,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 52124502,Tông đơ cắt tóc chuyên nghiệp kemei 1977 pin lithium 2500mAh sử dụng 300 phút,63894,117627,1520,700000.0,Unknown,Unknown,,,52124502_v1,2026-11-16 12:02:48.512233,2026-12-16 08:09:23.866902,False
 52182997,Tông đơ cắt tóc bấm viền chuyên nghiệp Kemei 5017,63894,-1,-1,400000.0,Unknown,Unknown,,,52182997_v2,2026-12-16 08:09:24.355769,2099-12-31 23:59:59.000000,True
 52182997,Tông đơ cắt tóc bấm viền chuyên nghiệp Kemei 5017,63894,117627,1520,275000.0,Unknown,Unknown,,,52182997_v1,2026-11-16 12:02:48.917083,2026-12-16 08:09:24.355769,False
-52393268,Máy Xay Sinh Tố BlueStone BLB-5339 (1.5 Lít) - Hàng chính hãng,18977,1,1882,1999000.0,Trung Quốc,Unknown,800W,,52393268_v1,2026-12-23 04:21:31.555132,2099-12-31 23:59:59.000000,True
+52393268,Máy Xay Sinh Tố BlueStone BLB-5339 (1.5 Lít) - Hàng chính hãng,18977,1,1882,1999000.0,Trung Quốc,Unknown,800W,,52393268_v1,2026-12-23 04:21:31.555132,2026-12-26 04:41:08.039725,False
 52402400,"Đầu hút khe Model 08-2506 dùng cho máy hút bụi Stanley SL19501P-12A, SL19501-12B, SL19199-16A ( Hàng chính hãng)",26718,551,1882,280000.0,Trung Quốc,Unknown,,,52402400_v1,2026-11-16 12:02:49.321918,2099-12-31 23:59:59.000000,True
 52403863,"Đầu hút bảng lớn Model 08-2503 dùng cho máy hút bụi Stanley SL19501P-12A, SL19501-12B, SL19199-16A ( Hàng chính hãng)",26718,551,1882,280000.0,Trung Quốc,Unknown,Phụ kiện thay thế,,52403863_v1,2026-11-16 12:02:49.745511,2099-12-31 23:59:59.000000,True
 52405498,"Ống cứng nối dài hút bụi Model 08-2502 dùng cho máy hút bụi Stanley SL19501P-12A, SL19501-12B, SL19199-16A ( Hàng chính hãng)",26718,551,1882,280000.0,Trung Quốc,Unknown,cao,,52405498_v1,2026-11-16 12:02:50.159011,2099-12-31 23:59:59.000000,True
@@ -403,6 +386,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 52477900,"Tông đơ cắt tóc đa năng Kemei phiên bản mới 2020 | Cắt được cho trẻ em và ngưới lớn, pin sạc an toàn, chống bỏng, lưỡi cắt chống ồn, có thể xếp gọn, tay cầm chống trượt – Hàng nhập khẩu",63894,117627,1520,175000.0,Unknown,Unknown,,,52477900_v1,2026-11-16 12:02:52.744371,2026-12-16 08:09:24.796907,False
 52539878,Bộ đèn UV 14W dùng cho máy lọc nước (3 tấc),212647,8413,1882,450000.0,Việt Nam / Đài Loan,Unknown,,,52539878_v1,2026-11-16 12:02:53.132129,2099-12-31 23:59:59.000000,True
 52574340,Bộ lọc nước nước trực tiếp tại vòi - Hàng chính hãng,212647,8413,1882,90000.0,Việt Nam,Unknown,,,52574340_v1,2026-11-16 12:02:53.601585,2099-12-31 23:59:59.000000,True
+52581394,"Nồi cơm điện nắp gài BlueStone RCB-5519 (1,8L -700W) - Hàng chính hãng",18977,253296,1882,999000.0,Trung Quốc,Unknown,700W,,52581394_v3,2026-12-24 13:00:15.397844,2099-12-31 23:59:59.000000,True
 52581394,"Nồi cơm điện nắp gài BlueStone RCB-5519 (1,8L -700W) - Hàng chính hãng",18977,-1,-1,949000.0,Unknown,Unknown,,,52581394_v2,2026-12-15 03:48:40.787349,2026-12-24 13:00:15.397844,False
 52581394,"Nồi cơm điện nắp gài BlueStone RCB-5519 (1,8L -700W) - Hàng chính hãng",18977,1,1882,999000.0,Trung Quốc,Unknown,700W,,52581394_v1,2026-11-16 12:02:54.001476,2026-12-15 03:48:40.787349,False
 52653885,"Ấm siêu tốc inox Fujika dung tích 4Lit/5Lit, công suất 1500W-Hàng chính hãng",295203,-1,-1,245000.0,Unknown,Unknown,,,52653885_v2,2026-12-19 10:49:30.641889,2099-12-31 23:59:59.000000,True
@@ -457,7 +441,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 57660754,"Bộ 4 lõi lọc nước Vasstar số 1,2,3 _HÀNG CHÍNH HÃNG",198093,4408,1882,250000.0,Đài Loan,Unknown,,,57660754_v1,2026-11-16 12:03:13.883892,2026-12-15 03:35:18.134027,False
 57667333,Quạt thông minh Mipow Flip Adjust Mini Fan - F01 - Hàng Chính Hãng,156929,338,1882,290000.0,Unknown,Unknown,,,57667333_v1,2026-11-16 12:03:14.333765,2099-12-31 23:59:59.000000,True
 57814750,Bộ Lọc Hepa Cho Máy Hút Bụi Cầm Tay Derrma CM800 / CM900 - Hàng Chính Hãng,189947,179711,1882,65000.0,Trung Quốc,Unknown,,,57814750_v1,2026-11-16 12:03:14.769119,2099-12-31 23:59:59.000000,True
-58047274,Bình đun siêu tốc Toshiba 1.7 lít KT-17SH2NV - HÀNG CHÍNH HÃNG,18634,218,1882,700000.0,Trung Quốc,Unknown,1850 - 2200 W,,58047274_v2,2026-12-17 04:40:06.261377,2099-12-31 23:59:59.000000,True
+58047274,Bình đun siêu tốc Toshiba 1.7 lít KT-17SH2NV - HÀNG CHÍNH HÃNG,18634,218,1882,700000.0,Trung Quốc,Unknown,1850 - 2200 W,,58047274_v2,2026-12-17 04:40:06.261377,2026-12-26 04:27:01.444657,False
 58047274,Bình đun siêu tốc Toshiba 1.7 lít KT-17SH2NV - HÀNG CHÍNH HÃNG,18634,1,1882,737500.0,Trung Quốc,Unknown,1850 - 2200 W,,58047274_v1,2026-11-16 12:03:15.276458,2026-12-17 04:40:06.261377,False
 58057110,Máy xay sinh tố Philips HR2222/00 (700W) - Hàng Chính Hãng,19018,1,1882,1599000.0,Trung Quốc,Unknown,700W,,58057110_v1,2026-12-23 04:21:54.590289,2099-12-31 23:59:59.000000,True
 58057112,Máy xay sinh tố Philips HR2221/00 (700W) - Hàng Chính Hãng,19018,1,1882,1470000.0,Trung Quốc,Unknown,700W,,58057112_v1,2026-12-17 04:25:59.941055,2099-12-31 23:59:59.000000,True
@@ -468,6 +452,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 59126207,Tông Đơ Cắt Tóc Không Dây Enchen Boost,541293,16996,1520,245000.0,Trung Quốc,Unknown,,,59126207_v1,2026-11-16 12:03:16.663960,2099-12-31 23:59:59.000000,True
 59228277,Tông đơ cắt tóc chuyên nghiệp có đèn led kemei KM1983,63894,-1,-1,769000.0,Unknown,Unknown,,,59228277_v2,2026-12-16 08:09:28.032460,2099-12-31 23:59:59.000000,True
 59228277,Tông đơ cắt tóc chuyên nghiệp có đèn led kemei KM1983,63894,117627,1520,700000.0,Trung Quốc,Unknown,,,59228277_v1,2026-11-16 12:03:17.048175,2026-12-16 08:09:28.032460,False
+59407925,"Ấm đun nước siêu tốc Điện Quang ĐQ EKT06 1518 BL (1500W, 1.8L, inox 201, nhựa PP màu đen) - Hàng chính hãng",41391,123029,1931,164000.0,Unknown,Unknown,1500W,,59407925_v3,2026-12-24 12:44:51.924950,2026-12-26 04:41:03.217417,False
 59407925,"Ấm đun nước siêu tốc Điện Quang ĐQ EKT06 1518 BL (1500W, 1.8L, inox 201, nhựa PP màu đen) - Hàng chính hãng",41391,-1,-1,215099.0,Unknown,Unknown,,,59407925_v2,2026-12-15 03:48:42.072120,2026-12-24 12:44:51.924950,False
 59407925,"Ấm đun nước siêu tốc Điện Quang ĐQ EKT06 1518 BL (1500W, 1.8L, inox 201, nhựa PP màu đen) - Hàng chính hãng",41391,123029,1931,164000.0,Unknown,Unknown,1500W,,59407925_v1,2026-11-16 12:03:17.439222,2026-12-15 03:48:42.072120,False
 59479717,Máy sấy tóc Philips BHC010/10 - Hàng Chính Hãng,19018,1,2334,455000.0,Trung Quốc,Unknown,,,59479717_v2,2026-12-15 03:35:21.668272,2099-12-31 23:59:59.000000,True
@@ -540,7 +525,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 71173927,"Máy xay sinh tố công nghiệp công suất lớn Osako dao 6 lưỡi công suất 1800W, màu ngẫu nhiên-hàng chính hãng",238379,33792,1882,745000.0,Trung Quốc,Unknown,,,71173927_v1,2026-11-16 12:03:39.561000,2099-12-31 23:59:59.000000,True
 71196779,"Nồi nấu cháo chậm, ninh hầm cách thuỷ BEAR SUBE002 1.6L (kèm 2 thố nhỏ 0.5L và lồng hấp) - Hàng chính hãng",198523,1,1896,1350000.0,Unknown,Unknown,200W,,71196779_v1,2026-11-16 12:03:39.983203,2099-12-31 23:59:59.000000,True
 71505973,Phụ kiện robot hút bụi Mi Robot Vacuum-Mop P Brush Cover (Nắp giữ chổi quét) - Hàng chính hãng,25422,34716,1882,190000.0,Trung Quốc,Unknown,,,71505973_v1,2026-11-16 12:03:40.444466,2099-12-31 23:59:59.000000,True
-71685836,Lõi lọc số 1 Karfofi - Lõi SMAX DUO 1 - VI LỌC - hàng chính hãng Karofi,53819,11119,1882,30000.0,Việt Nam,Unknown,,,71685836_v2,2026-12-16 07:54:50.065254,2099-12-31 23:59:59.000000,True
+71685836,Lõi lọc số 1 Karfofi - Lõi SMAX DUO 1 - VI LỌC - hàng chính hãng Karofi,53819,11119,1882,30000.0,Việt Nam,Unknown,,,71685836_v2,2026-12-16 07:54:50.065254,2026-12-26 04:41:03.614798,False
 71685836,Lõi lọc số 1 Karfofi - Lõi SMAX DUO 1 - VI LỌC - hàng chính hãng Karofi,53819,11119,1882,100000.0,Việt Nam,Unknown,,,71685836_v1,2026-11-16 12:03:40.979668,2026-12-16 07:54:50.065254,False
 71931497,Bộ lõi khoáng 5678 NAZARO hàng chính hãng,519981,73100,1882,750000.0,Việt Nam,Unknown,,,71931497_v1,2026-11-16 12:03:41.368468,2099-12-31 23:59:59.000000,True
 72285990,"Máy Sấy Tóc Cao Cấp Kiểu Dáng Sang Trọng Tinh Tế Công Suất Lớn Chuyên Dụng Tại Nhà và Cho Hair Salon - Máy Sấy Tóc Bổ Sung Ion Dưỡng Ẩm, Làm Mềm Mượt Tóc - Máy Sấy Tóc Cao Cấp Động Cơ Êm Ái, Ổn Định – Chính Hãng VinBuy (Máy sấy tóc)",4224691,109746,1882,350000.0,Việt Nam / Trung Quốc,Unknown,,,72285990_v1,2026-11-16 12:03:41.835117,2099-12-31 23:59:59.000000,True
@@ -795,6 +780,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 127351313,"Cốc Lọc Nước Thô Trong - Màu 10inch, Máy RO, Co Nối Nhanh - Hàng chính hãng",162041,-1,-1,105000.0,Unknown,Unknown,,,127351313_v2,2026-12-15 03:48:54.260309,2099-12-31 23:59:59.000000,True
 127351313,"Cốc Lọc Nước Thô Trong - Màu 10inch, Máy RO, Co Nối Nhanh - Hàng chính hãng",162041,208815,2,105000.0,Đài Loan,Unknown,,,127351313_v1,2026-11-16 12:05:08.464754,2026-12-15 03:48:54.260309,False
 127712794,Máy Đánh Trứng Scarlett 7 Cấp Độ 280W - Hàng Nhập Khẩu,51073,10889,1882,115000.0,Việt Nam,Unknown,180 W,,127712794_v1,2026-11-16 12:05:08.862602,2099-12-31 23:59:59.000000,True
+128294177,"Chảo vuông 15x20 cm đáy từ / Induction cao cấp Hàn Quốc, chống dính vân đá an toàn cho sức khỏe, dùng được tất cả các loại bếp – Hàng chính hãng",5193115,308640,1882,400000.0,China,Unknown,,,128294177_v2,2026-12-24 12:46:38.995897,2026-12-26 04:28:48.462346,False
 128294177,"Chảo vuông 15x20 cm đáy từ / Induction cao cấp Hàn Quốc, chống dính vân đá an toàn cho sức khỏe, dùng được tất cả các loại bếp – Hàng chính hãng",5193115,248028,1882,500000.0,China,Unknown,,,128294177_v1,2026-11-16 12:05:09.267098,2026-12-24 12:46:38.995897,False
 128871327,"Lõi Khoáng Nâng Cấp HYDROGEN ALKALINE Đại Việt, Hổ Trợ Giảm Sự Oxi Hóa, Xuất Xứ Hàn Quốc Hàng Chính Hãng",162041,-1,-1,280000.0,Unknown,Unknown,,,128871327_v2,2026-12-15 03:48:54.648376,2099-12-31 23:59:59.000000,True
 128871327,"Lõi Khoáng Nâng Cấp HYDROGEN ALKALINE Đại Việt, Hổ Trợ Giảm Sự Oxi Hóa, Xuất Xứ Hàn Quốc Hàng Chính Hãng",162041,208815,1882,280000.0,Hàn Quốc,Unknown,,,128871327_v1,2026-11-16 12:05:09.662735,2026-12-15 03:48:54.648376,False
@@ -805,6 +791,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 130083414,Lõi Lọc Diệt Khuẩn Cho Máy Lọc Không Khí Xiaomi - Hàng Chính Hãng,25422,-1,-1,672000.0,Unknown,Unknown,,,130083414_v2,2026-12-23 04:36:00.511026,2099-12-31 23:59:59.000000,True
 130083414,Lõi Lọc Diệt Khuẩn Cho Máy Lọc Không Khí Xiaomi - Hàng Chính Hãng,25422,34716,1882,660000.0,Trung Quốc,Unknown,,,130083414_v1,2026-11-16 12:05:11.893520,2026-12-23 04:36:00.511026,False
 130159955,"Quạt Điều Hòa Mini Để Bàn, Quạt Hơi Nước Làm Mát Mùa Hè- Tiện Lợi - Hàng Chính Hãng MINIIN",5132069,134678,1882,190000.0,Việt Nam,Unknown,,,130159955_v1,2026-11-16 12:05:12.307920,2099-12-31 23:59:59.000000,True
+130172671,Chân vịt vắt sổ Brother F015N - Hàng chính hãng,20972,149312,1882,100000.0,Đài Loan,Unknown,Công suất,,130172671_v5,2026-12-24 12:46:41.280343,2099-12-31 23:59:59.000000,True
 130172671,Chân vịt vắt sổ Brother F015N - Hàng chính hãng,20972,-1,-1,100000.0,Unknown,Unknown,,,130172671_v4,2026-12-23 04:36:00.924356,2026-12-24 12:46:41.280343,False
 130172671,Chân vịt vắt sổ Brother F015N - Hàng chính hãng,20972,149312,1882,100000.0,Đài Loan,Unknown,Công suất,,130172671_v3,2026-12-18 10:24:54.408352,2026-12-23 04:36:00.924356,False
 130172671,Chân vịt vắt sổ Brother F015N - Hàng chính hãng,20972,-1,-1,100000.0,Unknown,Unknown,,,130172671_v2,2026-12-17 04:40:07.248925,2026-12-18 10:24:54.408352,False
@@ -812,6 +799,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 130315236,Máy Làm sữa Chua 3 Nút Tự Động Yogurt Maker Nhật - Làm Sữa Chua Tại Nhà Đơn Giản - Hàng Chính Hãng MINIIN,5132069,134678,1882,274000.0,Nhật Bản,Unknown,8w,,130315236_v1,2026-11-16 12:05:12.803721,2099-12-31 23:59:59.000000,True
 130447669,Lõi lọc than hoạt tính gáo dừa in-line (T33) Kapano - Hàng chính hãng,196553,181390,1882,55000.0,Việt Nam,Unknown,,,130447669_v1,2026-11-16 12:05:13.199894,2099-12-31 23:59:59.000000,True
 130546391,Lõi lọc than hoạt tính dạng hạt GAC (UDF) 20″ Kapano - Hàng chính hãng,196553,181390,1882,220000.0,Việt Nam,Unknown,,,130546391_v1,2026-11-16 12:05:13.623468,2099-12-31 23:59:59.000000,True
+130871942,Đèn sưởi nhà tắm Bennix 2 bóng BN-2G - Hàng chính hãng,421431,125683,1882,650000.0,Trung Quốc,Unknown,,,130871942_v1,2026-12-24 12:46:43.149745,2099-12-31 23:59:59.000000,True
 131135721,Bếp nướng điện POVENA vỉ nướng điện công suất 1500w gọn nhẹ nướng đỉnh cao PVN-4025 - Hàng chính hãng,237031,69337,2,519000.0,Unknown,Unknown,,,131135721_v1,2026-11-16 12:05:14.019529,2099-12-31 23:59:59.000000,True
 131135741,Bếp nướng điện POVENA vỉ nướng điện gọn nhẹ công suất 1500w nướng không khói PVN-4830 - Hàng chính hãng,237031,69337,2,599000.0,Unknown,Unknown,,,131135741_v1,2026-12-15 03:37:15.116868,2099-12-31 23:59:59.000000,True
 131879428,ẤM SIÊU TỐC THÂN 2 LỚP PG - 219 - Hàng Chính Hãng,330991,-1,-1,339000.0,Unknown,Unknown,,,131879428_v2,2026-12-15 03:37:15.587590,2099-12-31 23:59:59.000000,True
@@ -1020,6 +1008,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 177482641,Bộ Lọc Hepa Cho Máy Hút Bụi DAMAS XC628 - Hàng chính hãng,4234729,44857,1882,150000.0,Hàn Quốc / Trung Quốc,Unknown,Không,,177482641_v1,2026-11-16 12:06:29.794006,2099-12-31 23:59:59.000000,True
 177680630,"Máy Vắt Cam DAEWOO DEM-JK580, hàng chính hãng",20056,1,1882,500000.0,Trung Quốc,Unknown,40W,,177680630_v1,2026-11-16 12:06:30.294470,2099-12-31 23:59:59.000000,True
 177687885,"Máy Sấy Tóc Besti Cao Cấp – Tay Cầm Gấp Gọn Tiện Dụng Máy Sấy Tóc Bổ Sung ION Dưỡng Ẩm, Làm Mềm Mượt Tóc – Máy Sấy Tóc Kiểu Dáng Sang Trọng Tinh Tế Công Suất Lớn, Giảm Tiếng Ồn, Động Cơ Êm Ái, Ổn Định – Hàng Chính Hãng",4307205,277179,1882,270000.0,Trung Quốc,Unknown,,,177687885_v1,2026-11-16 12:06:30.758494,2099-12-31 23:59:59.000000,True
+177794805,"Ấm Đun Nước Bằng Thủy Tinh LocknLock, 1850-2200W- Dung Tích 1.7L EJK432  Có Đèn Sáng Khi Sử Dụng",48077,88331,1882,999000.0,Trung Quốc,Unknown,1850w-2200w,,177794805_v2,2026-12-24 12:58:42.917162,2099-12-31 23:59:59.000000,True
 177794805,"Ấm Đun Nước Bằng Thủy Tinh LocknLock, 1850-2200W- Dung Tích 1.7L EJK432  Có Đèn Sáng Khi Sử Dụng",48077,88331,1882,975000.0,Trung Quốc,Unknown,1850w-2200w,,177794805_v1,2026-12-16 07:57:51.944907,2026-12-24 12:58:42.917162,False
 177848331,Màng lọc RO Mutosi SLITEC 100GPD - Hàng chính hãng,544083,-1,-1,780000.0,Unknown,Unknown,,,177848331_v2,2026-12-15 03:38:29.624959,2099-12-31 23:59:59.000000,True
 177848331,Màng lọc RO Mutosi SLITEC 100GPD - Hàng chính hãng,544083,287982,1882,770000.0,Hàn Quốc,Unknown,,,177848331_v1,2026-11-16 12:06:31.157842,2026-12-15 03:38:29.624959,False
@@ -1053,6 +1042,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 185411406,Máy Hút Bụi Cầm Tay Không Dây Sạc Pin Đa Năng Damas D610W - Hàng Nhập Khẩu,4234729,92468,1882,900000.0,Korea / China / Vietnam,Unknown,120W,,185411406_v1,2026-11-16 12:06:41.470988,2099-12-31 23:59:59.000000,True
 185411479,"Bình Đun Siêu Tốc 2 Lớp Damas DK-6018 1.8L - Trang Bị Công Nghệ Giữ Nhiệt 3 Lớp Hiện Đại, Bộ Cảm Biến Nhiệt Đạt Chuẩn EU - Công Suất Lớn 1800W Sôi Nhanh Chỉ Trong 6 Phút - Thiết Kế Bề Mặt Bên Trong Bằng Thép Không Gỉ Inox 304 Cao Cấp - Hàng Nhập Khẩu",4234729,92468,1882,700000.0,China,Unknown,1500W,,185411479_v1,2026-12-15 03:38:40.380014,2099-12-31 23:59:59.000000,True
 185568983,Máy xay sinh tố Sunhouse SHD5112 - Hàng Chính Hãng,41048,247324,1882,525000.0,Unknown,Unknown,350 W,,185568983_v1,2026-11-16 12:06:41.959677,2099-12-31 23:59:59.000000,True
+185860447,Nồi điện đa năng LocknLock 2 trong 1 nướng lẩu tối ưu 4 chế độ nhiệt (4 Lít)- EJP544WHT - Hàng chính hãng,48077,1,2,2588000.0,Trung Quốc,Unknown,1300-1500W,,185860447_v1,2026-12-24 12:48:13.784945,2099-12-31 23:59:59.000000,True
 186069947,Bếp Công Nghiệp WINDO 6A-Bếp Khè-Ngọn Lửa Xanh-Mạnh-Hàng Chính Hãng,7356203,69337,1882,579000.0,Unknown,Unknown,,,186069947_v1,2026-11-16 12:06:42.382086,2099-12-31 23:59:59.000000,True
 186318183,Bếp điện từ Elmich ICE-3874 2100W Hàng Chính Hãng,31627,1,23808,1666000.0,Trung Quốc,Unknown,2100W,,186318183_v2,2026-12-23 04:25:19.972338,2099-12-31 23:59:59.000000,True
 186318183,Bếp điện từ Elmich ICE-3874 2100W Hàng Chính Hãng,31627,1,23808,1789000.0,Trung Quốc,Unknown,2100W,,186318183_v1,2026-12-19 10:38:56.365274,2026-12-23 04:25:19.972338,False
@@ -1109,7 +1099,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 194461488,"Bộ 4 lõi NANO REWA 11 inch (Sediment, Pre Carbon, Nano, Post Carbon)- HÀNG CHÍNH HÃNG",74887,300229,2,245000.0,Korea,Unknown,,,194461488_v1,2026-11-16 12:06:59.506464,2099-12-31 23:59:59.000000,True
 194483982,LÕI LỌC KAROFI SỐ 1 - SMAX DUO 1 - VI LỌC - Hàng Chính Hãng,53819,-1,-1,49000.0,Unknown,Unknown,,,194483982_v2,2026-12-16 08:09:39.992564,2099-12-31 23:59:59.000000,True
 194483982,LÕI LỌC KAROFI SỐ 1 - SMAX DUO 1 - VI LỌC - Hàng Chính Hãng,53819,11119,1882,50000.0,Việt Nam,Unknown,,,194483982_v1,2026-11-16 12:06:59.959054,2026-12-16 08:09:39.992564,False
-194489062,LÕI LỌC KAROFI SỐ 2 - SMAX DUO 2 - ACTIVATED CARBON - Hàng Chính Hãng,53819,11119,1882,40000.0,Việt Nam,Unknown,,,194489062_v2,2026-12-16 07:58:30.575513,2099-12-31 23:59:59.000000,True
+194489062,LÕI LỌC KAROFI SỐ 2 - SMAX DUO 2 - ACTIVATED CARBON - Hàng Chính Hãng,53819,11119,1882,40000.0,Việt Nam,Unknown,,,194489062_v2,2026-12-16 07:58:30.575513,2026-12-26 04:41:04.021923,False
 194489062,LÕI LỌC KAROFI SỐ 2 - SMAX DUO 2 - ACTIVATED CARBON - Hàng Chính Hãng,53819,11119,1882,70000.0,Việt Nam,Unknown,,,194489062_v1,2026-11-16 12:07:00.346554,2026-12-16 07:58:30.575513,False
 194500886,LÕI LỌC KAROFI SỐ 7 - LÕI ORP ALKALINE - Hàng Chính Hãng,53819,11119,1882,200000.0,Việt Nam,Unknown,,,194500886_v1,2026-11-16 12:07:00.869800,2099-12-31 23:59:59.000000,True
 194501038,LÕI LỌC KAROFI SỐ 8 - LÕI HỒNG NGOẠI XA (FAR INFRARED) - Hàng Chính Hãng,53819,11119,1882,137000.0,Việt Nam,Unknown,,,194501038_v2,2026-12-16 07:58:31.604889,2099-12-31 23:59:59.000000,True
@@ -1168,6 +1158,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 198800934,Bếp nướng điện Sunhouse SHD4607 - Hàng chính hãng,41048,247324,1882,589500.0,Unknown,Unknown,1500 W,,198800934_v1,2026-12-15 03:39:20.971130,2099-12-31 23:59:59.000000,True
 198927622,Bộ Lọc Hepa Máy Hút Bụi DAMAS D610W- Hàng chính hãng,4234729,44857,1882,150000.0,Trung Quốc,Unknown,Không có,,198927622_v1,2026-11-16 12:07:20.524203,2099-12-31 23:59:59.000000,True
 198961119,Tông Đơ Cắt Tóc Chuyên Nghiệp Không Dây DAMAS DH6820G - Hàng Chính Hãng,4234729,44857,1520,590000.0,Trung Quốc,Unknown,,,198961119_v1,2026-11-16 12:07:21.081385,2099-12-31 23:59:59.000000,True
+199010513,Máy Xay Sinh Tố Cầm Tay mini BlueStone BLB-5303 - Dung tích 300ml - Công suất 35W - Lưỡi dao thép không gỉ - Xay thực phẩm mềm - Bảo hàng 2 năm - Hàng chính hãng,18977,1,2,643000.0,China,Unknown,Công suất tối ưu 35W,,199010513_v2,2026-12-24 12:48:56.680246,2099-12-31 23:59:59.000000,True
 199010513,Máy Xay Sinh Tố Cầm Tay mini BlueStone BLB-5303 - Dung tích 300ml - Công suất 35W - Lưỡi dao thép không gỉ - Xay thực phẩm mềm - Bảo hàng 2 năm - Hàng chính hãng,18977,1,2,599000.0,China,Unknown,Công suất tối ưu 35W,,199010513_v1,2026-12-23 04:26:02.623540,2026-12-24 12:48:56.680246,False
 199041438,Tông Đơ Cắt Tóc Kemei 5017 Công Suất 5W Tặng Bộ Kéo Hớt Tóc - Máy Cắt Tóc Đa Năng Lưỡi Sát Có Thể Chấn Viền - Hàng Chính Hãng,63894,-1,-1,400000.0,Unknown,Unknown,,,199041438_v2,2026-12-16 08:09:41.044524,2099-12-31 23:59:59.000000,True
 199041438,Tông Đơ Cắt Tóc Kemei 5017 Công Suất 5W Tặng Bộ Kéo Hớt Tóc - Máy Cắt Tóc Đa Năng Lưỡi Sát Có Thể Chấn Viền - Hàng Chính Hãng,63894,117627,1520,400000.0,HK/TQ,Unknown,,,199041438_v1,2026-11-16 12:07:21.520687,2026-12-16 08:09:41.044524,False
@@ -1343,7 +1334,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 225262575,Ấm sắc thuốc Trường An TA37LBĐ Vàng - Hàng chính hãng,280915,-1,-1,585000.0,Unknown,Unknown,,,225262575_v2,2026-12-15 03:40:18.297551,2026-12-18 10:28:12.019098,False
 225262575,Ấm sắc thuốc Trường An TA37LBĐ Vàng - Hàng chính hãng,280915,11176,1882,585000.0,Việt Nam,Unknown,420W,,225262575_v1,2026-11-16 12:08:17.941097,2026-12-15 03:40:18.297551,False
 225909317,Bình đun siêu tốc Sharp 1.7 lít EKJ-17EVSD-WD - Hàng chính hãng,19912,184067,1882,690000.0,Unknown,Unknown,1850-2200 W,,225909317_v1,2026-11-16 12:08:18.323165,2099-12-31 23:59:59.000000,True
-225935859,"Máy làm sữa hạt mini, Máy xay sữa hạt đa năng SEKA SK320 600ml công suất 600W 5 chức năng bảo hành 12 tháng - Hàng chính hãng",632677,11119,1882,550000.0,Trung Quốc,Unknown,600W,,225935859_v1,2026-11-16 12:08:18.869383,2099-12-31 23:59:59.000000,True
+225935859,"Máy làm sữa hạt mini, Máy xay sữa hạt đa năng SEKA SK320 600ml công suất 600W 5 chức năng bảo hành 12 tháng - Hàng chính hãng",632677,11119,1882,550000.0,Trung Quốc,Unknown,600W,,225935859_v1,2026-11-16 12:08:18.869383,2026-12-26 04:32:07.722897,False
 225972125,Bàn ủi hơi nước Panasonic NI-S530ARA - Hàng Chính Hãng,18804,184067,1882,750000.0,Trung Quốc,Unknown,2300W,,225972125_v1,2026-12-15 03:40:19.621997,2099-12-31 23:59:59.000000,True
 229697943,Máy Sấy Tóc Lock&Lock air dryer ENA144BLU (Model 2023) - Hàng Chính Hãng,48077,195742,1882,800000.0,Trung Quốc,Unknown,,,229697943_v1,2026-11-16 12:08:19.287561,2099-12-31 23:59:59.000000,True
 230043152,Nồi cơm điện Sunhouse 1.2L SHD8217W - Hàng chính hãng,41048,261657,1882,685000.0,Unknown,Unknown,500 W,,230043152_v1,2026-11-16 12:08:19.682242,2099-12-31 23:59:59.000000,True
@@ -1436,6 +1427,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 253414577,"Máy sấy tóc Philips BHD308/10 - Sấy khô tóc mạnh mẽ - Chính hãng, bảo hành 2 năm",19018,1,1882,835000.0,China,Unknown,,,253414577_v2,2026-12-15 03:40:53.653526,2099-12-31 23:59:59.000000,True
 253414577,"Máy sấy tóc Philips BHD308/10 - Sấy khô tóc mạnh mẽ - Chính hãng, bảo hành 2 năm",19018,138278,1882,764000.0,China,Unknown,,,253414577_v1,2026-11-16 12:08:48.952866,2026-12-15 03:40:53.653526,False
 253426615,Ấm đun siêu tốc Lock&Lock thân bình thủy tinh dung tích 1.8L công suất 1850W EJK418SLV - Hàng chính hãng,48077,195742,2,800000.0,Trung Quốc,Unknown,1850W,,253426615_v1,2026-11-16 12:08:49.339903,2099-12-31 23:59:59.000000,True
+253501935,Máy lọc nước / Lõi lọc PP+C Hafele HWP-UNT400D,205197,166173,1882,690000.0,Đức,Unknown,60W,,253501935_v1,2026-12-24 12:50:29.280030,2099-12-31 23:59:59.000000,True
 253502301,Quạt mini cầm tay đa năng kiêm sạc dự phòng N10 quạt sạc tích điện sử dụng - Hàng nhập khẩu,578915,50766,1882,169000.0,China,Unknown,,,253502301_v1,2026-11-16 12:08:49.722659,2099-12-31 23:59:59.000000,True
 254077139,ẤM SIÊU TỐC INOX 1.8 L SUNHOUSE SHD1182 - HÀNG CHÍNH HÃNG,41048,261657,1882,177998.0,Việt Nam,Unknown,1500,,254077139_v1,2026-11-16 12:08:50.119584,2099-12-31 23:59:59.000000,True
 254137839,Máy xay sinh tố SUNHOUSE SHD5114 - Hàng chính hãng,41048,173338,1882,659000.0,Trung Quốc,Unknown,450W,,254137839_v1,2026-11-16 12:08:50.622090,2099-12-31 23:59:59.000000,True
@@ -1451,6 +1443,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 262643198,"Nồi hấp 3 tầng Ladomax HA-2318 chưng, hấp, rã đông, tiệt trùng, tầng có thể tháo rời để hấp gà nguyên con - Hàng chính hãng",4514423,69337,1882,719000.0,Trung Quốc,Unknown,,,262643198_v1,2026-11-16 12:08:53.991638,2099-12-31 23:59:59.000000,True
 262708158,"Quạt tích điện mini để bàn phun sương hơi nước phù hợp gia đình, văn phòng, nhỏ gọn cầm tay, có pin, đèn ngủ - Hàng chính hãng VinBuy",4224691,109746,1882,500000.0,Trung Quốc,Unknown,120W,,262708158_v1,2026-11-16 12:08:54.524681,2099-12-31 23:59:59.000000,True
 262708340,"Quạt mini để bàn tích điện cầm tay VinBuy, phun sương hơi nước 3 cấp độ gió, có pin, đèn ngủ, tiện lợi di chuyển mọi nơi - Hàng chính hãng",4224691,109746,1882,500000.0,Trung Quốc,Unknown,120W,,262708340_v1,2026-11-16 12:08:54.989370,2099-12-31 23:59:59.000000,True
+262733056,Máy Sấy Tóc Lock&Lock ENA136 2000-2200W - Hàng chính hãng,48077,1,2334,1456000.0,Trung Quốc,Unknown,,,262733056_v4,2026-12-24 12:50:36.790268,2099-12-31 23:59:59.000000,True
 262733056,Máy Sấy Tóc Lock&Lock ENA136 2000-2200W - Hàng chính hãng,48077,38510,2334,923000.0,Trung Quốc,Unknown,,,262733056_v3,2026-12-23 04:27:44.192002,2026-12-24 12:50:36.790268,False
 262733056,Máy Sấy Tóc Lock&Lock ENA136 2000-2200W - Hàng chính hãng,48077,1,2334,1456000.0,Trung Quốc,Unknown,,,262733056_v2,2026-12-18 10:28:53.856548,2026-12-23 04:27:44.192002,False
 262733056,Máy Sấy Tóc Lock&Lock ENA136 2000-2200W - Hàng chính hãng,48077,38510,2334,923000.0,Trung Quốc,Unknown,,,262733056_v1,2026-11-16 12:08:55.491681,2026-12-18 10:28:53.856548,False
@@ -1496,6 +1489,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 270244623,"Quạt Fan mini đeo cổ / choàng cổ hiệu WiWU Halter Neck Fan FS02 - thổi gió góc 120 độ, không cánh quạt hạn chế tiếng ồn, hoạt động lên lên đến 10h - hàng nhập khẩu",212267,141107,1882,416898.0,Hong Kong,Unknown,,,270244623_v1,2026-12-16 08:00:55.216736,2099-12-31 23:59:59.000000,True
 270452612,"Máy Làm Sữa Hạt Mini Đa Năng 8 in 1 SEKA SK320 PRO 1,2 Lít Lưỡi Dao 10 Cánh - Hàng Chính Hãng",632677,195742,1882,1000000.0,Trung Quốc,Unknown,800W,,270452612_v1,2026-11-16 12:09:06.957274,2099-12-31 23:59:59.000000,True
 270466713,"Đèn Khò Gas NaMilux TS1922RF/NH-T2922RF - Sử Dụng Mọi Tư Thế 360° - Đánh Lửa Tự Động -Công Suất 1,800W - Hàng Chính Hãng",113919,240,1882,239000.0,Unknown,Unknown,,,270466713_v1,2026-11-16 12:09:07.430389,2099-12-31 23:59:59.000000,True
+270466895,Siêu sắc thuốc bắc tự động 3.3L Ladomax HA-8833 thân gốm sứ tráng men -hàng chính hãng,4514423,33792,1882,375000.0,Unknown,Unknown,450W,,270466895_v3,2026-12-24 12:50:50.034522,2099-12-31 23:59:59.000000,True
 270466895,Siêu sắc thuốc bắc tự động 3.3L Ladomax HA-8833 thân gốm sứ tráng men -hàng chính hãng,4514423,-1,-1,375000.0,Unknown,Unknown,,,270466895_v2,2026-12-23 04:36:04.179319,2026-12-24 12:50:50.034522,False
 270466895,Siêu sắc thuốc bắc tự động 3.3L Ladomax HA-8833 thân gốm sứ tráng men -hàng chính hãng,4514423,33792,1882,375000.0,Unknown,Unknown,450W,,270466895_v1,2026-11-16 12:09:07.839908,2026-12-23 04:36:04.179319,False
 270512045,"Quạt điều hoà hơi nước mini cool fan, quạt hơi nước làm mát phun sương để bàn 3 chế độ gió, dung tích bình lớn tích hợp đèn led, quạt phun sương mini để bàn - Hàng chính hãng",929563,141077,1882,297000.0,Trung Quốc,Unknown,10w,,270512045_v1,2026-11-16 12:09:08.268347,2099-12-31 23:59:59.000000,True
@@ -1504,7 +1498,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 270712336,"Quạt điều hòa mini hơi nước làm mát không khí nhỏ gọn để bàn, nhiều chế độ làm mát, có khay chứa đá, công suất lớn, có 05 đầu phun sương - Hàng chính hãng - VinBuy",4224691,109746,1882,500000.0,Trung Quốc,Unknown,120w,,270712336_v1,2026-11-16 12:09:09.229691,2099-12-31 23:59:59.000000,True
 270886085,Bếp Gas Mini Du Lịch Windo 166S Bếp ga dã ngoại Mini- Bếp Gas Du lịch - Hàng Chính Hãng,531635,69337,1882,259000.0,Unknown,Unknown,,,270886085_v1,2026-11-16 12:09:09.749792,2099-12-31 23:59:59.000000,True
 270886134,Bếp Gas Mini Du Lịch Windo 166F - Bếp ga dã ngoại Mini- Bếp Gas Du lịch - Hàng Chính Hãng,531635,69337,1882,249000.0,Unknown,Unknown,,,270886134_v1,2026-11-16 12:09:10.144210,2099-12-31 23:59:59.000000,True
-270921321,Máy làm sữa hạt mini SEKA SK320 [Tím Nhạt] - 600ml - 600W - 5 chức năng - Hàng chính hãng,632677,11119,1882,550000.0,Trung Quốc,Unknown,600W,,270921321_v1,2026-11-16 12:09:10.538333,2099-12-31 23:59:59.000000,True
+270921321,Máy làm sữa hạt mini SEKA SK320 [Tím Nhạt] - 600ml - 600W - 5 chức năng - Hàng chính hãng,632677,11119,1882,550000.0,Trung Quốc,Unknown,600W,,270921321_v1,2026-11-16 12:09:10.538333,2026-12-26 04:33:07.351797,False
 271078037,"Quạt Mini Để Bàn, Quạt Tích Điện Sạc USB Besti - Quạt Cầm Tay 3 Tốc Độ, Điều Chỉnh Hướng Gió Xoay 360 Độ, Kiểu Dáng Sang Trọng , Không Gây Ồn, Pin Sạc Dung Lượng Lớn - Hàng Chính Hãng",4307205,277179,1882,320000.0,Trung Quốc,Unknown,,,271078037_v1,2026-12-18 10:29:11.263998,2099-12-31 23:59:59.000000,True
 271199618,Máy xay sinh tố cầm tay Elmich BLE 3889 (55W) - Hàng chính hãng,31627,1,24062,959000.0,Trung Quốc,Unknown,55W,,271199618_v1,2026-11-16 12:09:10.937364,2099-12-31 23:59:59.000000,True
 271212266,Bếp gas du lịch mini siêu nhỏ Namilux PS2221PS - Giao màu ngẫu nhiên - Hàng chính hãng,113919,69337,1882,359000.0,Unknown,Unknown,,,271212266_v1,2026-11-16 12:09:11.346024,2099-12-31 23:59:59.000000,True
@@ -1586,7 +1580,8 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 273279470,Máy sấy tóc Bluestone HDB-1827 - Hàng chính hãng,18977,162514,1882,399000.0,Trung Quốc,Unknown,,,273279470_v1,2026-11-16 12:09:39.685725,2099-12-31 23:59:59.000000,True
 273280823,"Bàn Ủi Hơi Nước Panasonic NI-M250TPRA - Phun hơi cực mạnh, mặt đế phủ Titan - Hàng chính hãng - Bảo hành chính hãng 12 tháng",18804,345161,1882,710000.0,Trung Quốc,Unknown,1550W,,273280823_v1,2026-11-16 12:09:40.139326,2099-12-31 23:59:59.000000,True
 273280929,Bàn Ủi Khô Panasonic NI-317TVRA – 1000W – Hàng chính hãng - Bảo hành 12 tháng chính hãng,18804,184067,1882,430000.0,Malaysia/ Mexico,Unknown,1000W,,273280929_v1,2026-11-16 12:09:40.549083,2099-12-31 23:59:59.000000,True
-273292550,"Máy Làm Sữa Hạt SEKA SK320, 5 Chức Năng, Dung Tích 600ml chống trào, xay siêu nhuyễn mịn các loại hạt - hàng chính hãng",632677,11119,1882,550000.0,Trung Quốc,Unknown,600 W,,273292550_v1,2026-12-16 08:01:35.235595,2099-12-31 23:59:59.000000,True
+273292550,"Máy Làm Sữa Hạt SEKA SK320, 5 Chức Năng, Dung Tích 600ml chống trào, xay siêu nhuyễn mịn các loại hạt - hàng chính hãng",632677,11119,1882,550000.0,Trung Quốc,Unknown,600 W,,273292550_v1,2026-12-16 08:01:35.235595,2026-12-26 04:33:43.623704,False
+273310816,Máy Vắt Cam Lock&Lock EJJ231 (40W) - Hàng chính hãng,48077,88331,1882,739990.0,Trung Quốc,Unknown,40W,,273310816_v2,2026-12-24 12:51:30.528915,2099-12-31 23:59:59.000000,True
 273310816,Máy Vắt Cam Lock&Lock EJJ231 (40W) - Hàng chính hãng,48077,88331,1882,719000.0,Trung Quốc,Unknown,40W,,273310816_v1,2026-11-16 12:09:41.118419,2026-12-24 12:51:30.528915,False
 273313533,"Nồi áp suất đáy từ Fujika 4L-5L-7L dùng cho bếp từ, bếp ga hàng chính hãng",198789,297289,1882,480000.0,Nhật Bản / Trung Quốc,Unknown,0,,273313533_v1,2026-11-16 12:09:41.595630,2099-12-31 23:59:59.000000,True
 273324615,Máy xay ăn dặm 0.6L Bear QSJ-D02Q1. HÀNG CHÍNH HÃNG,198523,20256,1882,750000.0,Unknown,Unknown,200W,,273324615_v1,2026-12-16 08:01:36.299289,2099-12-31 23:59:59.000000,True
@@ -1698,11 +1693,12 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 274401472,Máy uốn tóc làm xoăn tự động Xiaomi Ovie Coco phủ gốm bổ sung Ion khi tạo kiểu trục uốn to 20mm Pin sạc dung lượng lớn tiện lợi - Hàng chính hãng,25422,81570,1882,559000.0,Trung Quốc,Unknown,,,274401472_v1,2026-11-16 12:10:12.752360,2099-12-31 23:59:59.000000,True
 274414350,BÀN LÀ HƠI NƯỚC CẦM TAY 1500W ỦI PHẲNG MỌI LOẠI VẢI  - HÀNG CHÍNH HÃNG,8205594,106295,1882,380000.0,Trung Quốc,Unknown,,,274414350_v1,2026-11-16 12:10:13.173624,2099-12-31 23:59:59.000000,True
 274429670,"Máy rã đông thực phẩm lạnh 4 trong 1 dung tích lớn, Máy tiệt trùng, khử trùng rau củ quả - Hàng Chính Hãng",5351035,57800,1882,499000.0,"Anh, Việt Nam",Unknown,,,274429670_v1,2026-11-16 12:10:13.587236,2099-12-31 23:59:59.000000,True
+274455548,Máy cạo râu du lịch Magic B-60 - Hàng chính hãng,165237,1,2,450000.0,Trung Quốc,Unknown,,,274455548_v1,2026-12-24 12:52:06.088563,2099-12-31 23:59:59.000000,True
 274455555,Máy cạo râu khô và ướt Magic B-63- Hàng chính hãng,165237,1,2,550000.0,Trung Quốc,Unknown,,,274455555_v1,2026-11-16 12:10:14.011499,2099-12-31 23:59:59.000000,True
 274469226,Máy Đánh Trứng Cầm Tay Bear DDQ-B01F7 - Hàng Chính Hãng,198523,236185,1882,595000.0,Trung Quốc,Unknown,125W,,274469226_v1,2026-11-16 12:10:14.496871,2099-12-31 23:59:59.000000,True
 274498393,Chảo Điện Đa Năng Nấu Lẩu 2 Tầng Hấp- Hàng Nhập Khẩu,153168,69337,1882,579000.0,Trung Quốc,Unknown,1300W,,274498393_v1,2026-12-15 03:42:23.266619,2099-12-31 23:59:59.000000,True
 274507040,"KOREMI Máy uốn duỗi 3in1 Duỗi Thẳng, Uốn Xoăn, Làm Phồng Tóc X3 ion âm, Giúp tóc suôn mượt Hàng Chính Hãng",4640985,331681,1882,350000.0,Hàn Quốc / Trung Quốc,Unknown,,,274507040_v1,2026-11-16 12:10:15.089041,2099-12-31 23:59:59.000000,True
-274541135,"Máy Đánh Trứng, Đánh Sữa Và Tạo Bọt Cafe Cầm Tay Di Động 3 Tốc Độ Sử Dụng Pin Sạc Cao Cấp - Giao màu ngẫu nhiên",4820811,108828,1882,139000.0,Trung Quốc/ Hàn Quốc/ Việt Nam/ Philipin,Unknown,4w,,274541135_v1,2026-11-16 12:10:15.534986,2099-12-31 23:59:59.000000,True
+274541135,"Máy Đánh Trứng, Đánh Sữa Và Tạo Bọt Cafe Cầm Tay Di Động 3 Tốc Độ Sử Dụng Pin Sạc Cao Cấp - Giao màu ngẫu nhiên",4820811,108828,1882,139000.0,Trung Quốc/ Hàn Quốc/ Việt Nam/ Philipin,Unknown,4w,,274541135_v1,2026-11-16 12:10:15.534986,2026-12-26 04:41:04.871570,False
 274545314,"Máy Xay Sinh Tố Mini Blender Locknlock EJM433WHT (Model 2024), 220-240 V, 50/60 Hz, 150 W, 280 ml - Hàng Chính Hãng",48077,195742,1882,750000.0,Trung Quốc,Unknown,150W,,274545314_v1,2026-12-16 08:02:15.759496,2099-12-31 23:59:59.000000,True
 274554505,"Máy sấy tóc công nghệ ion Elmich HDE-8591, công suất 1900W, tay cầm gấp gọn tiện dụng, sấy ion với mật độ lên tới 1,2 triệu ion/m3 kèm lực gió khỏe - Hàng Chính Hãng",31627,1,2334,1155000.0,Trung Quốc,Unknown,,,274554505_v2,2026-12-23 04:29:17.902782,2099-12-31 23:59:59.000000,True
 274554505,"Máy sấy tóc công nghệ ion Elmich HDE-8591, công suất 1900W, tay cầm gấp gọn tiện dụng, sấy ion với mật độ lên tới 1,2 triệu ion/m3 kèm lực gió khỏe - Hàng Chính Hãng",31627,1,2334,1430000.0,Trung Quốc,Unknown,,,274554505_v1,2026-11-16 12:10:15.941100,2026-12-23 04:29:17.902782,False
@@ -1740,7 +1736,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 274760298,BẾP GAS ĐÔI MẶT KÍNH CAO CẤP WINDO - 678GL- Hàng Chính Hãng,531635,69337,1882,659000.0,Việt Nam,Unknown,,,274760298_v1,2026-11-16 12:10:27.403518,2099-12-31 23:59:59.000000,True
 274761746,Máy Xay Thịt SEKA SK2288 Tay Cầm Inox - Hàng Chính Hãng,632677,-1,-1,300000.0,Unknown,Unknown,,,274761746_v2,2026-12-15 03:49:16.814193,2099-12-31 23:59:59.000000,True
 274761746,Máy Xay Thịt SEKA SK2288 Tay Cầm Inox - Hàng Chính Hãng,632677,11119,1882,300000.0,Trung Quốc,Unknown,500W,,274761746_v1,2026-11-16 12:10:27.803675,2026-12-15 03:49:16.814193,False
-274769815,Máy Làm Sữa Hạt SEKA SK320 - Hàng Chính Hãng,632677,11119,1882,550000.0,Trung Quốc,Unknown,600W,,274769815_v1,2026-12-16 08:02:30.698186,2099-12-31 23:59:59.000000,True
+274769815,Máy Làm Sữa Hạt SEKA SK320 - Hàng Chính Hãng,632677,11119,1882,550000.0,Trung Quốc,Unknown,600W,,274769815_v1,2026-12-16 08:02:30.698186,2026-12-26 04:34:37.605787,False
 274770218,Máy Làm Sữa Hạt SEKA SK320 PRO - Hàng Chính Hãng,632677,195742,1882,1000000.0,Trung Quốc,Unknown,800W,,274770218_v1,2026-11-16 12:10:28.219077,2099-12-31 23:59:59.000000,True
 274774622,"Quạt tích điện mini cầm tay YOOBAO F3 3000mAh, pin bền 15h liên tục, nhỏ gọn cất vào balo sạc USB tiện dụng mang đi chơi - Hàng chính hãng",24876,81570,1882,250000.0,Trung Quốc,Unknown,3W,,274774622_v1,2026-11-16 12:10:28.608195,2099-12-31 23:59:59.000000,True
 274775087,Quạt tích điện đế kẹp mini để bàn YOOBAO F04 6400 mAh Xoay 720 độ đế kẹp đa năng Desktop Clip Fan - Hàng chính hãng,24876,81570,1882,320000.0,Trung Quốc,Unknown,3W,,274775087_v1,2026-11-16 12:10:29.115213,2099-12-31 23:59:59.000000,True
@@ -1781,6 +1777,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 275008215,Bình đun siêu tốc GL-0018C 1.8 lít-  Hàng chính hãng,142529,184067,1882,500000.0,Trung Quốc,Unknown,1800W,,275008215_v1,2026-11-16 12:10:39.482581,2099-12-31 23:59:59.000000,True
 275010946,Bếp Gas Du Lịch (Bếp Gas Mini) WINDO - 166F | Bếp gas mini tiết kiệm gas có hộp nhựa bảo vệ - màu ngẩu nhiên- hàng chính hãng,531635,69337,1882,249000.0,Việt Nam,Unknown,,,275010946_v1,2026-11-16 12:10:39.889725,2099-12-31 23:59:59.000000,True
 275031743,Bếp Gas Công Nghiệp Khè WINDO - 5A2 | Bếp gas công nghiệp lửa lớn nấu nhà hàng- Hàng chính Hãng,531635,69337,1882,639000.0,Việt Nam,Unknown,,,275031743_v1,2026-11-16 12:10:40.387270,2099-12-31 23:59:59.000000,True
+275045825,Ấm Đun Siêu Tốc BlueStone KTB-3456 1.5 Lít 1800W - Hàng Chính Hãng,18977,-1,-1,899000.0,Unknown,Unknown,,,275045825_v3,2026-12-24 12:58:44.748341,2026-12-26 04:34:51.860403,False
 275045825,Ấm Đun Siêu Tốc BlueStone KTB-3456 1.5 Lít 1800W - Hàng Chính Hãng,18977,1,1931,646000.0,Trung Quốc,Unknown,1800W,,275045825_v2,2026-12-23 04:29:46.148013,2026-12-24 12:58:44.748341,False
 275045825,Ấm Đun Siêu Tốc BlueStone KTB-3456 1.5 Lít 1800W - Hàng Chính Hãng,18977,1,1931,899000.0,Trung Quốc,Unknown,1800W,,275045825_v1,2026-11-16 12:10:40.786229,2026-12-23 04:29:46.148013,False
 275069326,"Máy phun sương tinh dầu tạo ẩm Rhino H302 hình mặt trăng, dung tích 880ml, nhỏ gọn - Hàng chính hãng",4664633,125741,1882,135000.0,Khác,Unknown,3W,,275069326_v1,2026-11-16 12:10:41.339615,2099-12-31 23:59:59.000000,True
@@ -1851,6 +1848,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 275515112,Nồi áp suất Elmich PCE-1805 dung tích 2.5L - Hàng Chính Hãng,31627,1,1882,2090000.0,Trung Quốc,Unknown,650W,,275515112_v1,2026-12-16 08:03:11.820951,2026-12-23 04:30:14.108412,False
 275517187,COMBO 3 DỤNG CỤ TÁCH LÒNG ĐỎ TRỨNG GROFA - Hàng chính hãng (Giao màu ngẫu nhiên),5624299,158877,1882,19000.0,Trung Quốc,Unknown,,,275517187_v2,2026-12-15 03:43:14.420566,2099-12-31 23:59:59.000000,True
 275517187,COMBO 3 DỤNG CỤ TÁCH LÒNG ĐỎ TRỨNG GROFA - Hàng chính hãng (Giao màu ngẫu nhiên),5624299,158877,1882,25000.0,Trung Quốc,Unknown,,,275517187_v1,2026-11-16 12:11:07.619448,2026-12-15 03:43:14.420566,False
+275529046,Máy xay cafe mini đa năng siêu tiện dụng cầm tay (COFFEE GRINDER) - Hàng chính hãng,5033337,-1,-1,274000.0,Unknown,Unknown,,,275529046_v2,2026-12-24 12:58:46.108810,2099-12-31 23:59:59.000000,True
 275529046,Máy xay cafe mini đa năng siêu tiện dụng cầm tay (COFFEE GRINDER) - Hàng chính hãng,5033337,137411,1882,274000.0,Trung Quốc,Unknown,150w,,275529046_v1,2026-12-18 10:31:19.634780,2026-12-24 12:58:46.108810,False
 275541785,"Nồi Cơm Điện Hàn Quốc SHARP 1L-1.2L-1.8L, Nồi Nhỏ Cao Cấp Dành Cho Sinh Viên - Hàng nhập khẩu, giao mầu ngẫu nhiên",19912,247324,1882,368500.0,Trung Quốc,Unknown,500,,275541785_v1,2026-11-16 12:11:08.167465,2099-12-31 23:59:59.000000,True
 275552221,"Quạt kẹp thắt lưng OVIE WF2 Yoobao tích điện 10000mAh kiêm Sạc Dự Phòng Đeo Thắt Lưng, Đeo Cổ có đèn hiển thị pin - Hàng chính hãng",24876,81570,1882,479000.0,Trung Quốc,Unknown,9W,,275552221_v1,2026-11-16 12:11:08.564808,2099-12-31 23:59:59.000000,True
@@ -1967,6 +1965,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 276110078,Máy xay thịt Bear lưỡi dao kép 1.8L SB-MX20A (Bản Quốc Tế) - Hàng chính hãng,198523,1,1882,850000.0,Việt Nam,Unknown,300W,,276110078_v1,2026-11-16 12:11:48.472332,2026-12-23 04:30:57.755856,False
 276115685,"Máy Vắt Cam Lock&Lock 700ml màu trắng xanh EJJ231 - Hàng Chính Hãng, Xoay Ép 2 Chiều Cho Nhiều Nước Cam, Bảo Hành 24 Tháng - JoyMall",48077,38510,2109,532000.0,Trung Quốc,Unknown,40W,,276115685_v1,2026-11-16 12:11:49.040668,2099-12-31 23:59:59.000000,True
 276115716,"Máy Vắt Cam Lock&Lock 700ml màu trắng ngà EJJ231IVY - Hàng Chính Hãng, Xoay Ép 2 Chiều Cho Nhiều Nước Cam, Bảo Hành 24 Tháng - JoyMall",48077,38510,2109,532000.0,Trung Quốc,Unknown,40W,,276115716_v1,2026-11-16 12:11:49.525649,2099-12-31 23:59:59.000000,True
+276116076,"Máy xay sinh tố Lock&Lock 600ml Personal Blender màu trắng EJM436WHT - Hàng chính hãng, thao tác 1 chạm, lưỡi xay bén - JoyMall",8126075,38510,1882,1014000.0,Trung Quốc,Unknown,250W,,276116076_v2,2026-12-24 12:53:47.887346,2099-12-31 23:59:59.000000,True
 276116076,"Máy xay sinh tố Lock&Lock 600ml Personal Blender màu trắng EJM436WHT - Hàng chính hãng, thao tác 1 chạm, lưỡi xay bén - JoyMall",8126075,195742,1882,1000000.0,Trung Quốc,Unknown,250W,,276116076_v1,2026-12-16 08:03:59.603500,2026-12-24 12:53:47.887346,False
 276116151,"Máy xay sinh tố Lock&Lock 600ml Personal Blender màu xanh mint EJM436MIT - Hàng chính hãng, thao tác 1 chạm, lưỡi xay bén - JoyMall",8126075,38510,1882,1014000.0,Trung Quốc,Unknown,250W,,276116151_v3,2026-12-16 08:04:00.148865,2099-12-31 23:59:59.000000,True
 276116151,"Máy xay sinh tố Lock&Lock 600ml Personal Blender màu xanh mint EJM436MIT - Hàng chính hãng, thao tác 1 chạm, lưỡi xay bén - JoyMall",8126075,195742,1882,1000000.0,Trung Quốc,Unknown,250W,,276116151_v2,2026-12-15 03:43:57.474021,2026-12-16 08:04:00.148865,False
@@ -1984,6 +1983,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 276174320,LÕI LỌC NANOSIVER,510987,67505,1882,249000.0,Taiwan,Unknown,,,276174320_v1,2026-11-16 12:11:54.666107,2099-12-31 23:59:59.000000,True
 276174486,BÌNH NÓNG BÌNH LẠNH. Hàng chính hãng,510987,67505,1882,580000.0,Việt Nam,Unknown,,,276174486_v1,2026-11-16 12:11:55.149435,2099-12-31 23:59:59.000000,True
 276175421,BÌNH NÓNG VÀ  LẠNH - HÀNG CHÍNH HÃNG,510987,67505,1882,580000.0,Việt Nam,Unknown,,,276175421_v1,2026-11-16 12:11:55.660173,2099-12-31 23:59:59.000000,True
+276180028,Máy Vắt Cam BlueStone CJB-1129 1 Lít 40W - Hàng Chính Hãng,18977,253296,1882,499000.0,China,Unknown,40W,,276180028_v1,2026-12-24 12:53:54.595646,2099-12-31 23:59:59.000000,True
 276227610,"Máy Hút Chân Không Thực Phẩm, Máy Hàn Miện Túi - Hàng chính hãng",8218350,54082,1882,149000.0,"Anh, Việt Nam",Unknown,100W,,276227610_v1,2026-11-16 12:11:56.096086,2099-12-31 23:59:59.000000,True
 276229549,Siêu điện 5 lít NK media Tự Ngắt Khi Sôi BH 12 Tháng hàng chính hãng,198789,297289,1882,280000.0,Trung Quốc,Unknown,1500W,,276229549_v1,2026-11-16 12:11:56.597549,2099-12-31 23:59:59.000000,True
 276229551,Siêu điện 5 lít NK media Tự Ngắt Khi Sôi BH 12 Tháng hàng chính hãng,198789,297289,1882,280000.0,Trung Quốc,Unknown,1500W,,276229551_v1,2026-11-16 12:11:57.017181,2099-12-31 23:59:59.000000,True
@@ -2011,6 +2011,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 276319339,"Máy tạo bọt cafe, sữa, đánh trứng mini cầm tay MFB1501D kích thước nhỏ gọn, tiện dụng - Hàng Nhập Khẩu",686325,97441,1882,190000.0,Trung Quốc,Unknown,100w,,276319339_v1,2026-12-15 03:44:13.319961,2099-12-31 23:59:59.000000,True
 276363333,Bộ cối chày nhà bếp Inox 304 PaKaSa chống nấm mốc trọn đời không gỉ sét - Hàng chính hãng,5033337,137411,1882,240000.0,Trung Quốc,Unknown,,,276363333_v1,2026-12-18 10:32:22.045129,2099-12-31 23:59:59.000000,True
 276364049,"Nồi cơm điện Lock & Lock 0.8L màu trắng EJR426WHT, Hàng chính hãng, công suất 250W, lòng nồi phủ lớp chống dính-JoyMall",8126075,38510,1882,1157000.0,Trung Quốc,Unknown,250W,,276364049_v1,2026-12-15 03:44:13.835399,2099-12-31 23:59:59.000000,True
+276374966,"Máy Vắt Cam Thế Hệ Mới Locknlock Citrus Juicer 0,9L EJJ246BLK, Hàng Chính Hãng, 40W, dễ dàng sử dụng - JoyMall",8126075,-1,-1,544000.0,Unknown,Unknown,,,276374966_v4,2026-12-24 12:58:46.607157,2099-12-31 23:59:59.000000,True
 276374966,"Máy Vắt Cam Thế Hệ Mới Locknlock Citrus Juicer 0,9L EJJ246BLK, Hàng Chính Hãng, 40W, dễ dàng sử dụng - JoyMall",8126075,38510,1882,455000.0,Trung Quốc,Unknown,40W,,276374966_v3,2026-12-23 04:31:18.013820,2026-12-24 12:58:46.607157,False
 276374966,"Máy Vắt Cam Thế Hệ Mới Locknlock Citrus Juicer 0,9L EJJ246BLK, Hàng Chính Hãng, 40W, dễ dàng sử dụng - JoyMall",8126075,-1,-1,544000.0,Unknown,Unknown,,,276374966_v2,2026-12-15 03:49:25.179409,2026-12-23 04:31:18.013820,False
 276374966,"Máy Vắt Cam Thế Hệ Mới Locknlock Citrus Juicer 0,9L EJJ246BLK, Hàng Chính Hãng, 40W, dễ dàng sử dụng - JoyMall",8126075,38510,1882,455000.0,Trung Quốc,Unknown,40W,,276374966_v1,2026-11-16 12:12:06.360793,2026-12-15 03:49:25.179409,False
@@ -2036,6 +2037,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 276456419,"Ấm đun siêu tốc thủy tinh Locknlock Glass Electric Kettle 1.8L EJK256BLK, Hàng chính hãng, có đèn led, lưới lọc -JoyMall",8126075,38510,1931,986000.0,Trung Quốc,Unknown,,,276456419_v1,2026-12-15 03:44:19.241821,2026-12-21 04:59:09.178896,False
 276471134,"Quạt Cầm Tay Mini Tích Điện Teement , Có Giá Đở Điện Thoại, Sạc USB Di Động Tiện Lợi, Phiên Bản Nâng Cấp - Hàng Chính Hãng",7304183,277179,1882,120000.0,Trung Quốc,Unknown,1.5,,276471134_v1,2026-11-16 12:12:11.612886,2099-12-31 23:59:59.000000,True
 276477011,Máy xay thịt Bluestone 2 lít CHB-5148 - Hàng chính hãng,18977,162514,1882,899000.0,Trung Quốc,Unknown,350W,,276477011_v1,2026-12-15 03:44:20.174292,2099-12-31 23:59:59.000000,True
+276480851,"Ấm đun siêu tốc Locknlock Glass electric kettle EJK256BLK - 220-240V, 50-60Hz, 1850-2200W, Dung tích 1.8L- Màu đen - Hàng chính hãng",48077,-1,-1,660000.0,Unknown,Unknown,,,276480851_v2,2026-12-24 12:58:47.002692,2099-12-31 23:59:59.000000,True
 276480851,"Ấm đun siêu tốc Locknlock Glass electric kettle EJK256BLK - 220-240V, 50-60Hz, 1850-2200W, Dung tích 1.8L- Màu đen - Hàng chính hãng",48077,1,1931,986000.0,Trung Quốc,Unknown,1850-2200W,,276480851_v1,2026-12-15 03:44:20.596465,2026-12-24 12:58:47.002692,False
 276500350,Thẻ lọc không khí - khử mùi ion e air Card Plus - Hàng chính hãng - Tiêu chuẩn Nhật Bản,8252226,357810,1882,750000.0,Nhật Bản,Unknown,,,276500350_v1,2026-11-16 12:12:12.023536,2099-12-31 23:59:59.000000,True
 276504623,Máy vắt cam Braun CJ3050 - Hàng chính hãng,48649,1,1882,999000.0,Hungary,Unknown,60W,,276504623_v3,2026-12-23 04:36:23.537794,2099-12-31 23:59:59.000000,True
@@ -2093,6 +2095,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 276824439,"Máy vắt cam Elmich CJE-3921OL 700ml , Hàng chính hãng, bảo hành 24 tháng - JoyMall",31627,292665,1882,589000.0,Trung Quốc,Unknown,40W,,276824439_v1,2026-11-16 12:12:29.090632,2026-12-15 03:49:27.468257,False
 276824582,[GIÁ TẠI KHO] - Màng Lọc Thô Của Máy Lọc Không Khí LG PuriCare Safe Plus AS60 AS65 AS10 AS20 - Hàng chính hãng LG,18851,141931,1882,199000.0,Hàn Quốc,Unknown,,,276824582_v1,2026-11-16 12:12:29.505244,2099-12-31 23:59:59.000000,True
 276825154,Sưởi Điện Hồng Ngoại TAKIN TK-204 - Màu Ngẫu Nhiên - Hàng Chính Hãng,4649199,11119,1882,450000.0,Việt Nam,Unknown,1200 W,,276825154_v1,2026-11-16 12:12:29.906977,2099-12-31 23:59:59.000000,True
+276825929,Lòng Nồi Thay Thế Cho Nồi cơm Mini Lock&Lock  EJR326WHT – EJR426WHT - Hàng Chính Hãng,48077,88331,1882,1599000.0,Trung Quốc,Unknown,250,,276825929_v2,2026-12-24 12:58:47.470426,2099-12-31 23:59:59.000000,True
 276825929,Lòng Nồi Thay Thế Cho Nồi cơm Mini Lock&Lock  EJR326WHT – EJR426WHT - Hàng Chính Hãng,48077,88331,1882,1400000.0,Trung Quốc,Unknown,250,,276825929_v1,2026-11-16 12:12:30.393851,2026-12-24 12:58:47.470426,False
 276834043,Bộ lọc nước để gầm bếp 2 cấp lọc hàng chính hãng Nanometer nhập khẩu Đài Loan,145260,402,1882,690000.0,Đài Loan,Unknown,400,,276834043_v1,2026-11-16 12:12:30.907802,2099-12-31 23:59:59.000000,True
 276835593,"Máy hút ẩm mini H2102 để bàn, hạn chế ẩm mốc khử khuẩn bảo vệ sức khỏe gia đình, dung tích 1000ml - Hàng nhập khẩu",8181541,173338,1882,808000.0,Trung Quốc,Unknown,36W,,276835593_v1,2026-12-15 03:44:39.722064,2099-12-31 23:59:59.000000,True
@@ -2114,6 +2117,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 276903969,"Bình Đun, Ấm đun siêu tốc cao cấp Thiên Quang 1.8L inox phay xước công suất cao 1500W - Hàng Chính Hãng",261559,341026,1882,224000.0,Trung Quốc,Unknown,1500W,,276903969_v1,2026-11-16 12:12:37.403797,2099-12-31 23:59:59.000000,True
 276908367,Đèn Sưởi Ấm 2 Bóng 800W NK Media MD-SC86 - Màu Ngẫu Nhiên - Hàng Chính Hãng,198789,11119,1882,199000.0,Trung Quốc,Unknown,800W,,276908367_v1,2026-11-16 12:12:37.840061,2099-12-31 23:59:59.000000,True
 276927269,"Nồi Cơm Điện SRAPP SH-NC198 1,8Lít - Màu Ngẫu Nhiên - Hàng Chính Hãng",5200171,11119,1882,450000.0,Trung Quốc,Unknown,900W,,276927269_v1,2026-11-16 12:12:38.240744,2099-12-31 23:59:59.000000,True
+276930171,Máy Sưởi Ấm Tay Mini Hình Bàn Chân Mèo – Đồ Dùng Mùa Đông Sạc USB - HÀNG CHÍNH HÃNG MINIIN,5132069,134678,24088,48000.0,Trung Quốc,Unknown,5W,,276930171_v2,2026-12-24 12:54:41.122927,2099-12-31 23:59:59.000000,True
 276930171,Máy Sưởi Ấm Tay Mini Hình Bàn Chân Mèo – Đồ Dùng Mùa Đông Sạc USB - HÀNG CHÍNH HÃNG MINIIN,5132069,134678,24088,25000.0,Trung Quốc,Unknown,5W,,276930171_v1,2026-11-16 12:12:38.693481,2026-12-24 12:54:41.122927,False
 276930198,"Máy Nhổ Lông Gà Vịt Cầm Tay – Chạy Pin, Đa Năng, Làm Sạch Nhanh Chóng - HÀNG CHÍNH HÃNG MINIIN",5132069,134678,1882,139000.0,Trung Quốc / Singapore / Việt Nam,Unknown,50 W,,276930198_v1,2026-11-16 12:12:39.100659,2099-12-31 23:59:59.000000,True
 276946145,Lõi lọc nước số 1 Kangaroo Extra - Hàng chính hãng,19589,1,1882,70000.0,Việt Nam,Unknown,,,276946145_v3,2026-12-18 10:32:59.359057,2099-12-31 23:59:59.000000,True
@@ -2124,6 +2128,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 276951277,Máy uốn tóc làm xoăn tự động lớp phủ gốm sứ bảo vệ tóc khi tạo kiểu đường kính 32mm - Hàng nhập khẩu,514195,37079,1882,179000.0,Đài Loan,Unknown,,,276951277_v1,2026-11-16 12:12:41.097928,2099-12-31 23:59:59.000000,True
 276962350,Máy Ép Tóc Uốn Tóc Duỗi Tóc  Mini Tiện Lợi - Hàng chính hãng (Giao Màu Ngẫu Nhiên),5033337,-1,-1,118000.0,Unknown,Unknown,,,276962350_v2,2026-12-15 03:49:28.325898,2099-12-31 23:59:59.000000,True
 276962350,Máy Ép Tóc Uốn Tóc Duỗi Tóc  Mini Tiện Lợi - Hàng chính hãng (Giao Màu Ngẫu Nhiên),5033337,137411,1882,98000.0,Trung Quốc,Unknown,,,276962350_v1,2026-11-16 12:12:41.581370,2026-12-15 03:49:28.325898,False
+276962527,"Lược Điện Chải Tóc, Công Suất 45W, Giúp Tóc Bồng Bềnh, Óng Mượt; Làm Xoăn, Duỗi Thẳng Dễ Dàng, Có Đèn Cảnh Báo Nhiệt Độ, Tăng Giảm Nhiệt Độ Dễ Dàng- Hàng Chính Hãng",5033337,-1,-1,158000.0,Unknown,Unknown,,,276962527_v2,2026-12-24 12:58:47.874405,2099-12-31 23:59:59.000000,True
 276962527,"Lược Điện Chải Tóc, Công Suất 45W, Giúp Tóc Bồng Bềnh, Óng Mượt; Làm Xoăn, Duỗi Thẳng Dễ Dàng, Có Đèn Cảnh Báo Nhiệt Độ, Tăng Giảm Nhiệt Độ Dễ Dàng- Hàng Chính Hãng",5033337,137411,1882,178000.0,Trung Quốc,Unknown,,,276962527_v1,2026-11-16 12:12:42.120118,2026-12-24 12:58:47.874405,False
 277029974,"Máy sấy tóc ion gấp gọn Kalpen HD3 công suất 1800W công nghệ Đức, bảo hành 2 năm - Hàng chính hãng",5043913,125683,1882,650000.0,Trung Quốc,Unknown,,,277029974_v1,2026-11-16 12:12:42.605447,2099-12-31 23:59:59.000000,True
 277030065,Nồi cơm điện Kangaroo 1 lít KGRC10M1BE - Hàng chính hãng,19589,1,1882,790000.0,Trung Quốc,Unknown,400W,,277030065_v1,2026-12-17 04:36:05.166337,2099-12-31 23:59:59.000000,True
@@ -2134,7 +2139,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 277304507,"Máy Đánh Trứng, Đánh Sữa Và Tạo Bọt Cafe Cầm Tay Di Động 3 Tốc Độ Sử Dụng Pin Sạc Cao Cấp - Hàng Nhập Khẩu",8248965,353491,1882,190000.0,China,Unknown,Dùng 2 Pin,,277304507_v1,2026-12-15 03:44:51.268853,2099-12-31 23:59:59.000000,True
 277317140,Ấm đun nước Inox 304 cao cấp Kalpen KK03 dung tích 3L dùng bếp từ chuẩn Đức - Hàng chính hãng,5043913,125683,1882,750000.0,Trung Quốc,Unknown,,,277317140_v1,2026-11-16 12:12:43.885900,2099-12-31 23:59:59.000000,True
 277343008,Máy hút chân không bảo quản thực phẩm AL-13834 dùng cho gia đình - Hàng chính hãng,8256530,108828,1882,445000.0,Thái Lan / Philippines / Trung Quốc,Unknown,120w,,277343008_v1,2026-11-16 12:12:44.296285,2099-12-31 23:59:59.000000,True
-277345426,Máy sưởi gốm Elmich CHE-8643 - Hàng chính hãng,31627,-1,-1,1251000.0,Unknown,Unknown,,,277345426_v2,2026-12-23 04:36:07.893891,2099-12-31 23:59:59.000000,True
+277345426,Máy sưởi gốm Elmich CHE-8643 - Hàng chính hãng,31627,-1,-1,1251000.0,Unknown,Unknown,,,277345426_v2,2026-12-23 04:36:07.893891,2026-12-26 04:41:26.821212,False
 277345426,Máy sưởi gốm Elmich CHE-8643 - Hàng chính hãng,31627,1,1882,1549000.0,Trung Quốc,Unknown,1500W,,277345426_v1,2026-12-17 04:36:08.013811,2026-12-23 04:36:07.893891,False
 277348793,Bếp gas Đơn khè Windo Áp Cao (bán công nghiệp lữa mạnh)- Hàng Chính Hãng,531635,69337,1882,639000.0,Việt Nam,Unknown,,,277348793_v1,2026-11-16 12:12:44.764327,2099-12-31 23:59:59.000000,True
 277385589,Bình đun siêu tốc Hawonkoo 1.7 lít KEH-170-GR Xám - Hàng chính hãng,848941,20256,1882,550000.0,Trung Quốc,Unknown,2200,,277385589_v1,2026-11-16 12:12:45.204444,2099-12-31 23:59:59.000000,True
@@ -2227,11 +2232,13 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 277741834,Máy xay thịt Elmich MCE 8585 dung tích 2L - Hàng chính hãng,31627,1,2,1069000.0,Trung Quốc,Unknown,500,,277741834_v1,2026-11-16 12:13:18.643470,2026-12-15 03:49:31.258979,False
 277742019,Máy xay sinh tố cầm tay Elmich BLE9213 - Hàng chính hãng,31627,1,2,966000.0,Trung Quốc,Unknown,70,,277742019_v2,2026-12-23 04:32:35.662646,2099-12-31 23:59:59.000000,True
 277742019,Máy xay sinh tố cầm tay Elmich BLE9213 - Hàng chính hãng,31627,1,2,1139000.0,Trung Quốc,Unknown,70,,277742019_v1,2026-11-16 12:13:19.034395,2026-12-23 04:32:35.662646,False
+277780931,Bàn là hơi nước cầm tay Elmich SIE9161 / SIE9163 / SIE9164 - Hàng chính hãng,31627,-1,-1,952000.0,Unknown,Unknown,,,277780931_v3,2026-12-24 12:58:48.288390,2099-12-31 23:59:59.000000,True
 277780931,Bàn là hơi nước cầm tay Elmich SIE9161 / SIE9163 / SIE9164 - Hàng chính hãng,31627,1,1994,1118000.0,Trung Quốc,Unknown,,,277780931_v2,2026-12-21 04:55:17.217064,2026-12-24 12:58:48.288390,False
 277780931,Bàn là hơi nước cầm tay Elmich SIE9161 / SIE9163 / SIE9164 - Hàng chính hãng,31627,1,1994,979000.0,Trung Quốc,Unknown,,,277780931_v1,2026-11-16 12:13:19.514468,2026-12-21 04:55:17.217064,False
 277809668,Máy xay sinh tố cầm tay Elmich BLE9213 - Hàng chính hãng,31627,-1,-1,966000.0,Unknown,Unknown,,,277809668_v3,2026-12-23 04:38:08.486635,2099-12-31 23:59:59.000000,True
 277809668,Máy xay sinh tố cầm tay Elmich BLE9213 - Hàng chính hãng,31627,-1,-1,1139000.0,Unknown,Unknown,,,277809668_v2,2026-12-15 03:49:31.641667,2026-12-23 04:38:08.486635,False
 277809668,Máy xay sinh tố cầm tay Elmich BLE9213 - Hàng chính hãng,31627,1,2,1139000.0,Trung Quốc,Unknown,Mô tả,,277809668_v1,2026-11-16 12:13:19.911421,2026-12-15 03:49:31.641667,False
+277809676,"Máy xay thịt Elmich MCE8584B, dung tích 2L - Hàng chính hãng",31627,1,2110,1201000.0,Trung Quốc,Unknown,Mô tả,,277809676_v3,2026-12-24 12:55:22.899283,2026-12-26 04:41:05.365838,False
 277809676,"Máy xay thịt Elmich MCE8584B, dung tích 2L - Hàng chính hãng",31627,-1,-1,952000.0,Unknown,Unknown,,,277809676_v2,2026-12-15 03:49:32.041602,2026-12-24 12:55:22.899283,False
 277809676,"Máy xay thịt Elmich MCE8584B, dung tích 2L - Hàng chính hãng",31627,1,2110,1649000.0,Trung Quốc,Unknown,Mô tả,,277809676_v1,2026-11-16 12:13:20.345174,2026-12-15 03:49:32.041602,False
 277809681,Máy xay sinh tố cầm tay Elmich BLE9187 - Hàng chính hãng,31627,1,2,1213000.0,Trung Quốc,Unknown,Mô tả,,277809681_v2,2026-12-23 04:32:36.679706,2099-12-31 23:59:59.000000,True
@@ -2302,7 +2309,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 278061149,"Quạt cầm tay turbo mini siêu mát Pin trâu 3600 mAh, nhỏ gọn linh hoạt hiệu WARMCO - 100 chế độ gió, dùng liên tục 18h (tùy mức gió), thiết kế đẹp, bền - hàng nhập khẩu",4522605,178422,1882,389000.0,Hong Kong,Unknown,15W,,278061149_v1,2026-11-16 12:13:37.961772,2099-12-31 23:59:59.000000,True
 278090496,Bàn là hơi nước Tiross TS528 2500W - Hàng chính hãng,25706,99996,1882,659000.0,China,Unknown,2500W,,278090496_v1,2026-11-16 12:13:38.415530,2099-12-31 23:59:59.000000,True
 278091359,Quạt Đứng Philips CX1220/00 - Hàng Chính Hãng,19018,1,8084,1590000.0,Trung Quốc,Unknown,45W,,278091359_v1,2026-12-17 04:37:07.124264,2099-12-31 23:59:59.000000,True
-278096977,Máy xay sinh tố Locknlock 950ml Duo Turbo Blender- Màu đen - EJM452BLK - Hàng chính hãng,48077,1,24062,2061000.0,Trung Quốc,Unknown,900W,,278096977_v1,2026-12-18 10:34:02.833330,2099-12-31 23:59:59.000000,True
+278096977,Máy xay sinh tố Locknlock 950ml Duo Turbo Blender- Màu đen - EJM452BLK - Hàng chính hãng,48077,1,24062,2061000.0,Trung Quốc,Unknown,900W,,278096977_v1,2026-12-18 10:34:02.833330,2026-12-26 04:41:05.777899,False
 278097488,"Nồi chiên không dầu thế hệ mới dung tích lớn, công suất 1500W - Hàng nhập khẩu",5166975,-1,-1,650000.0,Unknown,Unknown,,,278097488_v2,2026-12-15 03:49:35.523246,2099-12-31 23:59:59.000000,True
 278097488,"Nồi chiên không dầu thế hệ mới dung tích lớn, công suất 1500W - Hàng nhập khẩu",5166975,236185,1882,650000.0,Trung Quốc / Singapore / Việt Nam,Unknown,1500w,,278097488_v1,2026-11-16 12:13:38.900437,2026-12-15 03:49:35.523246,False
 278098394,Quạt tích điện cầm tay USB Tiross TS3424 - Hàng chính hãng,25706,99996,1882,299000.0,China,Unknown,5W,,278098394_v1,2026-11-16 12:13:39.310814,2099-12-31 23:59:59.000000,True
@@ -2370,6 +2377,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 278575273,Quạt Mini JF168 Pin 6.000mAh Hàng chính hãng,8256163,20256,1882,590000.0,Trung Quốc,Unknown,30,,278575273_v1,2026-11-16 12:14:01.044659,2099-12-31 23:59:59.000000,True
 278596664,"Nồi điện đa năng LocknLock Digital multipot EJP186IVY lòng nồi chống dính, có chức năng hẹn giờ, dung tích 1.6L - Màu ngà - Hàng chính hãng",48077,1,1882,1221000.0,Trung Quốc,Unknown,500W,,278596664_v2,2026-12-18 10:34:28.151263,2099-12-31 23:59:59.000000,True
 278596664,"Nồi điện đa năng LocknLock Digital multipot EJP186IVY lòng nồi chống dính, có chức năng hẹn giờ, dung tích 1.6L - Màu ngà - Hàng chính hãng",48077,195742,1882,1250000.0,Trung Quốc,Unknown,500W,,278596664_v1,2026-11-16 12:14:01.457532,2026-12-18 10:34:28.151263,False
+278621237,"Máy Duỗi Tóc LocknLock ENA224PUP, Hàng Chính Hãng, Công Suất 15W,  Không Dây - JoyMall",48077,-1,-1,1333000.0,Unknown,Unknown,,,278621237_v4,2026-12-24 12:59:32.098913,2099-12-31 23:59:59.000000,True
 278621237,"Máy Duỗi Tóc LocknLock ENA224PUP, Hàng Chính Hãng, Công Suất 15W,  Không Dây - JoyMall",48077,38510,11941,1333000.0,Trung Quốc,Unknown,,,278621237_v3,2026-12-23 04:36:42.853341,2026-12-24 12:59:32.098913,False
 278621237,"Máy Duỗi Tóc LocknLock ENA224PUP, Hàng Chính Hãng, Công Suất 15W,  Không Dây - JoyMall",48077,-1,-1,1333000.0,Unknown,Unknown,,,278621237_v2,2026-12-21 04:59:12.140700,2026-12-23 04:36:42.853341,False
 278621237,"Máy Duỗi Tóc LocknLock ENA224PUP, Hàng Chính Hãng, Công Suất 15W,  Không Dây - JoyMall",48077,38510,11941,1333000.0,Trung Quốc,Unknown,,,278621237_v1,2026-11-16 12:14:01.921071,2026-12-21 04:59:12.140700,False
@@ -2396,7 +2404,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 278707629,Máy xay sinh tố Braun JB1015BK - Hàng Chính Hãng,48649,-1,-1,1299000.0,Unknown,Unknown,,,278707629_v2,2026-12-15 03:49:37.620144,2099-12-31 23:59:59.000000,True
 278707629,Máy xay sinh tố Braun JB1015BK - Hàng Chính Hãng,48649,1,1882,1299000.0,Trung Quốc,Unknown,600W,,278707629_v1,2026-11-16 12:14:07.519904,2026-12-15 03:49:37.620144,False
 278717948,Máy sấy tóc Bluestone HDB-1831 - Hàng chính hãng,18977,162514,1882,599000.0,Trung Quốc,Unknown,,,278717948_v1,2026-12-16 08:06:39.023071,2099-12-31 23:59:59.000000,True
-278720408,"Nồi cơm điện Elmich 1.8L RCE9250, Công nghệ ủ nhiệt 3D - Hàng chính hãng",31627,1,1919,1368000.0,Trung Quốc,Unknown,700W,,278720408_v2,2026-12-23 04:33:28.470469,2099-12-31 23:59:59.000000,True
+278720408,"Nồi cơm điện Elmich 1.8L RCE9250, Công nghệ ủ nhiệt 3D - Hàng chính hãng",31627,1,1919,1368000.0,Trung Quốc,Unknown,700W,,278720408_v2,2026-12-23 04:33:28.470469,2026-12-26 04:41:06.185706,False
 278720408,"Nồi cơm điện Elmich 1.8L RCE9250, Công nghệ ủ nhiệt 3D - Hàng chính hãng",31627,1,1919,1599000.0,Trung Quốc,Unknown,700W,,278720408_v1,2026-12-16 08:06:39.600729,2026-12-23 04:33:28.470469,False
 278722564,"Nồi Cơm Điện Mini 0,8L Bennix Thailand BN-MRC08. hàng chính hãng Bảo hành 12 tháng",421431,297289,1882,580000.0,Trung Quốc(SM079)/Thái Lan,Unknown,200W,,278722564_v1,2026-11-16 12:14:08.009352,2099-12-31 23:59:59.000000,True
 278725904,Bếp Gas Đơn Mặt Kính WINDO - 117 Điếu Gang Đơn | Bếp Gas Đơn Tiết Kiệm Gas- Hàng Chính Hãng,531635,69337,1882,349000.0,Việt Nam,Unknown,,,278725904_v1,2026-11-16 12:14:08.475889,2099-12-31 23:59:59.000000,True
@@ -2407,6 +2415,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 278730303,Máy Làm Sữa Hạt Daewoo DWSM-1310 1L Hàng Chính Hãng,20056,1,1882,1490000.0,Trung Quốc,Unknown,600W,,278730303_v1,2026-11-16 12:14:10.327980,2099-12-31 23:59:59.000000,True
 278743524,Bình áp nhựa 8 lít (3.2G) dùng cho máy lọc nước RO các loại- kèm van bình áp/ Hàng chính hãng,196849,179104,1882,360000.0,Việt Nam,Unknown,,,278743524_v1,2026-11-16 12:14:10.727184,2099-12-31 23:59:59.000000,True
 278746968,"BỘ 6 LÕI KHOÁNG KASA CÔNG NGHỆ HYDROGEN,BỔ SUNG KHOÁNG CHẤT.(MÁY LỌC RO VA NANO) các loại/ Hàng chính hãng",196849,179104,1882,650000.0,Việt Nam,Unknown,,,278746968_v1,2026-12-15 03:46:22.988851,2099-12-31 23:59:59.000000,True
+278755415,Bàn là hơi nước đứng Elmich GSE9167 - Hàng chính hãng,31627,1,2,2471000.0,Trung Quốc,Unknown,Mô tả,,278755415_v2,2026-12-24 12:58:48.781887,2099-12-31 23:59:59.000000,True
 278755415,Bàn là hơi nước đứng Elmich GSE9167 - Hàng chính hãng,31627,1,2,2799000.0,Trung Quốc,Unknown,Mô tả,,278755415_v1,2026-12-23 04:33:32.761459,2026-12-24 12:58:48.781887,False
 278755417,Máy làm sữa chua Elmich YME0296 - Hàng chính hãng,31627,1,2,1100000.0,Trung Quốc,Unknown,Mô tả,,278755417_v2,2026-12-23 04:33:33.259233,2099-12-31 23:59:59.000000,True
 278755417,Máy làm sữa chua Elmich YME0296 - Hàng chính hãng,31627,1,2,1119000.0,Trung Quốc,Unknown,Mô tả,,278755417_v1,2026-11-16 12:14:11.258004,2026-12-23 04:33:33.259233,False
@@ -2472,6 +2481,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 278893174,Máy sưởi gốm Elmich CHE-8645 - Hàng Chính Hãng,31627,-1,-1,928000.0,Unknown,Unknown,,,278893174_v3,2026-12-23 04:36:43.761850,2099-12-31 23:59:59.000000,True
 278893174,Máy sưởi gốm Elmich CHE-8645 - Hàng Chính Hãng,31627,-1,-1,1549000.0,Unknown,Unknown,,,278893174_v2,2026-12-17 04:40:16.217253,2026-12-23 04:36:43.761850,False
 278893174,Máy sưởi gốm Elmich CHE-8645 - Hàng Chính Hãng,31627,1,1882,1549000.0,China,Unknown,Công suất 1500W,,278893174_v1,2026-12-15 03:46:39.943140,2026-12-17 04:40:16.217253,False
+278893573,"Máy Sấy Tóc LocknLock Hair Dryer ENA144LBLU 1600 -1900W, Hàng Chính Hãng, 3 Chế Độ Nhiệt - JoyMall",48077,38510,1882,725000.0,Trung Quốc,Unknown,,,278893573_v3,2026-12-24 12:56:36.345352,2026-12-26 04:41:06.683136,False
 278893573,"Máy Sấy Tóc LocknLock Hair Dryer ENA144LBLU 1600 -1900W, Hàng Chính Hãng, 3 Chế Độ Nhiệt - JoyMall",48077,-1,-1,725000.0,Unknown,Unknown,,,278893573_v2,2026-12-15 03:49:40.832898,2026-12-24 12:56:36.345352,False
 278893573,"Máy Sấy Tóc LocknLock Hair Dryer ENA144LBLU 1600 -1900W, Hàng Chính Hãng, 3 Chế Độ Nhiệt - JoyMall",48077,38510,1882,725000.0,Trung Quốc,Unknown,,,278893573_v1,2026-11-16 12:14:27.860246,2026-12-15 03:49:40.832898,False
 278931809,"Hộp đá khoáng CNC oval, Sử dụng cho bình lọc nước CNC14L, CNC912, CNC208 - Hàng chính hãng",163015,184067,1882,180000.0,Hàn Quốc,Unknown,,,278931809_v1,2026-11-16 12:14:28.264924,2099-12-31 23:59:59.000000,True
@@ -2492,12 +2502,13 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 278992468,Máy xay thịt đa năng Philips HR1501/00 1 lít - Hàng chính hãng,19018,1,2110,790000.0,Trung Quốc,Unknown,450W,,278992468_v1,2026-11-16 12:14:33.297812,2099-12-31 23:59:59.000000,True
 278993785,"Ấm Đun Nước Siêu Tốc, Bình Nước Siêu Tốc Giữ Nhiệt SFIAPRT ST130 Thủy Tinh Dung Tích 2.8 lít - HÀNG CHÍNH HÃNG MINIIN",5132069,134678,1931,149000.0,China / Vietnam,Unknown,1260 - 1500W,,278993785_v1,2026-11-16 12:14:33.762619,2099-12-31 23:59:59.000000,True
 278994736,"Nồi nấu điện mini đa năng Besky Kettle KN-1008 dung tích 0.8L, công suất 800W - Hàng chính hãng",409339,125683,5313,655000.0,Trung Quốc,Unknown,800W,,278994736_v1,2026-12-16 08:07:07.993225,2099-12-31 23:59:59.000000,True
-278995712,Quạt mini A-004 Magic - Hàng Chính hãng,165237,-1,-1,690000.0,Unknown,Unknown,,,278995712_v2,2026-12-17 04:40:16.631396,2099-12-31 23:59:59.000000,True
+278995712,Quạt mini A-004 Magic - Hàng Chính hãng,165237,-1,-1,690000.0,Unknown,Unknown,,,278995712_v2,2026-12-17 04:40:16.631396,2026-12-26 04:39:03.621336,False
 278995712,Quạt mini A-004 Magic - Hàng Chính hãng,165237,1,24076,690000.0,Trung Quốc,Unknown,"8,5W",,278995712_v1,2026-11-16 12:14:34.174910,2026-12-17 04:40:16.631396,False
 279003921,Máy Sưởi Tay Mini Cầm Tay Làm Ấm Nhanh Sạc USB Mức Độ Nhiệt Tùy Chỉnh Tiện Dụng Văn Phòng Du Lịch Phượt Dã Ngoại – Hàng Nhập Khẩu,8248965,353491,1882,160000.0,China,Unknown,W,,279003921_v1,2026-11-16 12:14:34.641463,2099-12-31 23:59:59.000000,True
 279010152,"Máy Sấy Tóc Ion Âm Elmich HDE1823, Hàng Chính Hãng, Tay Cầm Xoay Gập, 3 Chế Độ Sấy - JoyMall",31627,292665,2334,639000.0,Trung Quốc,Unknown,,,279010152_v1,2026-11-16 12:14:35.150799,2099-12-31 23:59:59.000000,True
 279016853,Máy sấy tóc MasterBoss CM3200 công suất 3200W - Hàng chính hãng,510565,125683,2334,500000.0,Việt Nam,Unknown,,,279016853_v1,2026-11-16 12:14:35.589936,2099-12-31 23:59:59.000000,True
 279049036,Quạt mini A-007 Magic - Hàng Chính hãng,165237,1,24076,990000.0,Trung Quốc,Unknown,12W,,279049036_v1,2026-11-16 12:14:35.997713,2099-12-31 23:59:59.000000,True
+279071462,Ấm pha trà đa năng Joyou JTM-125 Hàng Chính Hãng,111315,1,1931,1023000.0,Trung Quốc,Unknown,,,279071462_v2,2026-12-24 12:56:46.187324,2099-12-31 23:59:59.000000,True
 279071462,Ấm pha trà đa năng Joyou JTM-125 Hàng Chính Hãng,111315,1,1931,1290000.0,Trung Quốc,Unknown,,,279071462_v1,2026-12-15 03:46:49.302086,2026-12-24 12:56:46.187324,False
 279071474,Ấm đun siêu tốc Joyoung JEK-188 Hàng Chính Hãng,111315,1,1931,715000.0,Trung Quốc,Unknown,,,279071474_v2,2026-12-23 04:33:59.681471,2099-12-31 23:59:59.000000,True
 279071474,Ấm đun siêu tốc Joyoung JEK-188 Hàng Chính Hãng,111315,1,1931,590000.0,Trung Quốc,Unknown,,,279071474_v1,2026-12-15 03:46:49.738696,2026-12-23 04:33:59.681471,False
@@ -2538,6 +2549,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 279208475,"Quạt Điều Hoà Mini , Quạt Hơi Nước Để Bàn 3 Chế Độ Gió Dung Tích Bình Chứa Nước 600ml",5703717,108828,2004,139000.0,Thái Lan / Trung Quốc / Malaysia (Tùy từng đợt nhập hàng),Unknown,10w,,279208475_v1,2026-11-16 12:14:46.364409,2099-12-31 23:59:59.000000,True
 279215102,Ấm đun siêu tốc 1.2L giảm âm LocknLock Silent Electric Kettle - Màu trắng EJK216WHT - Hàng chính hãng,8126075,1,1931,2016000.0,Trung Quốc,Unknown,1360W,,279215102_v1,2026-12-16 08:07:25.557206,2099-12-31 23:59:59.000000,True
 279221730,Quạt Cầm Tay Mini Sạc Pin 100 Cấp Độ Gió Màn Hình Led Hiển Thị,4820811,115414,24076,98000.0,Thái Lan / Trung Quốc / Malaysia (Tùy từng đợt nhập hàng),Unknown,4.1w,,279221730_v1,2026-11-16 12:14:46.834533,2099-12-31 23:59:59.000000,True
+279221747,Quạt Cầm Tay Mini Sạc Pin 100 Cấp Độ Gió Màn Hình Led Hiển Thị Nhỏ Gọn Dễ Mang Đi,4820811,-1,-1,130000.0,Unknown,Unknown,,,279221747_v2,2026-12-24 12:58:49.618382,2099-12-31 23:59:59.000000,True
 279221747,Quạt Cầm Tay Mini Sạc Pin 100 Cấp Độ Gió Màn Hình Led Hiển Thị Nhỏ Gọn Dễ Mang Đi,4820811,108828,24076,115000.0,Thái Lan / Trung Quốc / Malaysia (Tùy từng đợt nhập hàng),Unknown,4.1w,,279221747_v1,2026-11-16 12:14:47.303624,2026-12-24 12:58:49.618382,False
 279224271,"Nồi Nấu Chậm Cho Bé Ăn Dặm SEKA, Nồi Nấu Cháo Chậm, Chưng Yến Hấp Cách Thuỷ Cao Cấp",632677,115414,1896,550000.0,Việt Nam,Unknown,200w,,279224271_v1,2026-12-16 08:07:27.088362,2099-12-31 23:59:59.000000,True
 279224322,Bếp ga dương 2 lò Kangaroo KGGS70I2 Hàng Chính Hãng,19589,1,1889,1190000.0,Trung Quốc,Unknown,,,279224322_v1,2026-11-16 12:14:47.748859,2099-12-31 23:59:59.000000,True
@@ -2658,6 +2670,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 279424486,Máy tỉa lông mũi Flyco FS5616VN - Hàng chính hãng,63967,1,55947,890000.0,China,Unknown,,,279424486_v1,2026-11-16 12:15:25.344364,2026-12-23 04:34:59.871225,False
 279424498,Máy cắt tóc Flyco FC5908VN - Hàng chính hãng,63967,1,55948,750000.0,China,Unknown,,,279424498_v2,2026-12-23 04:35:00.324868,2099-12-31 23:59:59.000000,True
 279424498,Máy cắt tóc Flyco FC5908VN - Hàng chính hãng,63967,1,55948,890000.0,China,Unknown,,,279424498_v1,2026-11-16 12:15:25.744542,2026-12-23 04:35:00.324868,False
+279424506,Máy sấy tóc Flyco FH6276/FH6278VN - Hàng chính hãng,63967,1,2334,621000.0,China,Unknown,,,279424506_v2,2026-12-24 12:57:47.728212,2099-12-31 23:59:59.000000,True
 279424506,Máy sấy tóc Flyco FH6276/FH6278VN - Hàng chính hãng,63967,1,2334,690000.0,China,Unknown,,,279424506_v1,2026-11-16 12:15:26.343610,2026-12-24 12:57:47.728212,False
 279424520,Máy sấy tóc Flyco FH6370VN - Hàng chính hãng,63967,1,2334,998000.0,China,Unknown,,,279424520_v2,2026-12-23 04:35:01.384952,2099-12-31 23:59:59.000000,True
 279424520,Máy sấy tóc Flyco FH6370VN - Hàng chính hãng,63967,1,2334,1190000.0,China,Unknown,,,279424520_v1,2026-11-16 12:15:26.799151,2026-12-23 04:35:01.384952,False
@@ -2697,6 +2710,7 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 279528522,QUẠT KẸP ĐA NĂNG CHÂN BẠCH TUỘC LINH HOẠT KẸP  XE ĐẨY WARMCO PORTABLE STROLLER FAN 4000mAh | 4 MỨC GIÓ | GENTLE BREEZE | SIÊU ÊM 35dB | LED HIỂN THỊ PIN | THÁO RỜI LỒNG QUẠT - Hàng nhập khẩu,419129,1710,24076,749000.0,Hong Kong / China,Unknown,20W,,279528522_v1,2026-11-16 12:15:37.373864,2099-12-31 23:59:59.000000,True
 279528524,Quạt Kẹp Đa Năng Chân Bạch Tuộc Linh Hoạt WARMCO PORTABLE STROLLER FAN • Pin 4000mAh • Gió Gentle Breeze Dịu Nhẹ • 4 Cấp Độ Gió • LED Hiển Thị • Vận Hành 35dB • Lồng Quạt Tháo Rời - Hàng nhập khẩu,419129,1710,24076,749000.0,Hong Kong / China,Unknown,20W,,279528524_v1,2026-12-15 03:47:58.435300,2099-12-31 23:59:59.000000,True
 279530896,Máy Đánh Trứng Cầm Tay BlueStone HMB-6336 400W - Hàng Chính Hãng,18977,1,2108,899000.0,China,Unknown,400W,,279530896_v1,2026-11-16 12:15:37.895572,2099-12-31 23:59:59.000000,True
+279530914,Máy Sấy Tóc BlueStone HDB-1831 1600W - Hàng chính hãng,18977,-1,-1,518000.0,Unknown,Unknown,,,279530914_v3,2026-12-24 12:58:50.027853,2099-12-31 23:59:59.000000,True
 279530914,Máy Sấy Tóc BlueStone HDB-1831 1600W - Hàng chính hãng,18977,1,2334,518000.0,China,Unknown,,,279530914_v2,2026-12-23 04:35:15.529691,2026-12-24 12:58:50.027853,False
 279530914,Máy Sấy Tóc BlueStone HDB-1831 1600W - Hàng chính hãng,18977,1,2334,599000.0,China,Unknown,,,279530914_v1,2026-11-16 12:15:38.370679,2026-12-23 04:35:15.529691,False
 279560764,[Hàng chính hãng] Ấm siêu tốc Inox 1.8L SUNHOUSE Happy Time HTD1021 - Bảo hành 12 tháng,41048,1,1931,220000.0,Unknown,Unknown,1500W,,279560764_v1,2026-11-16 12:15:38.770410,2099-12-31 23:59:59.000000,True
@@ -2764,7 +2778,9 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 279705998,Máy Xay Đa Năng Cao Cấp 1 Cối  KAILER KL-228 hàng chính hãng,8239377,20256,2110,690000.0,Unknown,Unknown,300,,279705998_v1,2026-11-16 12:15:56.118689,2099-12-31 23:59:59.000000,True
 279710756,Ấm siêu tốc Inox 304 1.8L SUNHOUSE SHD1351/ SHD1351W - Hàng Chính Hãng,41048,1,1931,650000.0,Unknown,Unknown,,,279710756_v1,2026-11-16 12:15:56.547869,2099-12-31 23:59:59.000000,True
 279732043,Dụng cụ rây bột tạo hình trang trí GEFU 89566 Dekoro hàng chính hãng,8247691,20256,8728,590000.0,Unknown,Unknown,,,279732043_v1,2026-11-16 12:15:56.938005,2099-12-31 23:59:59.000000,True
+279736056,Quạt tích điện cầm tay USB Tiross - Hàng Chính Hãng,25706,1,2008,616000.0,Unknown,Unknown,5W,,279736056_v2,2026-12-24 12:58:25.994094,2099-12-31 23:59:59.000000,True
 279736056,Quạt tích điện cầm tay USB Tiross - Hàng Chính Hãng,25706,1,2008,590000.0,Unknown,Unknown,5W,,279736056_v1,2026-11-16 12:15:57.498841,2026-12-24 12:58:25.994094,False
+279736145,Máy sấy giày mini gấp gọn TIROSS TS8831 - Hàng Chính Hãng,25706,1,5976,1231000.0,Trung Quốc,Unknown,150W,,279736145_v2,2026-12-24 13:01:06.772530,2099-12-31 23:59:59.000000,True
 279736145,Máy sấy giày mini gấp gọn TIROSS TS8831 - Hàng Chính Hãng,25706,1,5976,990000.0,Trung Quốc,Unknown,150W,,279736145_v1,2026-11-16 12:15:57.947151,2026-12-24 13:01:06.772530,False
 279740220,Rây lọc KitchenAid KHA161OHCHGG màu xám hàng chính hãng,47507,20256,8728,790000.0,Unknown,Unknown,,,279740220_v1,2026-11-16 12:15:58.362455,2099-12-31 23:59:59.000000,True
 279742938,Xẻng lật có lỗ KitchenAid KAG002OHERE màu đỏ hàng chính hãng,47507,20256,8728,690000.0,Unknown,Unknown,,,279742938_v1,2026-11-16 12:15:58.768949,2099-12-31 23:59:59.000000,True
@@ -2777,16 +2793,25 @@ product_id,name,brand_id,seller_id,subcategory_id,original_price,origin,warranty
 279831705,QUẠT SƯỞI Máy Sưởi Gốm Để Bàn VĂN PHÒNG Máy Sưởi Mini Ấm Phòng Ngủ Tiết Kiệm Điện Làm Ấm Nhanh 400W HÀNG CHÍNH HÃNG,8248965,353491,1882,300000.0,China,Unknown,400W,,279831705_v1,2026-12-15 03:48:26.448152,2099-12-31 23:59:59.000000,True
 279860931,"HÀNG CHÍNH HÃNG IMAT Hộp Inox Dùng Vi Sóng iMat, Nắp Thuỷ Tinh Chịu Nhiệt, Dùng Lò Nướng, Nhiều Dung Tích Lựa Chọn",708725,101716,8728,360800.0,Trung Quốc,Unknown,,,279860931_v1,2026-12-15 03:48:26.955802,2099-12-31 23:59:59.000000,True
 279875514,"Máy cạo râu Kachi MK484 3 đầu cạo 3D, pin sạc 500mAh, kháng nước IPX7 - Hàng chính hãng",49331,160749,1989,640000.0,Trung Quốc,Unknown,,,279875514_v1,2026-12-15 03:48:27.367505,2099-12-31 23:59:59.000000,True
+279878699,Nồi lẩu điện Elmich MPE1298,31627,-1,-1,1073000.0,Unknown,Unknown,,,279878699_v3,2026-12-24 12:59:15.869549,2099-12-31 23:59:59.000000,True
 279878699,Nồi lẩu điện Elmich MPE1298,31627,-1,-1,1609000.0,Unknown,Unknown,,,279878699_v2,2026-12-21 04:58:52.431661,2026-12-24 12:59:15.869549,False
 279878699,Nồi lẩu điện Elmich MPE1298,31627,1,1895,1609000.0,Trung Quốc,Unknown,N/A,,279878699_v1,2026-12-15 03:48:27.839026,2026-12-21 04:58:52.431661,False
+279878705,Cân điện tử sức khỏe Elmich ESE9172,31627,1,8728,1176000.0,Trung Quốc,Unknown,N/A,,279878705_v2,2026-12-24 12:58:31.698723,2099-12-31 23:59:59.000000,True
 279878705,Cân điện tử sức khỏe Elmich ESE9172,31627,1,8728,1589000.0,Trung Quốc,Unknown,N/A,,279878705_v1,2026-12-15 03:48:28.260740,2026-12-24 12:58:31.698723,False
+279878707,Bàn là hơi nước Elmich SIE1500,31627,1,1994,1058000.0,Trung Quốc,Unknown,,,279878707_v2,2026-12-24 12:58:32.211021,2099-12-31 23:59:59.000000,True
 279878707,Bàn là hơi nước Elmich SIE1500,31627,1,1994,1429000.0,Trung Quốc,Unknown,,,279878707_v1,2026-12-15 03:48:28.669207,2026-12-24 12:58:32.211021,False
+279878835,Máy tăm nước Elmich OIE-8452,31627,1,8728,1133000.0,Trung Quốc,Unknown,N/A,,279878835_v2,2026-12-24 12:58:32.725241,2099-12-31 23:59:59.000000,True
 279878835,Máy tăm nước Elmich OIE-8452,31627,1,8728,1749000.0,Trung Quốc,Unknown,N/A,,279878835_v1,2026-12-15 03:48:29.202945,2026-12-24 12:58:32.725241,False
+279878837,Máy xay sinh tố cầm tay 400ml Elmich BLE9215GB,31627,1,2850,755000.0,Trung Quốc,Unknown,N/A,,279878837_v2,2026-12-24 12:58:33.159817,2099-12-31 23:59:59.000000,True
 279878837,Máy xay sinh tố cầm tay 400ml Elmich BLE9215GB,31627,1,2850,1019000.0,Trung Quốc,Unknown,N/A,,279878837_v1,2026-12-15 03:48:29.660003,2026-12-24 12:58:33.159817,False
+279878839,Máy xay sinh tố cầm tay chạy pin Elmich Daily BLE1560AG dung tích 1100ml,31627,1,2850,740000.0,Trung Quốc,Unknown,N/A,,279878839_v2,2026-12-24 12:58:33.678349,2099-12-31 23:59:59.000000,True
 279878839,Máy xay sinh tố cầm tay chạy pin Elmich Daily BLE1560AG dung tích 1100ml,31627,1,2850,1000000.0,Trung Quốc,Unknown,N/A,,279878839_v1,2026-12-15 03:48:30.156664,2026-12-24 12:58:33.678349,False
+279878843,Máy xay thịt Elmich MCE9271IB dung tích 2L,31627,1,2110,760000.0,Trung Quốc,Unknown,N/A,,279878843_v2,2026-12-24 12:58:34.125948,2099-12-31 23:59:59.000000,True
 279878843,Máy xay thịt Elmich MCE9271IB dung tích 2L,31627,1,2110,1369000.0,Trung Quốc,Unknown,N/A,,279878843_v1,2026-12-19 10:49:24.142713,2026-12-24 12:58:34.125948,False
+279878883,Máy sấy tóc Elmich HDE-1823PG,31627,1,2334,591000.0,Trung Quốc,Unknown,,,279878883_v2,2026-12-24 12:58:34.575801,2099-12-31 23:59:59.000000,True
 279878883,Máy sấy tóc Elmich HDE-1823PG,31627,1,2334,799000.0,Trung Quốc,Unknown,,,279878883_v1,2026-12-15 03:48:30.578522,2026-12-24 12:58:34.575801,False
 279879536,"Máy Hút Bụi Giường Nệm Cầm Tay GDV Không Dây Dùng Pin Có Đèn UV, Hút Giường Nệm Sofa Quần Áo (Tặng kèm cáp sạc) - Hàng Chính Hãng",5074117,11119,2039,340000.0,Trung Quốc,Unknown,100W,,279879536_v1,2026-12-15 03:48:31.003063,2099-12-31 23:59:59.000000,True
+279884861,Bình đun siêu tốc Tefal Thermo Protect XL KO190AE0 - 1.9L,19813,1,1931,991000.0,Trung Quốc,Unknown,1500 - 1650W,,279884861_v2,2026-12-24 12:58:35.523274,2099-12-31 23:59:59.000000,True
 279884861,Bình đun siêu tốc Tefal Thermo Protect XL KO190AE0 - 1.9L,19813,1,1931,1027000.0,Trung Quốc,Unknown,1500 - 1650W,,279884861_v1,2026-12-15 03:48:31.422636,2026-12-24 12:58:35.523274,False
 279887246,Bình đun siêu tốc Tefal KO1408E0 - 1.5L - Đen,19813,1,1931,975000.0,Trung Quốc,Unknown,1500W,,279887246_v1,2026-12-15 03:48:31.870895,2099-12-31 23:59:59.000000,True
 279887248,Bàn ủi hơi nước Tefal Virtuo 30 FV2C51E1 - 2000W,19813,1,1994,805000.0,Trung Quốc,Unknown,,,279887248_v1,2026-12-15 03:48:32.379075,2099-12-31 23:59:59.000000,True

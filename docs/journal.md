@@ -7,11 +7,11 @@
 
 | | |
 |:---|:---|
-| Cập nhật lần cuối | 2026-12-24 |
-| Giai đoạn hiện tại | Giai đoạn 4 xong; giai đoạn 3 đang theo dõi 7 ngày tự chạy: 6/7 ngày chạy (17, 18, 19, 21, 23, 24/12), không liên tiếp vì thiếu ngày 20/12 và 22/12 |
-| Dữ liệu đang có | 9 ngày crawl (16/11, 15/12 đến 19/12, 21/12, 23/12, 24/12; thiếu 20/12 và 22/12): 2.318 sản phẩm, 20.150 snapshot giá, 9.593 review |
-| Lần chạy pipeline gần nhất | 2026-12-24, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 9 phút 30 giây |
-| Việc kế tiếp | Xem lượt ngày 25/12 (ngày chạy thứ 7) |
+| Cập nhật lần cuối | 2026-12-26 |
+| Giai đoạn hiện tại | Giai đoạn 1 đến 4 xong; giai đoạn 3 xong theo tiêu chí đã nới (7 lượt tự chạy trong 10 ngày, thiếu 20, 22, 25/12) |
+| Dữ liệu đang có | 10 ngày crawl (16/11, 15/12 đến 19/12, 21/12, 23/12, 24/12, 26/12): 2.321 sản phẩm, 22.471 snapshot giá, 9.614 review |
+| Lần chạy pipeline gần nhất | 2026-12-26, Airflow tự chạy: crawl 20 phút, ETL 12/12 task trong 9 phút 9 giây |
+| Việc kế tiếp | Tính lại BQ1–BQ6 trên dữ liệu mới và chốt README |
 
 ## Cách viết một mục
 
@@ -458,3 +458,26 @@ Người mua đúng là thấy giá thấp hơn nên không bỏ cảnh báo, nh
 - Đã chạy lại stream Kafka trong container với checkpoint cũ: không lỗi. Chưa có sự kiện mới nào mang nhãn đi qua Kafka; lượt ngày 25/12 sẽ là lần đầu.
 - Sự kiện cũ trong Kafka không có cờ này; nếu xóa checkpoint và đọc lại từ đầu thì 5 cảnh báo sẽ mang nhãn cũ.
 - Cột `alert_type` đã có trong mô hình Power BI nhưng chưa biểu đồ nào dùng; trang cảnh báo chưa hiện nhãn.
+
+## 2026-12-26 · Giai đoạn 3 · Ngày chạy thứ bảy, kết thúc theo dõi
+
+**Đã làm**
+- Kiểm tra lượt crawl theo lịch và ETL của ngày 26/12, đối chiếu dữ liệu trong PostgreSQL.
+- Tổng kết đợt theo dõi và cập nhật trạng thái giai đoạn 3.
+
+**Kết quả**
+- Không có thao tác tay nào vào container hay DAG. Các container lên khoảng 11:23, Airflow chạy bù ngay, xong toàn bộ lúc 11:52.
+- Crawl: 2.405 request, 0 lỗi, 0 bị chặn; 2.321 sản phẩm, 21 review mới.
+- ETL: 12/12 task. DWH: 22.471 snapshot, 2.823 dòng `dim_product` (2.321 hiện hành, không trùng), 9.614 review.
+- Giá 24/12 → 26/12 (hai ngày): 112 thay đổi trên 2.107 sản phẩm so được (73 giảm), 4 cảnh báo mới giảm 31% đến 40%. DWH có 31 cảnh báo: 26 giảm giá, 5 đổi người bán.
+- Doanh thu ước tính 122,39 tỷ, giảm 0,35 tỷ.
+
+**Tổng kết đợt theo dõi (17/12 đến 26/12)**
+- 7 lượt tự chạy, cả 7 thành công ngay lần đầu: 16.674 request không lỗi, không bị chặn; ETL 7 lần 12/12 task.
+- Thiếu 3 ngày trong 10 ngày (20, 22, 25/12), đều vì hệ thống không được bật. Không lượt nào chạy đúng 09:00; giờ bắt đầu từ 11:18 đến 19:41.
+- Kết luận: phần mềm chạy ổn định, điểm yếu là máy cá nhân không luôn bật.
+
+**Còn lại / phát sinh**
+- Tiêu chí "7 ngày liên tiếp" không đạt theo nghĩa chặt; người dùng chấp nhận 7 lượt không liên tiếp.
+- Cờ `seller_changed` đã đi qua Kafka trong 112 sự kiện (2 sự kiện mang giá trị đúng), nhưng cả 2 giảm dưới 30% nên chưa có cảnh báo `SELLER_CHANGE` nào do stream tự tạo từ dữ liệu thật; quy tắc này mới được kiểm bằng test.
+- Power BI đọc thẳng PostgreSQL vẫn chưa làm (không thuộc tiêu chí).

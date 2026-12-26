@@ -21,7 +21,7 @@ Mục tiêu: pipeline tự chạy mỗi ngày trên dữ liệu thật, tích l�
 |:---|:---|:---|:---|
 | 1 | Crawl hằng ngày chạy thật | ✅ Xong (2026-12-15) | — |
 | 2 | Hạ nguồn đúng với dữ liệu nhiều ngày | ✅ Xong (2026-12-15) | 1 (cần ngày thứ hai để kiểm chứng) |
-| 3 | Chạy tự động trên hạ tầng thật | 🟡 Đang làm: đã chạy được trong Airflow, đang chờ đủ 7 ngày tự chạy | 1 |
+| 3 | Chạy tự động trên hạ tầng thật | ✅ Xong (2026-12-26) theo tiêu chí đã nới: 7 lượt tự chạy trong 10 ngày, không phải 7 ngày liên tiếp | 1 |
 | 4 | Streaming dùng dữ liệu thật | ✅ Xong (2026-12-15) | 1, 3 |
 | 5 | Mở rộng (tùy chọn) | ⬜ Chưa bắt đầu | 3 |
 
@@ -99,12 +99,14 @@ Các lỗi này ẩn khi mới có một ngày dữ liệu, và lộ ra ngay khi
 - [x] Thêm bước nạp DWH và bước làm mới file nguồn dashboard vào DAG ETL.
 - [x] Báo lỗi DAG qua Telegram (`dags/alerting.py`), có test bằng lời gọi giả.
 - [x] Điền `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` vào `.env` và thử một tin thật (2026-12-15: Telegram trả HTTP 200).
-- [ ] Theo dõi 7 ngày tự chạy: **6/7**, không liên tiếp. 17, 18, 19, 21, 23 và 24/12 đạt (tự chạy bù trong ngày, không can thiệp). Thiếu 20/12 (Docker không được mở) và 22/12 (không có lượt chạy); người dùng quyết định đếm tiếp thay vì đếm lại từ đầu. Ngày 16/12 không tính vì container được bật bằng tay.
+- [x] Theo dõi 7 ngày tự chạy: **7/7** lượt thành công từ 17/12 đến 26/12 (17, 18, 19, 21, 23, 24, 26/12), đều tự chạy bù trong ngày, không can thiệp. **Không liên tiếp:** thiếu 20, 22 và 25/12 vì hệ thống không được bật; người dùng quyết định đếm tiếp thay vì đếm lại từ đầu. Ngày 16/12 không tính vì container được bật bằng tay.
 - [x] Thử cố tình làm hỏng dữ liệu trong Airflow (2026-12-16, DAG `tiki_quality_gate_drill`): cổng chặn vì 5 khóa trùng và 5 điểm ngoài khoảng, Gold không chạy, lakehouse thật không đổi, đã gửi cảnh báo Telegram.
 - [x] PostgreSQL và Kafka tự khởi động cùng Docker (`restart: unless-stopped`, 2026-12-16).
 - [ ] Power BI đọc trực tiếp từ PostgreSQL (chưa làm: không kiểm được nếu không mở Power BI Desktop; tạm thời DAG tự làm mới file Excel/CSV mỗi ngày).
 
 **Xong khi:** hai DAG tự chạy 7 ngày liên tiếp không cần can thiệp tay, và một lần cố tình làm hỏng dữ liệu thì cổng chất lượng chặn lại và có thông báo.
+
+**Đánh giá ngày 2026-12-26:** phần dữ liệu hỏng đạt. Phần "7 ngày liên tiếp" không đạt theo nghĩa chặt (3 ngày hở trong 10 ngày); người dùng chấp nhận 7 lượt không liên tiếp. Mọi lượt có máy bật đều thành công: 0 task lỗi, 0 request lỗi trong 16.674 request.
 
 **Kết quả đo ngày 2026-12-15:** DAG crawl chạy theo lịch (ngày đã crawl rồi nên không gửi request mới, 82 giây), tự kích hoạt DAG ETL; ETL 11/11 task thành công trong 8 phút 33 giây; DWH giữ nguyên số dòng sau hai lần chạy (không nhân đôi). Chi tiết ở [journal.md](journal.md).
 
